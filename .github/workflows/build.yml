@@ -1,0 +1,63 @@
+name: Build site
+
+# Runs on every change to the site (including edits saved from the admin page, which commit to content/),
+# every morning (so school dates that have finished drop off the pages by themselves), and by hand from the Actions tab.
+on:
+  push:
+    branches: [main]
+    paths: ['content/**', 'assets/**', 'admin/**', 'build.py', 'tools/check_links.py', 'tools/check_site.py', '.github/workflows/build.yml']
+  schedule:
+    - cron: '17 9 * * *'   # 09:17 UTC = 1:17 / 2:17 am in Santa Cruz
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow==10.4.0
+      - name: Reuse resized photos from earlier runs
+        uses: actions/cache@v4
+        with:
+          path: _cache
+          key: photos-v2-${{ hashFiles('content/uploads/**') }}
+          restore-keys: photos-v2-
+      - name: Build
+        run: python3 build.py
+        env:
+          SITE_URL: ${{ vars.SITE_URL || 'https://ywamsantacruz.com' }}
+          # Staging (before the domain moves) is at https://ywamsfbayarea.github.io/<repo>/: set repository variables
+          # SITE_BASE=/<repo>/ and INDEXING=0 so links work and search engines stay away. Delete both at launch
+          # (docs/LAUNCH.md).
+          BASE: ${{ vars.SITE_BASE || '/' }}
+          INDEXING: ${{ vars.INDEXING || '1' }}
+      - name: Check links and pages
+        run: |
+          BASE="${{ vars.SITE_BASE || '/' }}" python3 tools/check_links.py
+          BASE="${{ vars.SITE_BASE || '/' }}" python3 tools/check_site.py
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

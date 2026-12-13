@@ -1,0 +1,19 @@
+# YWAM Santa Cruz admin service. Deploy: see service/README.md
+name = "ywamsantacruz-admin"
+main = "src/index.js"
+compatibility_date = "2024-11-01"
+
+[vars]
+REPO = "ywamsfbayarea/Ywamsantacruz"
+BRANCH = "main"
+ALLOWED_ORIGINS = "https://ywamsantacruz.com,https://www.ywamsantacruz.com"
+ADMIN_URL = "https://ywamsantacruz.com/admin/"
+SITE_URL = "https://ywamsantacruz.com/"
+MAIL_FROM = "YWAM Santa Cruz website <forms@ywamsantacruz.com>"
+# The name of the GitHub Actions workflow that builds the site (the admin shows "Live on the site" when it finishes).
+BUILD_WORKFLOW = "Build site"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "ywamsantacruz-admin"
+database_id = "SET-BY-THE-DEPLOY-WORKFLOW"   # .github/workflows/deploy-service.yml looks it up by name
