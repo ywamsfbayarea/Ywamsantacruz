@@ -1,0 +1,143 @@
+# Public DNS records for ywamsantacruz.com (exported 2026-12-13T23:31:19Z from runnervm5g69j)
+# Resolver: 1.1.1.1 and 8.8.8.8. Read-only lookups.
+
+## ywamsantacruz.com SOA
+ywamsantacruz.com.	IN	SOA	ns1.ispcontrol.net. lindsaymlaidlaw.gmail.com. 2026110201 3600 1800 1209600 86400
+
+## ywamsantacruz.com NS
+ywamsantacruz.com.	IN	NS	ns1.ispcontrol.net.
+ywamsantacruz.com.	IN	NS	ns2.ispcontrol.net.
+ywamsantacruz.com.	IN	NS	ns3.ispcontrol.net.
+ywamsantacruz.com.	IN	NS	ns4.ispcontrol.net.
+
+## ywamsantacruz.com A
+ywamsantacruz.com.	IN	A	107.161.37.120
+
+## ywamsantacruz.com AAAA
+
+## ywamsantacruz.com CNAME
+
+## ywamsantacruz.com MX
+ywamsantacruz.com.	IN	MX	1 SMTP.GOOGLE.com.
+
+## ywamsantacruz.com TXT
+ywamsantacruz.com.	IN	TXT	"google-site-verification=fO1VVKDOhkrbD1krA9gP_32SV9mHG8DPCia5SeWWXmA"
+ywamsantacruz.com.	IN	TXT	"google-site-verification=jbKJHOKan1_4l0KcL4zZxvvJzALiTLl39t7BZr1Vut0"
+ywamsantacruz.com.	IN	TXT	"v=spf1 ip4:107.161.37.130 include:spf.mxprotection.net +a +mx +ip4:107.161.37.14 ~all"
+
+## ywamsantacruz.com CAA
+
+## ywamsantacruz.com DS
+
+## ywamsantacruz.com DNSKEY
+
+## ywamsantacruz.com HTTPS
+
+## www.ywamsantacruz.com
+www.ywamsantacruz.com.	IN	CNAME	ywamsantacruz.com.
+ywamsantacruz.com.	IN	A	107.161.37.120
+ywamsantacruz.com.	IN	TXT	"google-site-verification=fO1VVKDOhkrbD1krA9gP_32SV9mHG8DPCia5SeWWXmA"
+ywamsantacruz.com.	IN	TXT	"google-site-verification=jbKJHOKan1_4l0KcL4zZxvvJzALiTLl39t7BZr1Vut0"
+ywamsantacruz.com.	IN	TXT	"v=spf1 ip4:107.161.37.130 include:spf.mxprotection.net +a +mx +ip4:107.161.37.14 ~all"
+
+## mail.ywamsantacruz.com
+mail.ywamsantacruz.com.	IN	CNAME	ywamsantacruz.com.
+ywamsantacruz.com.	IN	A	107.161.37.120
+ywamsantacruz.com.	IN	TXT	"google-site-verification=fO1VVKDOhkrbD1krA9gP_32SV9mHG8DPCia5SeWWXmA"
+ywamsantacruz.com.	IN	TXT	"google-site-verification=jbKJHOKan1_4l0KcL4zZxvvJzALiTLl39t7BZr1Vut0"
+ywamsantacruz.com.	IN	TXT	"v=spf1 ip4:107.161.37.130 include:spf.mxprotection.net +a +mx +ip4:107.161.37.14 ~all"
+
+## webmail.ywamsantacruz.com
+webmail.ywamsantacruz.com. IN	A	107.161.37.120
+
+## cpanel.ywamsantacruz.com
+cpanel.ywamsantacruz.com. IN	A	107.161.37.120
+
+## ftp.ywamsantacruz.com
+ftp.ywamsantacruz.com.	IN	A	107.161.37.120
+
+## autodiscover.ywamsantacruz.com
+autodiscover.ywamsantacruz.com.	IN A	107.161.37.120
+
+## autoconfig.ywamsantacruz.com
+autoconfig.ywamsantacruz.com. IN A	107.161.37.120
+
+## _dmarc.ywamsantacruz.com TXT
+
+## DKIM selector default
+default._domainkey.ywamsantacruz.com. IN TXT "v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA0n7muKoxmIHusALWwg/jQTaavJUobJqsp2ZYc9+zGjTcRjYyZkbq6/NbjaT463yEc3ghY8SVX1LezjWbKZ7XCgfsZTY05+022WA3y+aWGfliRhd3vy+At5YacSh3H1xvp6OMuSBdtzKfD1lrL/MK16Ldbyimeo9BqV7JB5vy+3yS6IXAmqTH562doi50R29en" "BB4hh9y5Abi+Yl+GrCbXnygJTCKX5qzmTD0Nz2cj4A9IfO5T/lm7v6idxbglu2Q5yZf5xFRbN1WcwDmsZuf5qsqG/LoawrXHaMcAHHSnDLybedaBr4XtVOFkfNU/8DouM8jNJIx14Oh2Mw3mgXJrQIDAQAB;"
+
+## Cross-check with 8.8.8.8 (A, MX, NS)
+ywamsantacruz.com.	IN	A	107.161.37.120
+ywamsantacruz.com.	IN	MX	1 SMTP.GOOGLE.com.
+ywamsantacruz.com.	IN	NS	ns1.ispcontrol.net.
+ywamsantacruz.com.	IN	NS	ns2.ispcontrol.net.
+ywamsantacruz.com.	IN	NS	ns3.ispcontrol.net.
+ywamsantacruz.com.	IN	NS	ns4.ispcontrol.net.
+
+## DNSSEC (delv / dig +dnssec)
+ns1.ispcontrol.net. lindsaymlaidlaw.gmail.com. 2026110201 3600 1800 1209600 86400
+
+## WHOIS (registrar, dates, nameservers, status)
+   Creation Date: 2021-07-27T11:15:15Z
+   DNSSEC: unsigned
+   Domain Status: clientTransferProhibited https://icann.org/epp#clientTransferProhibited
+   Domain Status: clientUpdateProhibited https://icann.org/epp#clientUpdateProhibited
+   Name Server: NS1.ISPCONTROL.NET
+   Name Server: NS2.ISPCONTROL.NET
+   Name Server: NS3.ISPCONTROL.NET
+   Registrar Abuse Contact Email: abuse@rebel.com
+   Registrar Abuse Contact Phone: 1-866-497-3235
+   Registrar IANA ID: 600
+   Registrar URL: http://www.rebel.com
+   Registrar WHOIS Server: whois.rebel.com
+   Registrar: Rebel Ltd
+   Registry Expiry Date: 2027-07-27T11:15:15Z
+   Updated Date: 2026-07-28T08:12:40Z
+Creation Date: 2021-07-27T11:15:15Z
+DNSSEC: unsigned
+Domain Status: 
+Name Server: 
+Name Server: ns1.ispcontrol.net
+Name Server: ns2.ispcontrol.net
+Name Server: ns3.ispcontrol.net
+Registrar Abuse Contact Email: abuse@rebel.com
+Registrar Abuse Contact Phone: 1-844-548-2157
+Registrar IANA ID: 600
+Registrar Registration Expiration Date: 2027-07-27T11:15:15Z
+Registrar URL: http://www.Rebel.com
+Registrar WHOIS Server: whois.Rebel.com
+Registrar: Rebel.com
+Registrars.
+Updated Date: 2026-06-12T06:47:13Z
+registrar's sponsorship of the domain name registration in the registry is
+registrar.  Users may consult the sponsoring registrar's Whois database to
+
+## TLS certificate (ywamsantacruz.com:443)
+subject=CN=*.ywamsantacruz.com
+issuer=C=US, O=Let's Encrypt, CN=YR2
+notBefore=Nov  2 00:18:45 2026 GMT
+notAfter=Jan 31 00:18:44 2027 GMT
+X509v3 Subject Alternative Name: 
+    DNS:*.ywamsantacruz.com, DNS:ywamsantacruz.com
+
+## HTTP http://ywamsantacruz.com/
+HTTP/1.1 301 Moved Permanently
+Location: https://ywamsantacruz.com/
+Server: LiteSpeed
+
+## HTTP https://ywamsantacruz.com/
+HTTP/2 200 
+server: LiteSpeed
+alt-svc: h3=":443"; ma=2592000, h3-29=":443"; ma=2592000
+
+## HTTP http://www.ywamsantacruz.com/
+HTTP/1.1 301 Moved Permanently
+Location: https://ywamsantacruz.com/
+Server: LiteSpeed
+
+## HTTP https://www.ywamsantacruz.com/
+HTTP/2 301 
+location: https://ywamsantacruz.com/
+server: LiteSpeed
+alt-svc: h3=":443"; ma=2592000, h3-29=":443"; ma=2592000
