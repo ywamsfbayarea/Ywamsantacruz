@@ -4,7 +4,7 @@ name: Build site
 # every morning (so school dates that have finished drop off the pages by themselves), and by hand from the Actions tab.
 on:
   push:
-    branches: [main]
+    branches: [main, 'claude/**']
     paths: ['content/**', 'assets/**', 'admin/**', 'build.py', 'tools/check_links.py', 'tools/check_site.py', '.github/workflows/build.yml']
   schedule:
     - cron: '17 9 * * *'   # 09:17 UTC = 1:17 / 2:17 am in Santa Cruz
@@ -39,15 +39,15 @@ jobs:
         run: python3 build.py
         env:
           SITE_URL: ${{ vars.SITE_URL || 'https://ywamsantacruz.com' }}
-          # Staging (before the domain moves) is at https://ywamsfbayarea.github.io/<repo>/: set repository variables
-          # SITE_BASE=/<repo>/ and INDEXING=0 so links work and search engines stay away. Delete both at launch
-          # (docs/LAUNCH.md).
-          BASE: ${{ vars.SITE_BASE || '/' }}
-          INDEXING: ${{ vars.INDEXING || '1' }}
+          # Until launch the site is a staging copy at https://ywamsfbayarea.github.io/Ywamsantacruz/ that search engines
+          # are told to ignore (noindex + robots.txt Disallow). At launch set the repository variables SITE_BASE=/ and
+          # INDEXING=1 (Settings → Secrets and variables → Actions → Variables; docs/LAUNCH.md step 5).
+          BASE: ${{ vars.SITE_BASE || '/Ywamsantacruz/' }}
+          INDEXING: ${{ vars.INDEXING || '0' }}
       - name: Check links and pages
         run: |
-          BASE="${{ vars.SITE_BASE || '/' }}" python3 tools/check_links.py
-          BASE="${{ vars.SITE_BASE || '/' }}" python3 tools/check_site.py
+          BASE="${{ vars.SITE_BASE || '/Ywamsantacruz/' }}" python3 tools/check_links.py
+          BASE="${{ vars.SITE_BASE || '/Ywamsantacruz/' }}" python3 tools/check_site.py
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
