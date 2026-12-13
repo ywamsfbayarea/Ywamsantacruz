@@ -60,6 +60,7 @@ class Crawler:
         self.queue, self.seen, self.pages, self.assets = [], set(), {}, {}
         self.external = {}       # url -> set(found on)
         self.css_done = set()
+        self.last, self.rate_limited = 0.0, 0
         self.platform = {}
         for d in ('source/pages', 'source/files', 'source/css', 'source/api'):
             os.makedirs(os.path.join(out, d), exist_ok=True)
@@ -86,15 +87,33 @@ class Crawler:
         return urllib.parse.urlunparse(p)
 
     def get(self, url, **kw):
-        for attempt in range(3):
+        """Every request goes through here: at most one request per `delay` seconds to the old host (its LiteSpeed
+        rate limiter answers 429 to anything faster), and 429/503 answers wait for Retry-After and try again."""
+        internal = self.internal(url)
+        for attempt in range(6):
+            if internal:
+                wait = self.last + self.delay - time.time()
+                if wait > 0: time.sleep(wait)
+                self.last = time.time()
             try:
                 r = self.s.get(url, timeout=40, **kw)
-                if 'charset' not in r.headers.get('content-type', '').lower(): r.encoding = 'utf-8'
-                return r
             except requests.RequestException as e:
-                if attempt == 2:
+                if attempt >= 2:
                     print('  FAIL', url, e, file=sys.stderr); return None
-                time.sleep(3)
+                time.sleep(5); continue
+            if r.status_code in (429, 503) and internal and attempt < 5:
+                try: ra = int(r.headers.get('retry-after', '0'))
+                except ValueError: ra = 0
+                pause = max(ra, 30 * (attempt + 1))
+                self.rate_limited += 1
+                print('  %d on %s; waiting %ds' % (r.status_code, url, pause), flush=True)
+                if self.rate_limited == 1:
+                    json.dump({'status': r.status_code, 'headers': dict(r.headers), 'body': r.text[:3000]},
+                              open(os.path.join(self.out, 'rate-limit-sample.json'), 'w'), indent=1)
+                time.sleep(pause); continue
+            if 'charset' not in r.headers.get('content-type', '').lower(): r.encoding = 'utf-8'
+            return r
+        return r
 
     def local_name(self, url, kind):
         p = urllib.parse.urlparse(url)
@@ -162,7 +181,7 @@ class Crawler:
         api = os.path.join(self.out, 'source/api')
         json.dump(r.json(), open(os.path.join(api, 'wp-json-index.json'), 'w'), indent=1)
         for kind in ('pages', 'posts', 'media', 'categories', 'tags', 'users', 'menus', 'menu-items', 'navigation',
-                     'tribe_events', 'events'):
+                     'project', 'project_category', 'blocks', 'comments'):
             items, page = [], 1
             while page < 50:
                 r = self.get('%s/wp-json/wp/v2/%s?per_page=100&page=%d' % (self.base, kind, page))
@@ -175,6 +194,8 @@ class Crawler:
             if items:
                 if kind == 'users':   # public author slugs/names only
                     items = [{k: i.get(k) for k in ('id', 'name', 'slug')} for i in items]
+                if kind == 'comments':   # count only: commenters' names/emails are personal data and stay out of the repo
+                    items = [{'post': i.get('post'), 'date': i.get('date')} for i in items]
                 json.dump(items, open(os.path.join(api, 'wp-%s.json' % kind), 'w'), indent=1)
                 print('wp-json', kind, len(items))
                 for i in items:
@@ -338,7 +359,6 @@ class Crawler:
             elif r is not None and r.ok and self.internal(cur):
                 self.add_asset(cur, ref, 'linked-file')
             self.pages[url] = rec
-            time.sleep(self.delay)
         if self.queue: print('STOPPED at max pages; not crawled:', len(self.queue))
         self.not_crawled = [u for u, _ in self.queue]
 
@@ -360,7 +380,8 @@ class Crawler:
             a['saved_as'] = os.path.relpath(fn, self.out)
             if os.path.exists(fn): ok += 1; continue
             try:
-                r = self.s.get(url, timeout=60, stream=True)
+                r = self.get(url, stream=True) if self.internal(url) else self.s.get(url, timeout=60, stream=True)
+                if r is None: raise RuntimeError('no response')
                 a['status'] = r.status_code
                 a['content_type'] = r.headers.get('content-type', '')
                 if not r.ok: fail += 1; a.pop('saved_as'); continue
@@ -374,7 +395,6 @@ class Crawler:
                 open(fn, 'wb').write(b''.join(chunks)); ok += 1
             except Exception as e:
                 a['error'] = repr(e); a.pop('saved_as', None); fail += 1
-            time.sleep(self.delay / 3)
         print('assets saved:', ok, 'failed:', fail)
 
     def check_links(self):
@@ -400,6 +420,7 @@ class Crawler:
     def write(self):
         gens = sorted({p.get('generator') for p in self.pages.values() if p.get('generator')})
         hosts = sorted({h for p in self.pages.values() for h in p.get('script_hosts', [])})
+        self.platform['rate_limited_responses'] = self.rate_limited
         self.platform.update({'generators': gens, 'script_hosts': hosts,
                               'pages_crawled': len(self.pages), 'sitemap_urls': len(getattr(self, 'sitemap_urls', [])),
                               'not_crawled': getattr(self, 'not_crawled', []),
@@ -427,7 +448,7 @@ def main():
     ap.add_argument('--out', default=os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(
         os.path.abspath(__file__)))), 'audit'))
     ap.add_argument('--max-pages', type=int, default=3000)
-    ap.add_argument('--delay', type=float, default=0.4)
+    ap.add_argument('--delay', type=float, default=2.0)
     ap.add_argument('--no-external', action='store_true')
     a = ap.parse_args()
     c = Crawler(a.base, a.out, a.alias, a.max_pages, a.delay, not a.no_external)

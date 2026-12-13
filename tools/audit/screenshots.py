@@ -64,6 +64,7 @@ with sync_playwright() as p:
         for u in urls:
             print(kind, u, flush=True)
             shoot(page, u, os.path.join(out, kind, name(u) + '.jpg'))
+            page.wait_for_timeout(2500)   # be gentle with the old host's rate limiter
         ctx.close()
     b.close()
 print('screenshots:', len(urls), 'pages x 2')
