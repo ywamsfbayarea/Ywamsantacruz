@@ -9,7 +9,7 @@ q() { dig +noall +answer +nottlid "$@" 2>/dev/null | sort; }
 echo "# Public DNS records for $D (exported $(date -u +%FT%TZ) from $(hostname))"
 echo "# Resolver: 1.1.1.1 and 8.8.8.8. Read-only lookups."
 for t in SOA NS A AAAA CNAME MX TXT CAA DS DNSKEY HTTPS; do
-  echo; echo "## $D $t"; q @1.1.1.1 "$D" "$t"
+  echo; echo "## $D $t"; q @1.1.1.1 "$D" "$t" | awk '$3=="SOA"{$5="(contact-email-redacted)."}1'
 done
 for h in www mail webmail email calendar drive docs sites apply give donate shop blog staging dev test admin portal \
          cpanel ftp autodiscover autoconfig _domainconnect m old new store events; do
@@ -25,7 +25,7 @@ for s in _mta-sts _smtp._tls _github-pages-challenge-ywamsfbayarea _github-chall
   r=$(q @1.1.1.1 "$s.$D" TXT); [ -n "$r" ] && { echo; echo "## $s.$D TXT"; echo "$r"; }
 done
 echo; echo "## Cross-check with 8.8.8.8 (A, MX, NS)"; q @8.8.8.8 "$D" A; q @8.8.8.8 "$D" MX; q @8.8.8.8 "$D" NS
-echo; echo "## DNSSEC (delv / dig +dnssec)"; dig +dnssec +short @1.1.1.1 "$D" SOA 2>/dev/null | head -5
+echo; echo "## DNSSEC signatures (RRSIG records on the SOA; 0 = not signed)"; dig +dnssec @1.1.1.1 "$D" SOA 2>/dev/null | grep -c RRSIG
 echo; echo "## WHOIS (registrar, dates, nameservers, status)"
 whois "$D" 2>/dev/null | grep -iE '^\s*(registrar|registrar url|creation date|registry expiry date|registrar registration expiration date|updated date|name server|domain status|dnssec)' | sort -u
 echo; echo "## TLS certificate ($D:443)"

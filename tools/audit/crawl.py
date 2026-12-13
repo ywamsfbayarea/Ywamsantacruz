@@ -61,6 +61,7 @@ class Crawler:
         self.external = {}       # url -> set(found on)
         self.css_done = set()
         self.last, self.rate_limited = 0.0, 0
+        self.media_library = {}
         self.platform = {}
         for d in ('source/pages', 'source/files', 'source/css', 'source/api'):
             os.makedirs(os.path.join(out, d), exist_ok=True)
@@ -180,8 +181,10 @@ class Crawler:
         self.platform['wordpress_rest'] = True
         api = os.path.join(self.out, 'source/api')
         json.dump(r.json(), open(os.path.join(api, 'wp-json-index.json'), 'w'), indent=1)
-        for kind in ('pages', 'posts', 'media', 'categories', 'tags', 'users', 'menus', 'menu-items', 'navigation',
-                     'project', 'project_category', 'blocks', 'comments'):
+        # This repository is public: only what the live site already publishes on its pages goes in. The media library
+        # is summarised (counts by type), not downloaded: it can hold files that were never linked from a page.
+        # No users, no comments. A complete private backup is the host's cPanel backup (docs/BACKUP-AND-ROLLBACK.md).
+        for kind in ('pages', 'posts', 'media', 'categories', 'tags', 'project', 'project_category'):
             items, page = [], 1
             while page < 50:
                 r = self.get('%s/wp-json/wp/v2/%s?per_page=100&page=%d' % (self.base, kind, page))
@@ -192,15 +195,21 @@ class Crawler:
                 items += data; page += 1
                 if page > int(r.headers.get('X-WP-TotalPages', '1')): break
             if items:
-                if kind == 'users':   # public author slugs/names only
-                    items = [{k: i.get(k) for k in ('id', 'name', 'slug')} for i in items]
-                if kind == 'comments':   # count only: commenters' names/emails are personal data and stay out of the repo
-                    items = [{'post': i.get('post'), 'date': i.get('date')} for i in items]
+                if kind == 'media':
+                    self.media_library = {i.get('source_url'): {'id': i.get('id'), 'mime': i.get('mime_type'),
+                                          'alt': i.get('alt_text'), 'post': i.get('post'),
+                                          'w': (i.get('media_details') or {}).get('width'),
+                                          'h': (i.get('media_details') or {}).get('height')} for i in items}
+                    by = {}
+                    for i in items: by[i.get('mime_type')] = by.get(i.get('mime_type'), 0) + 1
+                    json.dump({'total': len(items), 'by_type': by}, open(os.path.join(api, 'wp-media-summary.json'), 'w'), indent=1)
+                    print('wp-json media', len(items)); continue
+                for i in items:                 # author ids only, never author details
+                    i.pop('_links', None)
                 json.dump(items, open(os.path.join(api, 'wp-%s.json' % kind), 'w'), indent=1)
                 print('wp-json', kind, len(items))
                 for i in items:
                     if kind in ('pages', 'posts') and i.get('link'): self.enqueue(i['link'])
-                    if kind == 'media' and i.get('source_url'): self.add_asset(self.norm(i['source_url']), None)
 
     # ------------------------------------------------------------------ page parsing
     def parse(self, url, html, rec):
@@ -374,6 +383,9 @@ class Crawler:
     # ------------------------------------------------------------------ assets + external links
     def download_assets(self):
         ok = fail = 0
+        for u, a in self.assets.items():
+            m = self.media_library.get(u)
+            if m: a['library'] = m
         for url, a in sorted(self.assets.items()):
             if not url: continue
             fn = os.path.join(self.out, self.local_name(url, 'file'))

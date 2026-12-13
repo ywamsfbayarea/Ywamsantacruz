@@ -2,7 +2,7 @@
 # Resolver: 1.1.1.1 and 8.8.8.8. Read-only lookups.
 
 ## ywamsantacruz.com SOA
-ywamsantacruz.com.	IN	SOA	ns1.ispcontrol.net. lindsaymlaidlaw.gmail.com. 2026110201 3600 1800 1209600 86400
+ywamsantacruz.com.	IN	SOA	ns1.ispcontrol.net. (contact-email-redacted). 2026110201 3600 1800 1209600 86400
 
 ## ywamsantacruz.com NS
 ywamsantacruz.com.	IN	NS	ns1.ispcontrol.net.
@@ -76,7 +76,7 @@ ywamsantacruz.com.	IN	NS	ns3.ispcontrol.net.
 ywamsantacruz.com.	IN	NS	ns4.ispcontrol.net.
 
 ## DNSSEC (delv / dig +dnssec)
-ns1.ispcontrol.net. lindsaymlaidlaw.gmail.com. 2026110201 3600 1800 1209600 86400
+ns1.ispcontrol.net. (contact-email-redacted). 2026110201 3600 1800 1209600 86400
 
 ## WHOIS (registrar, dates, nameservers, status)
    Creation Date: 2021-07-27T11:15:15Z
