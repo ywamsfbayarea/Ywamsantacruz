@@ -1,0 +1,19 @@
+{
+ "status": 429,
+ "headers": {
+  "Connection": "Keep-Alive",
+  "Keep-Alive": "timeout=5, max=100",
+  "Cache-Control": "private, no-cache, no-store, must-revalidate, max-age=0",
+  "Pragma": "no-cache",
+  "cf-edge-cache": "no-cache",
+  "Expires": "Wed, 11 Jan 1984 05:00:00 GMT",
+  "Retry-After": "60",
+  "Content-Type": "text/plain; charset=UTF-8",
+  "Content-Length": "61",
+  "Content-Encoding": "gzip",
+  "Vary": "Accept-Encoding",
+  "Date": "Mon, 14 Dec 2026 00:36:33 GMT",
+  "Server": "LiteSpeed"
+ },
+ "body": "Rate limit exceeded. Please retry later.\n"
+}
