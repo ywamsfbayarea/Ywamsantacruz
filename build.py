@@ -216,7 +216,7 @@ def render_item(it, key, ctx, width):
         extra = ''
         try: ratio = float(it.get('ratio') or 0)
         except (TypeError, ValueError): ratio = 0
-        if 5 <= ratio <= 400:  # cropped to a fixed shape, like Squarespace did (height as % of width)
+        if 5 <= ratio <= 400:  # cropped to a fixed shape, like the old site did (height as % of width)
             try: fx, fy = [float(x) * 100 for x in str(it.get('focus') or '0.5,0.5').split(',')]
             except ValueError: fx = fy = 50
             extra = 'style="aspect-ratio:100/%g;object-fit:cover;object-position:%.0f%% %.0f%%"' % (ratio, fx, fy)
@@ -235,7 +235,7 @@ def render_item(it, key, ctx, width):
         try: lat, lng, z = float(it['lat']), float(it['lng']), int(it.get('zoom') or 12)
         except Exception: return ''
         z = max(1, min(z, 20))
-        # no key needed for this embed; the old Squarespace map was a grey Google map too
+        # no key needed for this embed; a plain Google map, like the old site
         src = 'https://maps.google.com/maps?q=%.6f,%.6f&z=%d&output=embed' % (lat, lng, z)
         link = 'https://www.google.com/maps/search/?api=1&query=%.6f%%2C%.6f' % (lat, lng)
         h = max(250, min(int(it.get('size') or 12) * 35, 700))
@@ -815,7 +815,7 @@ def main():
     for size in SIZES:
         d = os.path.join(ROOT, '_cache', 'w%d' % size)
         if os.path.isdir(d): shutil.copytree(d, os.path.join(OUT, 'uploads', 'w%d' % size))
-    # old addresses -> new pages (Squarespace URL mappings and menu folders)
+    # old addresses -> new pages (the old WordPress addresses, content/redirects.json)
     rp = os.path.join(CONTENT, 'redirects.json')
     for r in (json.load(open(rp)).get('redirects', []) if os.path.exists(rp) else []):
         src, dst = str(r.get('from', '')), url(r.get('to'))

@@ -1,8 +1,8 @@
 # Security
 
 ## Reporting a problem
-If you find a security problem in this website, please email the YWAM Santa Cruz office (address on
-https://ywamsantacruz.com/contact/) or open a private report under this repository's **Security → Report a
+If you find a security problem in this website, please email the YWAM Santa Cruz office (the address in the
+"Have questions? Contact us" band and the footer of every page) or open a private report under this repository's **Security → Report a
 vulnerability**. Please don't open a public issue for it.
 
 ## How the site is protected
@@ -20,13 +20,17 @@ widget). `object-src 'none'`, `base-uri 'self'`, `form-action` limited to this s
 **Everything editors type is cleaned.** Rich text is rebuilt from a real HTML parse with an allow-list of tags (`rich()`
 in build.py); links may only be site paths, https, mailto or tel. Only administrators can add or change embedded code.
 
-**Forms** (contact, interest, application questions) go to a Cloudflare Worker (`service/`):
+**Forms** (contact, applications, references, staff, outreach and event sign-ups) go to a Cloudflare Worker (`service/`):
 - Checks: allowed origin only (CORS), Cloudflare Turnstile (when the secret is set), a hidden honeypot field, at most
-  30 fields of 5,000 characters, **5 messages per visitor per 10 minutes**, server-side validation of every field.
+  100 fields of 5,000 characters, **5 messages per visitor per 10 minutes**, server-side validation of every field.
 - **Nothing a visitor sends is stored.** The message is emailed to the team (Resend) and forgotten. For the rate limit
   only a salted hash of the visitor's IP address and a time are kept, for one hour.
-- Applicant details therefore live only in the team's Google Workspace mailboxes, never in this repository or on the
-  website. Full school applications stay with YWAM's existing application system (the Apply buttons link to it).
+- Applicant details therefore live only in the team's mailbox, never in this repository or on the website. The
+  application forms ask for sensitive answers (health, background, details of minors), so: the email goes only to the
+  address set in Admin → Settings (`form_email`), mail travels over TLS, and the staff who read it should keep it in
+  the Google Workspace account and delete it when the application is decided. The new site only goes live after the office has
+  sent test applications through every form and approved them (docs/LAUNCH.md); until then the old WordPress site and
+  its Gravity Forms stay in use at ywamsantacruz.com.
 - Donations: the site never sees card details. Give buttons go to Click & Pledge's own secure pages.
 
 **Admin page** (`/admin/`): email + password accounts (PBKDF2-SHA256, 100,000 rounds), sessions expire after 45 minutes

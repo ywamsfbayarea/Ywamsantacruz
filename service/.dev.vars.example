@@ -1,0 +1,9 @@
+# Copy to service/.dev.vars for local testing only (git-ignored). Never commit real values.
+# In production these are Cloudflare Worker secrets (see service/README.md, step 3).
+SETUP_KEY=a-long-made-up-phrase-for-local-testing
+GITHUB_TOKEN=github_pat_REPLACE_ME
+RESEND_KEY=re_REPLACE_ME
+TURNSTILE_SECRET=1x0000000000000000000000000000000AA
+FORM_TO=office@example.org
+# Local testing from the staging/preview site:
+# ALLOWED_ORIGINS=http://localhost:8791,https://ywamsfbayarea.github.io

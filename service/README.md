@@ -34,7 +34,7 @@ GitHub key (the admin page explains how), and every editor signs in with a name 
 
 ## 3. The service's secrets (Cloudflare dashboard)
 
-Easiest: GitHub → the `website` repository → **Settings → Secrets and variables → Actions → New repository secret**, then
+Easiest: GitHub → the `Ywamsantacruz` repository → **Settings → Secrets and variables → Actions → New repository secret**, then
 **Actions → Deploy admin service → Run workflow**, which copies them to Cloudflare as encrypted secrets. Use these names
 (the GitHub key is called `ADMIN_GITHUB_TOKEN` there, because GitHub reserves names starting with `GITHUB_`).
 Or in Cloudflare: Workers & Pages → **ywamsantacruz-admin → Settings → Variables and Secrets → Add**, type **Secret**:
@@ -57,7 +57,7 @@ Deploying again never removes these secrets.
 1. Sign up at https://resend.com → **Domains → Add domain** → `ywamsantacruz.com`.
 2. Resend shows three or four DNS records (on `send.ywamsantacruz.com` and `resend._domainkey`).
    They don't touch your existing email records (MX), so email to your current addresses keeps working.
-3. At your domain's DNS provider (GoDaddy: My Products → ywamsantacruz.com → **DNS**) → **Add record** for each one,
+3. At your domain's DNS provider (Cloudflare → ywamsantacruz.com → **DNS → Records** after the move; before it, cPanel → **Zone Editor** at the old host) → **Add record** for each one,
    copying the type, name and value exactly. Back in Resend press **Verify** (it can take up to an hour).
 4. Resend → **API Keys → Create API key**, permission "Sending access", domain `ywamsantacruz.com`.
    Copy it and paste it into the Worker's `RESEND_KEY` secret (step 3).
@@ -101,7 +101,7 @@ the address `<service address>/form`, then publish.
 - `GET /pages` lists `content/pages/` with each page's title, address and type (one GraphQL request; falls back to the
   file names).
 - `POST /form` (public, CORS limited to `ALLOWED_ORIGINS`): JSON `{form, page, fields: {label: value}, website}`.
-  `website` is a hidden honeypot: if filled, the message is dropped quietly. Up to 30 fields, 5,000 characters each,
+  `website` is a hidden honeypot: if filled, the message is dropped quietly. Up to 100 fields (the Apply form has 60), 5,000 characters each,
   5 messages per visitor per 10 minutes. Emailed to settings.json `form_email` (cached 5 minutes) or `FORM_TO`, with
   reply-to set to the visitor's email field. Answers `{ok: true, message}` or `{error}` with status 400/403/413/429/502/503.
   Nothing from the message is stored; the rate limit keeps a salted hash of the visitor's IP and a time, for an hour.

@@ -23,7 +23,7 @@ const PBKDF2_ITER = 100000;                       // the highest Cloudflare Work
 const ROLES = ['admin', 'editor', 'contributor'];
 const ROLE_NAME = { admin: 'Administrator', editor: 'Editor', contributor: 'Contributor' };
 const SITE_NAME = 'YWAM Santa Cruz';
-const FORM_MAX_FIELDS = 30, FORM_MAX_VALUE = 5000, FORM_LIMIT = 5, FORM_WINDOW = 10 * 60, FORM_MAX_BYTES = 200000;
+const FORM_MAX_FIELDS = 100, FORM_MAX_VALUE = 5000, FORM_LIMIT = 5, FORM_WINDOW = 10 * 60, FORM_MAX_BYTES = 200000;
 
 /* ------------------------------------------------------------------ small helpers */
 const now = () => Math.floor(Date.now() / 1000);
