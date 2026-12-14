@@ -368,6 +368,7 @@ class Crawler:
             elif r is not None and r.ok and self.internal(cur):
                 self.add_asset(cur, ref, 'linked-file')
             self.pages[url] = rec
+            if n % 25 == 0: self.write()     # progress survives an interrupted run
         if self.queue: print('STOPPED at max pages; not crawled:', len(self.queue))
         self.not_crawled = [u for u, _ in self.queue]
 
