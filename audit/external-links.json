@@ -1,1 +1,77 @@
-{}
+{
+ "https://connect.clickandpledge.com/w/Form/e8f3c42e-ee7c-4b0e-95f2-a7db5b08c114": {
+  "final": "https://connect.clickandpledge.com/w/Form/e8f3c42e-ee7c-4b0e-95f2-a7db5b08c114",
+  "found_on": [
+   "https://ywamsantacruz.com/",
+   "https://ywamsantacruz.com/1131-2/",
+   "https://ywamsantacruz.com/1131-2/page/2/",
+   "https://ywamsantacruz.com/alabasterworship/",
+   "https://ywamsantacruz.com/apostello-application/",
+   "https://ywamsantacruz.com/apostello/",
+   "https://ywamsantacruz.com/apply/",
+   "https://ywamsantacruz.com/author/lindsay/",
+   "https://ywamsantacruz.com/author/shane/",
+   "https://ywamsantacruz.com/beliefs-and-values/",
+   "https://ywamsantacruz.com/bible-school-staff-gathering/",
+   "https://ywamsantacruz.com/biblecorecourse/",
+   "https://ywamsantacruz.com/bring-a-team/",
+   "https://ywamsantacruz.com/category/uncategorized/",
+   "https://ywamsantacruz.com/donate/",
+   "https://ywamsantacruz.com/dts/",
+   "https://ywamsantacruz.com/endbiblepovertynow/",
+   "https://ywamsantacruz.com/gallery/",
+   "https://ywamsantacruz.com/hello-world/",
+   "https://ywamsantacruz.com/ignite/"
+  ],
+  "status": 200
+ },
+ "https://gravatar.com": {
+  "final": "https://gravatar.com/",
+  "found_on": [
+   "https://ywamsantacruz.com/hello-world/"
+  ],
+  "status": 200
+ },
+ "https://lindsaylaidlaw.com": {
+  "final": "https://rosewaylab.com/about/",
+  "found_on": [
+   "https://ywamsantacruz.com/",
+   "https://ywamsantacruz.com/apply/",
+   "https://ywamsantacruz.com/beliefs-and-values/",
+   "https://ywamsantacruz.com/biblecorecourse/",
+   "https://ywamsantacruz.com/bring-a-team/",
+   "https://ywamsantacruz.com/donate/",
+   "https://ywamsantacruz.com/dts/",
+   "https://ywamsantacruz.com/ignite/",
+   "https://ywamsantacruz.com/ignite1__trashed/application/",
+   "https://ywamsantacruz.com/outreach-inquiry/",
+   "https://ywamsantacruz.com/references/",
+   "https://ywamsantacruz.com/staff-opportunities/",
+   "https://ywamsantacruz.com/ywam-santa-cruz/"
+  ],
+  "status": 200
+ },
+ "https://wordpress.org/": {
+  "final": "https://wordpress.org/",
+  "found_on": [
+   "https://ywamsantacruz.com/hello-world/"
+  ],
+  "status": 200
+ },
+ "https://www.ywamsanfrancisco.org/give": {
+  "final": "https://ywamsanfrancisco.org/give/",
+  "found_on": [
+   "https://ywamsantacruz.com/donate/"
+  ],
+  "status": 200
+ },
+ "https://ywam.org/": {
+  "final": "https://ywam.org/",
+  "found_on": [
+   "https://ywamsantacruz.com/",
+   "https://ywamsantacruz.com/dts/",
+   "https://ywamsantacruz.com/gallery/"
+  ],
+  "status": 200
+ }
+}

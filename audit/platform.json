@@ -1,10 +1,16 @@
 {
  "wordpress_rest": true,
- "generators": [],
- "script_hosts": [],
- "pages_crawled": 1,
- "sitemap_urls": 0,
+ "rate_limited_responses": 0,
+ "generators": [
+  "Divi v.4.27.5"
+ ],
+ "script_hosts": [
+  "resources.connect.clickandpledge.com",
+  "ywamsantacruz.com"
+ ],
+ "pages_crawled": 38,
+ "sitemap_urls": 33,
  "not_crawled": [],
- "crawled_at": "2026-12-13T23:31:33Z",
+ "crawled_at": "2026-12-14T01:21:52Z",
  "base": "https://ywamsantacruz.com"
 }

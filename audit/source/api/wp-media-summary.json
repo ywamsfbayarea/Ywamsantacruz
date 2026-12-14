@@ -1,0 +1,10 @@
+{
+ "total": 142,
+ "by_type": {
+  "image/png": 51,
+  "image/jpeg": 83,
+  "video/quicktime": 3,
+  "video/mp4": 2,
+  "application/pdf": 3
+ }
+}
