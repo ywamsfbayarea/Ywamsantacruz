@@ -349,7 +349,8 @@ class Crawler:
             rec['status'] = r.status_code if r is not None else 0
             ctype = r.headers.get('content-type', '') if r is not None else ''
             rec['content_type'] = ctype
-            print('[%d/%d] %s %s' % (n, n + len(self.queue), rec['status'], url), flush=True)
+            print('[%d/%d] %s %s  (%s, %d rate-limit waits so far)' % (n, n + len(self.queue), rec['status'], url,
+                  time.strftime('%H:%M:%S'), self.rate_limited), flush=True)
             if r is not None and r.ok and 'html' in ctype and self.internal(cur):
                 if n == 1:
                     json.dump(dict(r.headers), open(os.path.join(self.out, 'headers.json'), 'w'), indent=1)
