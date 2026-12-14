@@ -1,0 +1,44 @@
+{
+ "redirects": [
+  {
+   "from": "/1131-2/",
+   "to": "/blog/"
+  },
+  {
+   "from": "/1131-2/page/2/",
+   "to": "/blog/"
+  },
+  {
+   "from": "/ignite1__trashed/application/",
+   "to": "/ignite/application/"
+  },
+  {
+   "from": "/sustainable living/",
+   "to": "/sustainable-living/"
+  },
+  {
+   "from": "/author/lindsay/",
+   "to": "/blog/"
+  },
+  {
+   "from": "/author/shane/",
+   "to": "/blog/"
+  },
+  {
+   "from": "/category/uncategorized/",
+   "to": "/blog/"
+  },
+  {
+   "from": "/hello-world/",
+   "to": "/blog/"
+  },
+  {
+   "from": "/worshiptrack/",
+   "to": "/alabasterworship/"
+  },
+  {
+   "from": "/sustainable%20living/",
+   "to": "/sustainable-living/"
+  }
+ ]
+}

@@ -1,0 +1,74 @@
+{
+ "path": "/ignite/",
+ "title": "Ignite New",
+ "seo_title": "Ignite New - YWAM Santa Cruz",
+ "description": "",
+ "type": "page",
+ "sections": [
+  {
+   "id": "s1",
+   "items": [
+    {
+     "t": "text",
+     "html": "<h1>IGNITE</h1>"
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "items": [
+    {
+     "t": "text",
+     "html": "<h3 class=\"ta-center\">Get ready for an unforgettable two-week adventure!</h3>"
+    },
+    {
+     "t": "text",
+     "html": "<p>Get ready for an unforgettable two-week adventure! You’ll explore the beauty of the Santa Cruz Mountains, take on epic challenges, and grow deeper in your faith alongside new friends. Then we’ll head into the heart of San Francisco to bring God’s love to the city in real, hands-on ways.</p><p><strong>Adventure. Purpose. Jesus. </strong></p><p><strong>Make your summer meaningful!</strong></p>"
+    },
+    {
+     "t": "row",
+     "cols": [
+      {
+       "span": 6,
+       "items": [
+        {
+         "t": "text",
+         "html": "<h3 class=\"ta-center\">Details</h3>"
+        },
+        {
+         "t": "text",
+         "html": "<p><strong>Ages: </strong>13-17</p><p><strong>Dates: </strong>July 11-23rd 2027</p><p><strong>Location:</strong><br>July 11th-18th at YWAM Santa Cruz (Boulder Creek, CA)<br>July 18th-22nd at YWAM San Francisco (357 Ellis Street)</p><p><strong>Registration deadline:</strong> June 27th</p>"
+        },
+        {
+         "t": "text",
+         "html": "<h3 class=\"ta-center\">Cost</h3>"
+        },
+        {
+         "t": "text",
+         "html": "<p><strong>Cost: </strong>$1,000 per person</p><p>Please inquire for information on scholarships or discounts on siblings<br>**Early Bird discount: $75 off if you apply before May 16th</p>"
+        },
+        {
+         "t": "button",
+         "text": "Apply for IGNITE",
+         "url": "/ignite/application/",
+         "align": "left"
+        }
+       ]
+      },
+      {
+       "span": 6,
+       "items": [
+        {
+         "t": "image",
+         "src": "uploads/IMG_4165-1.jpg",
+         "alt": ""
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "https://ywamsantacruz.com/ignite/"
+}

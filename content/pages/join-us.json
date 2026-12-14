@@ -1,0 +1,66 @@
+{
+ "path": "/join-us/",
+ "title": "Join Us",
+ "seo_title": "Join Us - YWAM Santa Cruz",
+ "description": "",
+ "type": "index",
+ "contact_strip": false,
+ "sections": [
+  {
+   "id": "s1",
+   "items": [
+    {
+     "t": "text",
+     "html": "<h1>JOIN US</h1>"
+    }
+   ],
+   "background": {
+    "src": "uploads/IMG_9193.jpg"
+   }
+  },
+  {
+   "id": "s2",
+   "items": [
+    {
+     "t": "button",
+     "text": "JOIN STAFF",
+     "url": "/staff-opportunities/",
+     "align": "left",
+     "image": "uploads/IMG_9745.jpg"
+    },
+    {
+     "t": "button",
+     "text": "ACTS 2:42 Gathering",
+     "url": "/bible-school-staff-gathering/",
+     "align": "left",
+     "image": "uploads/P1060309-1.jpg"
+    },
+    {
+     "t": "button",
+     "text": "OUTREACH INQUIRY",
+     "url": "/outreach-inquiry/",
+     "align": "left",
+     "image": "uploads/IMG_2100.jpg"
+    },
+    {
+     "t": "button",
+     "text": "ALABASTER WORSHIP",
+     "url": "/alabasterworship/",
+     "align": "left",
+     "image": "uploads/4.jpg"
+    },
+    {
+     "t": "button",
+     "text": "END BIBLE POVERTY NOW",
+     "url": "/endbiblepovertynow/",
+     "align": "left",
+     "image": "uploads/17-2.jpg"
+    }
+   ],
+   "background": {
+    "tone": "clay"
+   }
+  }
+ ],
+ "source": "https://ywamsantacruz.com/join-us/"
+}

@@ -1,0 +1,271 @@
+{
+ "path": "/dts/",
+ "title": "Discipleship Training School Secondary",
+ "seo_title": "Discipleship Training School Secondary - YWAM Santa Cruz",
+ "description": "",
+ "type": "page",
+ "sections": [
+  {
+   "id": "s1",
+   "items": [
+    {
+     "t": "text",
+     "html": "<h1>DISCIPLESHIP TRAINING SCHOOL</h1>"
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "items": [
+    {
+     "t": "text",
+     "html": "<h2>DTS TRACKS</h2>"
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "items": [
+    {
+     "t": "row",
+     "cols": [
+      {
+       "span": 4,
+       "items": [
+        {
+         "t": "text",
+         "html": "<h4>SUSTAINABLE LIVING</h4>"
+        }
+       ]
+      },
+      {
+       "span": 4,
+       "items": [
+        {
+         "t": "text",
+         "html": "<h2>PHYSICAL FITNESS</h2>"
+        }
+       ]
+      },
+      {
+       "span": 4,
+       "items": [
+        {
+         "t": "text",
+         "html": "<h2>MUSIC</h2>"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "items": [
+    {
+     "t": "countdown",
+     "title": "DAYS UNTIL DTS",
+     "until": "2026-09-14T17:22:00Z"
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "items": [
+    {
+     "t": "button",
+     "text": "SAVE YOUR SPOT",
+     "url": "/apply/",
+     "align": "center"
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "items": [
+    {
+     "t": "text",
+     "html": "<h2>WHAT IS A DISCIPLESHIP TRAINING SCHOOL?</h2>"
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "items": [
+    {
+     "t": "row",
+     "cols": [
+      {
+       "span": 6,
+       "items": [
+        {
+         "t": "image",
+         "src": "uploads/2-2.jpg",
+         "alt": "YWAM Beach Worship"
+        },
+        {
+         "t": "text",
+         "html": "<h3><strong>Discipleship Training School</strong> is a</h3><h3><strong>6 month</strong> intensive program designed to help you grow in your relationship with the living God, and learn how to demonstrate His love to the world.</h3><h3>Have you ever considered that perhaps the passions God puts inside of our hearts can be used for his glory and to further his kingdom?</h3>"
+        }
+       ]
+      },
+      {
+       "span": 6,
+       "items": [
+        {
+         "t": "gallery",
+         "images": [
+          {
+           "src": "uploads/IMG_5322.jpg",
+           "alt": ""
+          },
+          {
+           "src": "uploads/IMG_7569.jpg",
+           "alt": ""
+          },
+          {
+           "src": "uploads/IMG_8504.jpg",
+           "alt": ""
+          },
+          {
+           "src": "uploads/IMG_8790.jpg",
+           "alt": ""
+          }
+         ],
+         "columns": 3
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "items": [
+    {
+     "t": "text",
+     "html": "<h2>DTS HAS TWO PHASES</h2>"
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "items": [
+    {
+     "t": "row",
+     "cols": [
+      {
+       "span": 6,
+       "items": [
+        {
+         "t": "text",
+         "html": "<h2 class=\"ta-center\">Lecture Phase</h2>"
+        },
+        {
+         "t": "text",
+         "html": "<p class=\"ta-center\">Students spend 12 weeks focused on personal growth through weekly teachings, small groups, one on one mentorship, times of worship and intercession and local outreaches. Teaching topics include; Hearing God’s Voice, Character and Nature of God, Inductive Bible Study, Spiritual Warfare and many more.</p>"
+        }
+       ]
+      },
+      {
+       "span": 6,
+       "items": [
+        {
+         "t": "text",
+         "html": "<h2 class=\"ta-center\">Outreach Phase</h2>"
+        },
+        {
+         "t": "text",
+         "html": "<p class=\"ta-center\">Jesus said “go make disciples of all nations”. Outreach is an opportunity for students to demonstrate the love of Christ in action. Students travel together in teams to a strategic location to partner with local works and impact the world with Christ’s love.</p>"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "items": [
+    {
+     "t": "row",
+     "cols": [
+      {
+       "span": 6,
+       "items": [
+        {
+         "t": "text",
+         "html": "<h3 class=\"ta-center\">Upcoming Schools</h3>"
+        },
+        {
+         "t": "text",
+         "html": "<p><strong>Fall: </strong>Sept 14th – Feb 14th, 2026</p><p><strong>Spring:</strong> April 5th – Sept 5th, 2027</p><p>Come join us for a life transforming adventure.<br>Apply for a DTS today!</p>"
+        },
+        {
+         "t": "line"
+        },
+        {
+         "t": "text",
+         "html": "<h2>COST</h2>"
+        },
+        {
+         "t": "text",
+         "html": "<p>Lecture $4200<br>Outreach $2400<br>plus airfare &amp; visa to location</p><p>Join us for the Adventure DTS! It will be an unforgettable season of fun, laughter and great spiritual growth in your life!</p>"
+        },
+        {
+         "t": "button",
+         "text": "SAVE YOUR SPOT",
+         "url": "/apply/",
+         "align": "center"
+        }
+       ]
+      },
+      {
+       "span": 6,
+       "items": [
+        {
+         "t": "image",
+         "src": "uploads/IMG_5321-2.jpg",
+         "alt": "YWAM Discipleship Training School, Santa Cruz, Missionary"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "items": [
+    {
+     "t": "row",
+     "cols": [
+      {
+       "span": 6,
+       "items": [
+        {
+         "t": "text",
+         "html": "<h2>A PART OF SOMETHING GREATER</h2>"
+        }
+       ]
+      },
+      {
+       "span": 6,
+       "items": [
+        {
+         "t": "button",
+         "text": "YWAM.org",
+         "url": "https://ywam.org/",
+         "align": "center"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "https://ywamsantacruz.com/dts/"
+}

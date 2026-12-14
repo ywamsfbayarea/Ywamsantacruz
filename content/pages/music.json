@@ -1,0 +1,43 @@
+{
+ "path": "/music/",
+ "title": "Music Track",
+ "seo_title": "Music Track - YWAM Santa Cruz",
+ "description": "",
+ "type": "index",
+ "contact_strip": false,
+ "sections": [
+  {
+   "id": "s1",
+   "items": [
+    {
+     "t": "text",
+     "html": "<h1>MUSIC</h1>"
+    }
+   ],
+   "background": {
+    "src": "uploads/4.jpg"
+   }
+  },
+  {
+   "id": "s2",
+   "items": [
+    {
+     "t": "text",
+     "html": "<p class=\"ta-center\">Our <strong>Music Track</strong> is designed to help students grow both musically and spiritually as they develop a deeper understanding of worship, creativity, and servant-hearted leadership. Whether students are experienced musicians or just beginning to explore their gifts, this track provides practical training and biblical foundations for using music to glorify God and serve others.</p><p class=\"ta-center\">Students will engage in a variety of areas including:</p><ul><li>Music theory and foundational musical skills</li><li>A Biblical understanding of worship</li><li>Worship as a lifestyle, not just a musical expression</li><li>Team dynamics and serving within a worship team</li><li>Song development and creative expression</li><li>The technical and support side of worship, including sound, production, and behind-the-scenes ministry</li></ul><p class=\"ta-center\">This track emphasizes that worship is far more than a stage or a setlist—it is a daily posture of surrender, obedience, and love for God. Students will be encouraged to grow in humility, excellence, creativity, and spiritual maturity while developing practical skills that can serve churches, ministries, and mission settings around the world.</p><p class=\"ta-center\">Whether on stage, behind a soundboard, or serving quietly in support roles, students will learn how every part of worship ministry plays a valuable role in creating spaces where people can encounter God.</p>"
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "items": [
+    {
+     "t": "button",
+     "text": "APPLY NOW",
+     "url": "/apply/",
+     "align": "center"
+    }
+   ]
+  }
+ ],
+ "source": "https://ywamsantacruz.com/music/"
+}

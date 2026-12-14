@@ -1,0 +1,340 @@
+{
+ "path": "/references/",
+ "title": "References",
+ "seo_title": "References - YWAM Santa Cruz",
+ "description": "",
+ "type": "index",
+ "sections": [
+  {
+   "id": "s1",
+   "items": [
+    {
+     "t": "text",
+     "html": "<h1>REFERENCES</h1>"
+    }
+   ],
+   "background": {
+    "src": "uploads/IMG_2100.jpg"
+   }
+  },
+  {
+   "id": "s2",
+   "items": [
+    {
+     "t": "text",
+     "html": "<p>You have been brought to this page because an individual who is applying to be a staff member or student at YWAM Santa Cruz has submitted your name and email as a reference.</p><p>Your answers are confidential and will not be shared with the applicant. We greatly value your input as an important piece of the application process. Please fill out the questions to the best of your ability.</p><p>Thank you very much for your time and guidance.</p>"
+    },
+    {
+     "t": "form",
+     "name": "References form",
+     "fields": [
+      {
+       "type": "step",
+       "label": "Personal"
+      },
+      {
+       "type": "text",
+       "label": "Applicant Name"
+      },
+      {
+       "type": "heading",
+       "label": "Personal"
+      },
+      {
+       "type": "text",
+       "label": "Reference Name",
+       "required": true
+      },
+      {
+       "type": "text",
+       "label": "Reference Email",
+       "required": true
+      },
+      {
+       "type": "phone",
+       "label": "Reference Phone"
+      },
+      {
+       "type": "textarea",
+       "label": "How well do you know the applicant?",
+       "required": true
+      },
+      {
+       "type": "radio",
+       "label": "Best description of applicant's Christian experience",
+       "options": [
+        "Mature",
+        "Contagious",
+        "Genuine and Growing",
+        "Over Emotional",
+        "Superficial"
+       ],
+       "required": true
+      },
+      {
+       "type": "textarea",
+       "label": "What is your relationship with the applicant and for how long?",
+       "required": true
+      },
+      {
+       "type": "textarea",
+       "label": "Applicant's Christian ministry experience",
+       "required": true
+      },
+      {
+       "type": "step",
+       "label": "Strengths/Weakenesses"
+      },
+      {
+       "type": "textarea",
+       "label": "Applicant's overall strong points",
+       "required": true
+      },
+      {
+       "type": "textarea",
+       "label": "Applicant's overall weak points",
+       "required": true
+      },
+      {
+       "type": "step",
+       "label": "Motives/Others"
+      },
+      {
+       "type": "textarea",
+       "label": "In your opinion, what are the applicant's motives for applying to our school?",
+       "required": true
+      },
+      {
+       "type": "textarea",
+       "label": "Please add any relevant remarks (ie, medical, psychological, drug or alcohol related, or other life situations we should know more about)",
+       "required": true
+      },
+      {
+       "type": "step",
+       "label": "Personality"
+      },
+      {
+       "type": "radio",
+       "label": "Initiative",
+       "options": [
+        "Superior",
+        "Above Average",
+        "Average",
+        "Below Average",
+        "Inferior"
+       ],
+       "required": true
+      },
+      {
+       "type": "radio",
+       "label": "Concern for Others",
+       "options": [
+        "Superior",
+        "Above Average",
+        "Average",
+        "Below Average",
+        "Inferior"
+       ],
+       "required": true
+      },
+      {
+       "type": "radio",
+       "label": "Social Adaptability",
+       "options": [
+        "Superior",
+        "Above Average",
+        "Average",
+        "Below Average",
+        "Inferior"
+       ],
+       "required": true
+      },
+      {
+       "type": "radio",
+       "label": "Ability to Follow",
+       "options": [
+        "Superior",
+        "Above Average",
+        "Average",
+        "Below Average",
+        "Inferior"
+       ],
+       "required": true
+      },
+      {
+       "type": "radio",
+       "label": "Leadership",
+       "options": [
+        "Superior",
+        "Above Average",
+        "Average",
+        "Below Average",
+        "Inferior"
+       ],
+       "required": true
+      },
+      {
+       "type": "radio",
+       "label": "Judgement/Decision Making",
+       "options": [
+        "Superior",
+        "Above Average",
+        "Average",
+        "Below Average",
+        "Inferior"
+       ],
+       "required": true
+      },
+      {
+       "type": "radio",
+       "label": "Emotional Stability",
+       "options": [
+        "Superior",
+        "Above Average",
+        "Average",
+        "Below Average",
+        "Inferior"
+       ],
+       "required": true
+      },
+      {
+       "type": "radio",
+       "label": "Health",
+       "options": [
+        "Superior",
+        "Above Average",
+        "Average",
+        "Below Average",
+        "Inferior"
+       ],
+       "required": true
+      },
+      {
+       "type": "radio",
+       "label": "Personal Appearance",
+       "options": [
+        "Superior",
+        "Above Average",
+        "Average",
+        "Below Average",
+        "Inferior"
+       ],
+       "required": true
+      },
+      {
+       "type": "radio",
+       "label": "Mental Ability",
+       "options": [
+        "Quick to Comprehend",
+        "Average",
+        "Slow"
+       ],
+       "required": true
+      },
+      {
+       "type": "radio",
+       "label": "Industry",
+       "options": [
+        "Hard Worker",
+        "Average",
+        "Lacks Persistence"
+       ],
+       "required": true
+      },
+      {
+       "type": "radio",
+       "label": "Reliablity",
+       "options": [
+        "Meets Obligations",
+        "Average",
+        "Neglects Obligations"
+       ],
+       "required": true
+      },
+      {
+       "type": "radio",
+       "label": "Cooperativeness",
+       "options": [
+        "Works well with others",
+        "Average",
+        "Avoids group activity"
+       ],
+       "required": true
+      },
+      {
+       "type": "radio",
+       "label": "Flexiblity",
+       "options": [
+        "Open to Change",
+        "Average",
+        "Unyielding"
+       ],
+       "required": true
+      },
+      {
+       "type": "radio",
+       "label": "Christian Character",
+       "options": [
+        "Well Balanced",
+        "Average",
+        "Unstable"
+       ],
+       "required": true
+      },
+      {
+       "type": "radio",
+       "label": "Disposition",
+       "options": [
+        "Cheerful",
+        "Average",
+        "Passive"
+       ],
+       "required": true
+      },
+      {
+       "type": "radio",
+       "label": "Punctuality",
+       "options": [
+        "Punctual",
+        "Average",
+        "Often Late"
+       ],
+       "required": true
+      },
+      {
+       "type": "radio",
+       "label": "Financial Responsibility",
+       "options": [
+        "Honors Obligations",
+        "Average",
+        "Neglectful"
+       ],
+       "required": true
+      },
+      {
+       "type": "step",
+       "label": "Recommendation"
+      },
+      {
+       "type": "heading",
+       "label": "Recommendation"
+      },
+      {
+       "type": "radio",
+       "label": "Do you recommend this candidate to our school as a student or staff member?",
+       "options": [
+        "Yes",
+        "Yes, with reservation",
+        "No"
+       ]
+      }
+     ],
+     "button": "Previous",
+     "thanks": "Thank you! We received your form and will be in touch soon.",
+     "source": "Gravity Forms #5"
+    }
+   ]
+  }
+ ],
+ "source": "https://ywamsantacruz.com/references/"
+}

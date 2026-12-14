@@ -1,0 +1,52 @@
+{
+ "path": "/training/",
+ "title": "Training",
+ "seo_title": "Training - YWAM Santa Cruz",
+ "description": "",
+ "type": "index",
+ "contact_strip": false,
+ "sections": [
+  {
+   "id": "s1",
+   "items": [
+    {
+     "t": "text",
+     "html": "<h1>TRAINING</h1>"
+    }
+   ],
+   "background": {
+    "src": "uploads/000056140021.jpg"
+   }
+  },
+  {
+   "id": "s2",
+   "items": [
+    {
+     "t": "button",
+     "text": "DISCIPLESHIP TRAINING SCHOOL",
+     "url": "/",
+     "align": "left",
+     "image": "uploads/17-2.jpg"
+    },
+    {
+     "t": "button",
+     "text": "BIBLE CORE COURSE",
+     "url": "/biblecorecourse/",
+     "align": "left",
+     "image": "uploads/P1060222.jpg"
+    },
+    {
+     "t": "button",
+     "text": "IGNITE",
+     "url": "/ignite/",
+     "align": "left",
+     "image": "uploads/IMG_4165.jpg"
+    }
+   ],
+   "background": {
+    "tone": "sage"
+   }
+  }
+ ],
+ "source": "https://ywamsantacruz.com/training/"
+}

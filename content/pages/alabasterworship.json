@@ -1,0 +1,57 @@
+{
+ "path": "/alabasterworship/",
+ "title": "Alabaster Worship",
+ "seo_title": "Alabaster Worship - YWAM Santa Cruz",
+ "description": "",
+ "type": "page",
+ "contact_strip": false,
+ "sections": [
+  {
+   "id": "s1",
+   "items": [
+    {
+     "t": "text",
+     "html": "<h1>ALABASTER WORSHIP</h1>"
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "items": [
+    {
+     "t": "row",
+     "cols": [
+      {
+       "span": 6,
+       "items": [
+        {
+         "t": "text",
+         "html": "<p class=\"ta-center\"><strong>EVERY MONDAY NIGHT</strong></p>"
+        }
+       ]
+      },
+      {
+       "span": 6,
+       "items": [
+        {
+         "t": "text",
+         "html": "<p class=\"ta-center\">6:30 – 8:30 PM</p><p class=\"ta-center\">Boulder Creek Community Church</p>"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "items": [
+    {
+     "t": "text",
+     "html": "<p class=\"ta-center\">Worship With Us</p>"
+    }
+   ]
+  }
+ ],
+ "source": "https://ywamsantacruz.com/alabasterworship/"
+}

@@ -1,0 +1,485 @@
+{
+ "path": "/apply/",
+ "title": "Apply",
+ "seo_title": "Apply - YWAM Santa Cruz",
+ "description": "",
+ "type": "index",
+ "sections": [
+  {
+   "id": "s1",
+   "items": [
+    {
+     "t": "text",
+     "html": "<h1 class=\"ta-center\">APPLY</h1>"
+    }
+   ],
+   "background": {
+    "src": "uploads/P1060449-1.jpg"
+   }
+  },
+  {
+   "id": "s2",
+   "items": [
+    {
+     "t": "form",
+     "name": "Apply form",
+     "fields": [
+      {
+       "type": "step",
+       "label": "Name & Contact"
+      },
+      {
+       "type": "select",
+       "label": "Which school are you applying for?",
+       "options": [
+        "Discipleship Training School (June 2027)",
+        "Discipleship Training School (September 2027)",
+        "CBCC (March 2027)"
+       ],
+       "required": true
+      },
+      {
+       "type": "heading",
+       "label": "Name and Contact"
+      },
+      {
+       "type": "text",
+       "label": "First Name",
+       "required": true
+      },
+      {
+       "type": "text",
+       "label": "Middle Name"
+      },
+      {
+       "type": "text",
+       "label": "Last Name",
+       "required": true
+      },
+      {
+       "type": "text",
+       "label": "Preferred Name"
+      },
+      {
+       "type": "email",
+       "label": "Email",
+       "required": true
+      },
+      {
+       "type": "phone",
+       "label": "Phone (home)",
+       "required": true
+      },
+      {
+       "type": "phone",
+       "label": "Phone (mobile)"
+      },
+      {
+       "type": "select",
+       "label": "Marital Status",
+       "options": [
+        "Single",
+        "Married",
+        "Seperated",
+        "Divorced",
+        "Widowed"
+       ],
+       "required": true
+      },
+      {
+       "type": "select",
+       "label": "Gender",
+       "options": [
+        "Male",
+        "Female"
+       ],
+       "required": true
+      },
+      {
+       "type": "date",
+       "label": "Birthday",
+       "required": true
+      },
+      {
+       "type": "step",
+       "label": "Personal Info"
+      },
+      {
+       "type": "heading",
+       "label": "Personal Info"
+      },
+      {
+       "type": "text",
+       "label": "Country of Citizenship",
+       "required": true
+      },
+      {
+       "type": "text",
+       "label": "Country of Birth",
+       "required": true
+      },
+      {
+       "type": "text",
+       "label": "Country of Residency",
+       "required": true
+      },
+      {
+       "type": "radio",
+       "label": "Spouse accompanying you?",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "required": true
+      },
+      {
+       "type": "radio",
+       "label": "Children accompanying you?",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "required": true
+      },
+      {
+       "type": "radio",
+       "label": "T-Shirt Size",
+       "options": [
+        "Small",
+        "Medium",
+        "Large",
+        "X-Large",
+        "2X-Large"
+       ],
+       "required": true
+      },
+      {
+       "type": "heading",
+       "label": "Address Information"
+      },
+      {
+       "type": "address",
+       "label": "Primary Address",
+       "required": true
+      },
+      {
+       "type": "heading",
+       "label": "Passport Information"
+      },
+      {
+       "type": "radio",
+       "label": "Do you have a passport?",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "required": true
+      },
+      {
+       "type": "step",
+       "label": "Personal History"
+      },
+      {
+       "type": "heading",
+       "label": "Personal History"
+      },
+      {
+       "type": "textarea",
+       "label": "Please describe your conversion experience and your present relationship with the Lord.",
+       "required": true
+      },
+      {
+       "type": "textarea",
+       "label": "What areas of your character are you presently seeking God to further develop and improve?",
+       "required": true
+      },
+      {
+       "type": "textarea",
+       "label": "Do you feel that God has given you, or is leading you, into any particular area of ministry?",
+       "required": true
+      },
+      {
+       "type": "textarea",
+       "label": "What church involvement have you had?",
+       "required": true
+      },
+      {
+       "type": "textarea",
+       "label": "How would you describe your relationship with your family?",
+       "required": true
+      },
+      {
+       "type": "step",
+       "label": "Health"
+      },
+      {
+       "type": "heading",
+       "label": "",
+       "html": "<p>The following questions are an assessment to determine how the school staff might best serve you if you are accepted into the school program. Included are potential areas of struggle that will likely surface during the program and discipleship process. Please answer the following to the best of your ability. The subjects are sensitive, so thank you in advance for your honesty and transparency.</p>"
+      },
+      {
+       "type": "radio",
+       "label": "Are you currently taking and psychiatric medication?",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "required": true
+      },
+      {
+       "type": "textarea",
+       "label": "If yes, please describe what the medication is for."
+      },
+      {
+       "type": "radio",
+       "label": "Have you ever had any mental health issues (anxiety, depression, suicidal ideation or attempts, eating disorder, self-harm, etc.)?",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "required": true
+      },
+      {
+       "type": "textarea",
+       "label": "Please describe."
+      },
+      {
+       "type": "radio",
+       "label": "Have you ever struggled with substance abuse (i.e. drugs, alcohol)?",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "required": true
+      },
+      {
+       "type": "textarea",
+       "label": "Please describe."
+      },
+      {
+       "type": "radio",
+       "label": "Have you suffered any type of abuse or trauma in your life?",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "required": true
+      },
+      {
+       "type": "textarea",
+       "label": "Please describe."
+      },
+      {
+       "type": "radio",
+       "label": "Have you ever been arrested or convicted of a crime?",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "required": true
+      },
+      {
+       "type": "textarea",
+       "label": "Please describe."
+      },
+      {
+       "type": "textarea",
+       "label": "The purpose of Discipleship Training Schools is to train individuals to be sent into the mission field. Your DTS will be an exciting yet challenging time of growth where flexibility and adaptability will be needed. With this in mind, do you, or those close to you, have any hesitation in your ability to engage with and navigate this process? Please describe."
+      },
+      {
+       "type": "heading",
+       "label": "Health History"
+      },
+      {
+       "type": "checkboxes",
+       "label": "Check all the apply",
+       "options": [
+        "Skin Condition",
+        "Eye Trouble",
+        "Ear Trouble",
+        "Head Injury",
+        "Recurrent Headache",
+        "Epilepsy",
+        "Fainting Spells",
+        "Mental/Nervous Disorders",
+        "Depression",
+        "Paralysis",
+        "Insomnia",
+        "Shortness of Breath",
+        "Hay Fever/Asthma",
+        "Allergies",
+        "Heart Trouble",
+        "High Blood Pressure",
+        "Low Blood Pressure",
+        "Rheumatism/Arthrtis",
+        "Back Problem",
+        "Dislocation of Joints",
+        "Broken Bones",
+        "Stomach/Duodenal Ulcer",
+        "Sexually Transmitted Disease",
+        "Surgery",
+        "Appendectomy",
+        "Tonsillectomy",
+        "Hernia Repair",
+        "Jaundice",
+        "Hepatitis",
+        "Intestinal Troubles",
+        "Recurrent Diarrhea",
+        "Diabetes",
+        "Kidney Disease",
+        "Anemia",
+        "Gall Bladder Problems",
+        "Cancer",
+        "Female Conditions",
+        "Irregular Periods",
+        "Severe Cramps",
+        "Excessive Flow",
+        "Now Pregnant"
+       ]
+      },
+      {
+       "type": "textarea",
+       "label": "Specify Allergy"
+      },
+      {
+       "type": "textarea",
+       "label": "Specify Surgery"
+      },
+      {
+       "type": "textarea",
+       "label": "Specify Female Condition"
+      },
+      {
+       "type": "textarea",
+       "label": "Other Illness of Conditions"
+      },
+      {
+       "type": "text",
+       "label": "Are you presently under doctors care?"
+      },
+      {
+       "type": "text",
+       "label": "How would you rate your overall health condition?"
+      },
+      {
+       "type": "text",
+       "label": "Are you presently taking any medication?"
+      },
+      {
+       "type": "text",
+       "label": "Are you allergic to any drugs/medications? If so, please specify:"
+      },
+      {
+       "type": "text",
+       "label": "Are you now receiving or did you ever receive compensation for disability from any source?"
+      },
+      {
+       "type": "text",
+       "label": "Do you have any physical impairment, handicaps or health conditions which require special attentions?"
+      },
+      {
+       "type": "heading",
+       "label": "Disease History"
+      },
+      {
+       "type": "checkboxes",
+       "label": "Check all that apply",
+       "options": [
+        "Chicken Pox",
+        "Measles (Ruebella)",
+        "Measles (Rubeola)",
+        "Mumps",
+        "Pertussis",
+        "Scarlet Fever",
+        "Tuberculosis"
+       ]
+      },
+      {
+       "type": "text",
+       "label": "Other"
+      },
+      {
+       "type": "textarea",
+       "label": "If checked, please specify"
+      },
+      {
+       "type": "heading",
+       "label": "Family History"
+      },
+      {
+       "type": "checkboxes",
+       "label": "Check all that apply",
+       "options": [
+        "Tuberculosis",
+        "Diabetes",
+        "Kidney Disease",
+        "Heart Disease",
+        "Hypertension",
+        "Arthritis",
+        "Stomach Disease",
+        "Hay Fever/Asthma",
+        "Epilepsy/Convulsions",
+        "Cancer"
+       ]
+      },
+      {
+       "type": "step",
+       "label": "Reference"
+      },
+      {
+       "type": "heading",
+       "label": "General Reference"
+      },
+      {
+       "type": "text",
+       "label": "First Name",
+       "required": true
+      },
+      {
+       "type": "text",
+       "label": "Last Name",
+       "required": true
+      },
+      {
+       "type": "email",
+       "label": "Email",
+       "required": true
+      },
+      {
+       "type": "heading",
+       "label": "Leadership Reference"
+      },
+      {
+       "type": "text",
+       "label": "First Name",
+       "required": true
+      },
+      {
+       "type": "text",
+       "label": "Last Name",
+       "required": true
+      },
+      {
+       "type": "email",
+       "label": "Email",
+       "required": true
+      },
+      {
+       "type": "step",
+       "label": "Application Documents and Fee"
+      },
+      {
+       "type": "heading",
+       "label": "Application Documents",
+       "html": "<p><br> Please download the following forms, sign them, and email them to <a href=\"mailto:ywamsantacruz@gmail.com\" target=\"_blank\">ywamsantacruz@gmail.com</a> <br> <br> Moral Standard Agreement Form <a href=\"uploads/Moral-Standard-Agreement-YWAM-SC.pdf\" target=\"_blank\">Download</a> <br> <br> Release of Liability Form <a href=\"uploads/Liability-Form-YWAM-SC.pdf\" target=\"_blank\">Download</a> <br> <br> Statement of Burial Form <a href=\"uploads/Statement-of-Burial-YWAM-SC.pdf\" target=\"_blank\">Download</a>.</p>"
+      }
+     ],
+     "button": "Previous",
+     "thanks": "Thank you! We received your form and will be in touch soon.",
+     "source": "Gravity Forms #2"
+    }
+   ]
+  }
+ ],
+ "source": "https://ywamsantacruz.com/apply/"
+}

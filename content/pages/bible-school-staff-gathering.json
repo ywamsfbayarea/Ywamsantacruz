@@ -1,0 +1,91 @@
+{
+ "path": "/bible-school-staff-gathering/",
+ "title": "Bible School Staff Gathering",
+ "seo_title": "Bible School Staff Gathering - YWAM Santa Cruz",
+ "description": "",
+ "type": "index",
+ "contact_strip": false,
+ "sections": [
+  {
+   "id": "s1",
+   "items": [
+    {
+     "t": "text",
+     "html": "<h1>Acts 2:42 Gathering</h1>"
+    }
+   ],
+   "background": {
+    "src": "uploads/P1060449-1.jpg"
+   }
+  },
+  {
+   "id": "s2",
+   "items": [
+    {
+     "t": "row",
+     "cols": [
+      {
+       "span": 7,
+       "items": [
+        {
+         "t": "text",
+         "html": "<p>You are invited to the Acts 2:42 Gathering. This gathering is not for one specific Bible school but for all workers aiming at ending Bible poverty from schools to distribution to translation and more. We also warmly invite anyone engaged in Bible ministry of any kind within YWAM and the University of the Nations to gather for a weekend of fellowship and networking. We want to be as inclusive as possible within the shared focus of Bible ministry in YWAM.</p><p>Our goal is to build relationships across multiple ministry locations, facilitate speaker networks, share resources, and strengthen all of our initiatives through prayer, fellowship, and learning from one another.</p><p>The first Acts 2:42 Gathering was in November 2023. Twenty-three leaders from several YWAM training locations came together for an incredible weekend. Since then the collaborations have only continued to develop and bear for all. It is amazing what God can do in a few short days!</p><p><strong>Dates:</strong> October 23-26, 2026<br><br><strong>Location</strong>: YWAM Santa Cruz, nestled in the scenic Redwoods of California. 15000 Two Bar Rd, Boulder Creek, Ca 95006</p><p><strong>Cost:</strong> $180 USD will include accommodation from Friday night through Monday morning and meals through Monday morning as well. Payments can be made upon arrival.</p><p><strong>Transportation:</strong> If you require a ride from the airport, we prefer you fly into San Jose, though San Francisco is also an option.</p><p>We eagerly anticipate this gathering! Kindly complete the form below to assist with your accommodation needs. For inquiries, reach out to <a href=\"mailto:ywamsantacruz@gmail.com\" target=\"_blank\">ywamsantacruz@gmail.com</a></p>"
+        }
+       ]
+      },
+      {
+       "span": 5,
+       "items": [
+        {
+         "t": "image",
+         "src": "uploads/BibleStaff.jpeg",
+         "alt": ""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "form",
+     "name": "Bible School Staff Gathering form",
+     "fields": [
+      {
+       "type": "text",
+       "label": "Name",
+       "required": true
+      },
+      {
+       "type": "address",
+       "label": "Address"
+      },
+      {
+       "type": "phone",
+       "label": "Phone"
+      },
+      {
+       "type": "text",
+       "label": "Which YWAM location are you associated with?"
+      },
+      {
+       "type": "text",
+       "label": "Single, Married, children attending with ages:"
+      },
+      {
+       "type": "text",
+       "label": "Food Allergies?"
+      },
+      {
+       "type": "email",
+       "label": "Email",
+       "required": true
+      }
+     ],
+     "button": "Submit",
+     "thanks": "Thank you! We received your form and will be in touch soon.",
+     "source": "Gravity Forms #6"
+    }
+   ]
+  }
+ ],
+ "source": "https://ywamsantacruz.com/bible-school-staff-gathering/"
+}

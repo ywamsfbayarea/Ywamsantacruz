@@ -13,7 +13,7 @@ Text, photos and buttons carry data-edit / data-edit-img hooks so the admin's Vi
 """
 import urllib.parse, hashlib, html, json, os, re, shutil, sys
 from html.parser import HTMLParser
-from datetime import date
+from datetime import date, datetime
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 CONTENT = os.path.join(ROOT, 'content')
@@ -140,15 +140,34 @@ def img_tag(rel, alt='', sizes='100vw', cls='', edit='', lazy=True, extra=''):
 # ---------------------------------------------------------------- blocks
 def E(key): return ' data-edit="%s"' % esc(key) if key else ''
 
+def is_tile(it):
+    return isinstance(it, dict) and it.get('t') == 'button' and bool(photo_ok(it.get('image')))
+
+def tile_row(it):
+    """A row whose every column holds just one photo button (the old site's DTS track buttons)."""
+    cols = it.get('cols') or [] if isinstance(it, dict) and it.get('t') == 'row' else []
+    return len(cols) > 1 and all(len(c.get('items') or []) == 1 and is_tile(c['items'][0]) for c in cols)
+
 def render_items(items, key, ctx, width=12, top=False):
     out = []
+    tiles = []
+    def flush():
+        if tiles: out.append('<div class="tiles" style="--n:%d">%s</div>' % (min(len(tiles), 3), ''.join(tiles))); tiles.clear()
     for i, it in enumerate(items or []):
+        if is_tile(it):
+            tiles.append(render_item(it, '%s.%d' % (key, i), ctx, width)); continue
+        if tile_row(it):
+            for j, c in enumerate(it['cols']):
+                tiles.append(render_item(c['items'][0], '%s.%d.cols.%d.items.0' % (key, i, j), ctx, width))
+            continue
+        flush()
         h = render_item(it, '%s.%d' % (key, i), ctx, width)
         # On the old site, text, buttons, quotes, forms and lines that ran the full width of a page sat in its middle
         # two thirds; photos, maps and columns kept the full width.
         if top and h and it.get('t') not in ('image', 'map', 'row', 'spacer'):
             h = '<div class="nw">%s</div>' % h
         out.append(h)
+    flush()
     return ''.join(out)
 
 def is_btnmap(it):
@@ -170,8 +189,8 @@ def render_item(it, key, ctx, width):
         fl = ' fl-%s" style="--span:%d' % (it['float'], int(it.get('span') or 6))
     if t == 'row':
         total = sum(int(c.get('span') or 1) for c in it.get('cols', [])) or 12
-        cols = ''.join('<div class="col" style="--w:%.4f%%">%s</div>' % (
-            100.0 * int(c.get('span') or 1) / total, render_items(c.get('items'), '%s.cols.%d.items' % (key, j), ctx, int(c.get('span') or 12)))
+        cols = ''.join('<div class="col" style="--g:%d">%s</div>' % (
+            int(c.get('span') or 1), render_items(c.get('items'), '%s.cols.%d.items' % (key, j), ctx, int(c.get('span') or 12)))
             for j, c in enumerate(it.get('cols', [])))
         return '<div class="row%s">%s</div>' % (' row-btnmap' if is_btnmap(it) else '', cols)
     if t == 'text':
@@ -182,11 +201,16 @@ def render_item(it, key, ctx, width):
         return '<div class="b b-spacer" style="--s:%g" aria-hidden="true"></div>' % max(0.5, min(round(size * 2) / 2, 40))
     if t == 'line':
         return '<hr class="b b-line">'
+    if t == 'button' and photo_ok(it.get('image')):
+        ext = ' target="_blank" rel="noopener"' if url(it.get('url')).startswith('http') else ''
+        return '<a class="tile" href="%s"%s>%s<span class="tile-t"%s>%s</span><span class="tile-go" aria-hidden="true">&rarr;</span></a>' % (
+            esc(url(it.get('url'))), ext, img_tag(it['image'], '', '(max-width: 640px) 100vw, 33vw', edit=key + '.image'), E(key + '.text'), esc(it.get('text')))
     if t == 'button':
         size = it.get('size') if it.get('size') in ('small', 'medium', 'large') else 'medium'
         align = it.get('align') if it.get('align') in ('left', 'center', 'right') else 'center'
-        return '<div class="b b-button%s al-%s"><a class="btn btn-%s" href="%s"%s>%s</a></div>' % (
-            fl, align, size, esc(url(it.get('url'))), E(key + '.text'), esc(it.get('text')))
+        ext = ' target="_blank" rel="noopener"' if url(it.get('url')).startswith('http') else ''
+        return '<div class="b b-button%s al-%s"><a class="btn btn-%s" href="%s"%s%s>%s</a></div>' % (
+            fl, align, size, esc(url(it.get('url'))), ext, E(key + '.text'), esc(it.get('text')))
     if t == 'image':
         sizes = '(max-width: 640px) 100vw, %dvw' % max(10, round(100 * width / 12))
         extra = ''
@@ -218,41 +242,18 @@ def render_item(it, key, ctx, width):
         return ('<div class="b b-map"><iframe title="Map: %s" src="%s" style="height:%dpx" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>'
                 '<a class="map-link" href="%s" target="_blank" rel="noopener">View larger map</a></div>') % (esc(it.get('title') or 'location'), esc(src), h, esc(link))
     if t == 'form':
-        ctx['forms'] += 1
-        fid = 'f%d' % ctx['forms']
-        rows = []
-        for i, f in enumerate(it.get('fields') or []):
-            typ = f.get('type'); lab = esc(f.get('label')); req = ' required aria-required="true"' if f.get('required') else ''
-            star = ' <span class="req" aria-hidden="true">*</span>' if req else ''
-            name = esc(f.get('label') or 'field%d' % i)
-            fld = '%s-%d' % (fid, i)
-            opts = [str(o) for o in (f.get('options') or []) if str(o).strip()][:40]
-            if typ == 'name':
-                rows.append('<fieldset class="ff ff-name"><legend>%s%s</legend><label><span>First name</span><input name="%s (first)" data-label="first name" autocomplete="given-name" maxlength="200"%s></label>'
-                            '<label><span>Last name</span><input name="%s (last)" data-label="last name" autocomplete="family-name" maxlength="200"%s></label></fieldset>' % (lab, star, name, req, name, req))
-            elif typ == 'textarea':
-                rows.append('<div class="ff"><label for="%s">%s%s</label><textarea id="%s" name="%s" data-label="%s" rows="6" maxlength="5000"%s></textarea></div>' % (fld, lab, star, fld, name, lab, req))
-            elif typ == 'select' and opts:
-                o = '<option value="">Choose…</option>' + ''.join('<option>%s</option>' % esc(x) for x in opts)
-                rows.append('<div class="ff"><label for="%s">%s%s</label><select id="%s" name="%s" data-label="%s"%s>%s</select></div>' % (fld, lab, star, fld, name, lab, req, o))
-            elif typ == 'checkboxes' and opts:
-                boxes = ''.join('<label class="ff-check"><input type="checkbox" name="%s" value="%s"> %s</label>' % (name, esc(x), esc(x)) for x in opts)
-                rows.append('<fieldset class="ff ff-checks"><legend>%s</legend>%s</fieldset>' % (lab, boxes))
-            else:
-                kind = {'email': 'email', 'phone': 'tel', 'date': 'date'}.get(typ, 'text')
-                ac = {'email': ' autocomplete="email"', 'phone': ' autocomplete="tel"'}.get(typ, '')
-                rows.append('<div class="ff"><label for="%s">%s%s</label><input id="%s" type="%s" name="%s" data-label="%s" maxlength="500"%s%s></div>' % (fld, lab, star, fld, kind, name, lab, ac, req))
-        ts = ''
-        if ctx.get('turnstile'):
-            ctx['uses_turnstile'] = True
-            ts = '<div class="cf-turnstile" data-sitekey="%s" data-size="flexible" data-theme="light"></div>' % esc(ctx['turnstile'])
-        return ('<form class="b b-form" id="%s" data-form="%s" data-thanks="%s" novalidate>'
-                '<p class="form-note">Fields marked <span class="req">*</span> are required.</p>%s'
-                '<label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>%s'
-                '<button type="submit" class="btn btn-small"%s>%s</button><p class="form-msg" role="status" aria-live="polite"></p>'
-                '<p class="form-privacy">We use what you send only to answer you. It is emailed to our team and not stored on this website.</p></form>') % (
-            fid, esc(it.get('name') or 'Contact form'), esc(plain(it.get('thanks')) or 'Thank you!'), ''.join(rows), ts,
-            E(key + '.button'), esc(it.get('button') or 'Submit'))
+        return form_html(it, key, ctx)
+    if t == 'countdown':
+        until = str(it.get('until') or '')
+        try: when = datetime.fromisoformat(until.replace('Z', '+00:00'))
+        except ValueError: return ''
+        if when.date() < TODAY: return ''   # over: show nothing rather than zeros
+        return ('<div class="b b-countdown" data-until="%s"><p class="cd-title">%s</p><p class="cd-when"><time datetime="%s">%s</time></p>'
+                '<div class="cd-units" aria-hidden="true"><span><b data-u="d">–</b>Days</span><span><b data-u="h">–</b>Hours</span><span><b data-u="m">–</b>Minutes</span></div></div>') % (
+            esc(until), esc(it.get('title')), esc(until), when.strftime('%B %-d, %Y'))
+    if t == 'stat':
+        return '<div class="b b-stat"><p class="stat-n" data-count="%s">%s%s</p><p class="stat-l">%s</p></div>' % (
+            esc(it.get('number')), esc(it.get('number')), esc(it.get('suffix')), esc(it.get('label')))
     if t == 'schools':
         return schools_html(it, ctx)
     if t == 'video':
@@ -272,6 +273,85 @@ def render_item(it, key, ctx, width):
         h = re.sub(r'(["\'(])uploads/', lambda m: m.group(1) + asset('uploads/'), h)
         return '<div class="b b-code">%s</div>' % h
     return ''
+
+def form_html(it, key, ctx):
+        ctx['forms'] += 1
+        fid = 'f%d' % ctx['forms']
+        rows = []
+        steps = []
+        seen, head, prev = set(), '', ''
+        def help_for(f, fld):
+            return ('<p class="ff-help" id="%s-h">%s</p>' % (fld, esc(f['help'])), ' aria-describedby="%s-h"' % fld) if f.get('help') else ('', '')
+        for i, f in enumerate(it.get('fields') or []):
+            typ = f.get('type'); lab = esc(f.get('label')); req = ' required aria-required="true"' if f.get('required') else ''
+            star = ' <span class="req" aria-hidden="true">*</span>' if req else ''
+            # every answer needs its own name in the email: repeat labels ("Please describe.") get the section or question before them
+            base = str(f.get('label') or 'field%d' % i)
+            nm = base
+            if nm in seen: nm = '%s – %s' % (head, base) if head and '%s – %s' % (head, base) not in seen else '%s (%s)' % (base, prev[:60])
+            if nm in seen: nm = '%s (%d)' % (base, i)
+            if typ not in ('step', 'heading', 'note'): seen.add(nm); prev = base
+            if typ == 'heading': head = base
+            name = esc(nm)
+            fld = '%s-%d' % (fid, i)
+            hp, hd = help_for(f, fld)
+            opts = [str(o) for o in (f.get('options') or []) if str(o).strip()][:60]
+            if typ == 'step':
+                steps.append((len(rows), f.get('label') or 'Step %d' % (len(steps) + 1)))
+                continue
+            if typ == 'heading':
+                rows.append('<div class="ff-head"><h3>%s</h3>%s</div>' % (lab, rich(f.get('html'))))
+                continue
+            if typ == 'note':
+                rows.append('<div class="ff-note">%s</div>' % rich(f.get('html')))
+                continue
+            if typ == 'radio' and opts:
+                boxes = ''.join('<label class="ff-check"><input type="radio" name="%s" value="%s"%s> %s</label>' % (name, esc(x), req if j == 0 else '', esc(x)) for j, x in enumerate(opts))
+                rows.append('<fieldset class="ff ff-checks ff-radio"%s><legend>%s%s</legend>%s%s</fieldset>' % (hd, lab, star, hp, boxes))
+                continue
+            if typ == 'address':
+                parts = (('street', 'Street address', 'street-address'), ('city', 'City', 'address-level2'), ('region', 'State / Province / Region', 'address-level1'),
+                         ('postal', 'ZIP / Postal code', 'postal-code'), ('country', 'Country', 'country-name'))
+                inner = ''.join('<label><span>%s</span><input name="%s (%s)" data-label="%s" autocomplete="%s" maxlength="200"%s></label>' % (
+                    pl, name, k, pl.lower(), ac, req if k in ('street', 'city', 'country') else '') for k, pl, ac in parts)
+                rows.append('<fieldset class="ff ff-addr"><legend>%s%s</legend>%s%s</fieldset>' % (lab, star, hp, inner))
+                continue
+            if typ == 'name':
+                rows.append('<fieldset class="ff ff-name"><legend>%s%s</legend><label><span>First name</span><input name="%s (first)" data-label="first name" autocomplete="given-name" maxlength="200"%s></label>'
+                            '<label><span>Last name</span><input name="%s (last)" data-label="last name" autocomplete="family-name" maxlength="200"%s></label></fieldset>' % (lab, star, name, req, name, req))
+            elif typ == 'textarea':
+                rows.append('<div class="ff"><label for="%s">%s%s</label>%s<textarea id="%s" name="%s" data-label="%s" rows="5" maxlength="5000"%s%s></textarea></div>' % (fld, lab, star, hp, fld, name, lab, req, hd))
+            elif typ == 'select' and opts:
+                o = '<option value="">Choose…</option>' + ''.join('<option>%s</option>' % esc(x) for x in opts)
+                rows.append('<div class="ff"><label for="%s">%s%s</label>%s<select id="%s" name="%s" data-label="%s"%s%s>%s</select></div>' % (fld, lab, star, hp, fld, name, lab, req, hd, o))
+            elif typ == 'checkboxes' and opts:
+                boxes = ''.join('<label class="ff-check"><input type="checkbox" name="%s" value="%s"> %s</label>' % (name, esc(x), esc(x)) for x in opts)
+                rows.append('<fieldset class="ff ff-checks"%s><legend>%s%s</legend>%s%s</fieldset>' % (hd, lab, star, hp, boxes))
+            else:
+                kind = {'email': 'email', 'phone': 'tel', 'date': 'date', 'number': 'number'}.get(typ, 'text')
+                ac = {'email': ' autocomplete="email"', 'phone': ' autocomplete="tel"'}.get(typ, '')
+                rows.append('<div class="ff"><label for="%s">%s%s</label>%s<input id="%s" type="%s" name="%s" data-label="%s" maxlength="500"%s%s%s></div>' % (fld, lab, star, hp, fld, kind, name, lab, ac, req, hd))
+        if steps:
+            # a long application in steps: each step is a fieldset; site.js shows one at a time (all show without JavaScript)
+            cuts = [k for k, _ in steps] + [len(rows)]
+            body = ''.join('<fieldset class="step" data-step="%d"><legend class="step-t">%s</legend>%s</fieldset>' % (n + 1, esc(lbl), ''.join(rows[cuts[n]:cuts[n + 1]]))
+                           for n, (_, lbl) in enumerate(steps))
+            body = ''.join(rows[:cuts[0]]) + body
+            nav = '<ol class="steps-nav" aria-hidden="true">%s</ol>' % ''.join('<li>%s</li>' % esc(lbl) for _, lbl in steps)
+        else:
+            body, nav = ''.join(rows), ''
+        ts = ''
+        if ctx.get('turnstile'):
+            ctx['uses_turnstile'] = True
+            ts = '<div class="cf-turnstile" data-sitekey="%s" data-size="flexible" data-theme="light"></div>' % esc(ctx['turnstile'])
+        privacy = it.get('privacy') or 'We use what you send only to answer you. It is emailed to our team and not stored on this website.'
+        return ('<form class="b b-form%s" id="%s" data-form="%s" data-thanks="%s" novalidate>%s'
+                '<p class="form-note">Fields marked <span class="req">*</span> are required.</p>%s'
+                '<label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>%s'
+                '<div class="form-go"><button type="submit" class="btn"%s>%s</button></div><p class="form-msg" role="status" aria-live="polite"></p>'
+                '<p class="form-privacy">%s</p></form>') % (
+            ' form-steps' if steps else '', fid, esc(it.get('name') or 'Contact form'), esc(plain(it.get('thanks')) or 'Thank you!'), nav, body, ts,
+            E(key + '.button') if key else '', esc(it.get('button') or 'Submit'), esc(privacy))
 
 # ---------------------------------------------------------------- schools (content/schools.json)
 SCHOOLS = {'schools': []}
@@ -569,10 +649,14 @@ def shell(st, page, body, ctx, edit_file):
            note=note, year=TODAY.year)
 
 # ---------------------------------------------------------------- page bodies
-def section_html(sec, key, ctx, page_type):
+TONES = ('sand', 'sea', 'sage', 'clay', 'dark', 'mist')
+def section_html(sec, key, ctx, page_type, first=False):
     bg = sec.get('background') or {}
     items = render_items(sec.get('items'), key + '.items', ctx, top=True)
     extra = ' sec-btnmap' if any(is_btnmap(x) for x in sec.get('items') or []) else ''
+    if bg.get('tone') in TONES: extra += ' tone-' + bg['tone']
+    only_title = len(sec.get('items') or []) == 1 and (sec['items'][0].get('t') == 'text') and '<h1' in str(sec['items'][0].get('html'))
+    if first and only_title: extra += ' sec-hero' if photo_ok(bg.get('src')) else ' sec-title'
     if photo_ok(bg.get('src')):
         focus = bg.get('focus') or '0.5,0.5'
         try: fx, fy = [float(x) * 100 for x in focus.split(',')]
@@ -602,15 +686,17 @@ def body_for(page, ef, ctx):
     out = []
     for i, s in enumerate(secs):
         key = '%s|sections.%d' % (ef, i)
-        if typ in ('index',) or s.get('id') == 'intro':
-            out.append(section_html(s, key, ctx, typ))
+        if typ in ('index', 'page') or s.get('id') == 'intro' or (typ == 'list' and i == 0):
+            out.append(section_html(s, key, ctx, typ, first=(i == 0)))
         elif typ == 'post':
+            if i: continue   # every section of a post goes into one article (below)
+            items = [x for sec in secs for x in (sec.get('items') or [])]
             meta = ''
             if page.get('date'):
                 meta = '<p class="post-meta"><time datetime="%s">%s</time>%s</p>' % (esc(str(page['date'])[:10]), fmt_date(page['date']),
                        (' · ' + esc(page['author'])) if page.get('author') else '')
             out.append('<article class="post"><h1 class="post-title"%s>%s</h1>%s<div class="post-body">%s</div>%s</article>' % (
-                E(ef + '|heading'), esc(page.get('heading') or page.get('title')), meta, render_items(s.get('items'), key + '.items', ctx),
+                E(ef + '|heading'), esc(page.get('heading') or page.get('title')), meta, render_items(items, key + '.items', ctx),
                 post_footer(page, ctx)))
         elif s.get('items') or typ != 'list':
             out.append('<div class="content%s">%s</div>' % (' sec-btnmap' if any(is_btnmap(x) for x in s.get('items') or []) else '',
@@ -628,6 +714,16 @@ def body_for(page, ef, ctx):
                 '<p class="card-date"><time datetime="%s">%s</time></p>' % (esc(str(p['date'])[:10]), fmt_date(p['date'])) if p.get('date') else '',
                 E(k + '.excerpt'), rich(p.get('excerpt')), esc(page_url), esc(p.get('title'))))
         out.append('<div class="content"><div class="cards">%s</div></div>' % ''.join(cards))
+    cs = (ctx.get('st') or {}).get('contact_strip') or {}
+    if cs and page.get('contact_strip', True) is not False:
+        form = {'t': 'form', 'name': 'Contact form (%s)' % (page.get('title') or page.get('path')), 'button': cs.get('button') or 'Send',
+                'thanks': cs.get('thanks') or 'Thanks for contacting us! We will get back to you soon.',
+                'fields': [{'type': 'text', 'label': 'Your Name', 'required': True}, {'type': 'email', 'label': 'Your Email', 'required': True},
+                           {'type': 'textarea', 'label': 'How can we help?', 'required': True}]}
+        out.append('<section class="sec contact-strip tone-sea" aria-labelledby="cs-h"><div class="sec-in"><div class="cs-grid"><div class="cs-copy">'
+                   '<p class="kicker"%s>%s</p><h2 id="cs-h"%s>%s</h2></div>%s</div></div></section>' % (
+                       E('settings.json|contact_strip.heading'), esc(cs.get('heading')), E('settings.json|contact_strip.subheading'),
+                       esc(cs.get('subheading') or 'Contact Us'), form_html(form, '', ctx)))
     return '\n'.join(out)
 
 # ---------------------------------------------------------------- build
@@ -674,7 +770,7 @@ def main():
         page['path'] = path
         if page.get('type') not in PAGE_TYPES: page['type'] = 'page'
         ef = 'pages/' + f
-        ctx = {'v': v, 'forms': 0, 'code': False, 'first_bg_done': False, 'siblings': siblings, 'turnstile': st.get('turnstile_site_key')}
+        ctx = {'v': v, 'forms': 0, 'code': False, 'first_bg_done': False, 'siblings': siblings, 'turnstile': st.get('turnstile_site_key'), 'st': st}
         body = body_for(page, ef, ctx)
         doc = shell(st, page, body, ctx, ef)
         dest = os.path.join(OUT, path.strip('/'), 'index.html')
@@ -691,9 +787,12 @@ def main():
     rp = os.path.join(CONTENT, 'redirects.json')
     for r in (json.load(open(rp)).get('redirects', []) if os.path.exists(rp) else []):
         src, dst = str(r.get('from', '')), url(r.get('to'))
-        if not re.match(r'^/([a-z0-9][a-z0-9-]*/)+$', src) or os.path.exists(os.path.join(OUT, src.strip('/'), 'index.html')): continue
-        os.makedirs(os.path.join(OUT, src.strip('/')), exist_ok=True)
-        open(os.path.join(OUT, src.strip('/'), 'index.html'), 'w').write(
+        # (a %20 in an old address is a space in the folder name, which is how GitHub Pages serves it)
+        if not re.match(r'^/([a-z0-9][a-z0-9_-]*(%20[a-z0-9_-]+)*/)+$', src): continue
+        folder = urllib.parse.unquote(src).strip('/')
+        if os.path.exists(os.path.join(OUT, folder, 'index.html')): continue
+        os.makedirs(os.path.join(OUT, folder), exist_ok=True)
+        open(os.path.join(OUT, folder, 'index.html'), 'w').write(
             '<!DOCTYPE html><meta charset="utf-8"><title>Moved</title><meta name="robots" content="noindex"><link rel="canonical" href="%s">'
             '<meta http-equiv="refresh" content="0; url=%s"><a href="%s">This page has moved.</a>\n' % (esc(SITE_URL + r.get('to', '/')), esc(dst), esc(dst)))
     open(os.path.join(OUT, 'sitemap.xml'), 'w').write(
@@ -717,9 +816,10 @@ def main():
     open(os.path.join(OUT, '.nojekyll'), 'w').write('')
     nf = {'path': '/404/', 'title': 'Page not found', 'type': 'page', 'sections': [{'id': 'main', 'items': [
         {'t': 'text', 'html': st.get('not_found_html') or '<h1>Page not found</h1><p>Sorry, that page isn’t here. It may have moved when our website was rebuilt.</p><p>These may help:</p>'},
-        {'t': 'text', 'html': '<ul>' + ''.join('<li><a href="%s">%s</a></li>' % (esc(l.get('url')), esc(l.get('label'))) for l in st.get('not_found_links') or []) + '</ul>'} if st.get('not_found_links') else {'t': 'spacer'},
+        {'t': 'text', 'html': '<ul>' + ''.join('<li><a href="%s">%s</a></li>' % (esc(url(l.get('url'))), esc(l.get('label'))) for l in st.get('not_found_links') or []) + '</ul>'} if st.get('not_found_links') else {'t': 'spacer'},
         {'t': 'button', 'text': 'Go to the home page', 'url': '/', 'size': 'small', 'align': 'left'}]}], 'noindex': True}
-    open(os.path.join(OUT, '404.html'), 'w').write(shell(st, nf, body_for(nf, '', {'v': v}), {'v': v, 'forms': 0}, ''))
+    nctx = {'v': v, 'forms': 0, 'first_bg_done': False}
+    open(os.path.join(OUT, '404.html'), 'w').write(shell(st, nf, body_for(nf, '', nctx), nctx, ''))
     print('built %d pages into %s' % (len(sitemap), os.path.relpath(OUT, ROOT)))
 
 if __name__ == '__main__':

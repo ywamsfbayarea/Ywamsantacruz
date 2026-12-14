@@ -1,0 +1,73 @@
+{
+ "path": "/biblecorecourse/",
+ "title": "Biblical Core Course (BCC)",
+ "seo_title": "Biblical Core Course (BCC) - YWAM Santa Cruz",
+ "description": "",
+ "type": "page",
+ "sections": [
+  {
+   "id": "s1",
+   "items": [
+    {
+     "t": "text",
+     "html": "<h1>BIBLE CORE COURSE</h1>"
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "items": [
+    {
+     "t": "text",
+     "html": "<h3 class=\"ta-center\"><strong>The goal of the Bible Core Course (BCC) is to equip students with the ability, passion and confidence necessary for a lifetime of learning and love of scripture.</strong></h3>"
+    },
+    {
+     "t": "text",
+     "html": "<p>The Chronological Biblical Core Course is a 12 week intense Bible school, which utilizes the 3 step <em>inductive method</em> of “observation”, “interpretation”, and “application”. Students are given tools to study the Bible in its original historical context, while covering every genre of Biblical literature.</p><p>The best way to learn a new subject is to teach it yourself. Throughout the course students are trained and encouraged to pass on the skills and knowledge they receive to others.</p>"
+    },
+    {
+     "t": "text",
+     "html": "<h3 class=\"ta-center\">Sample School Schedule</h3>"
+    },
+    {
+     "t": "text",
+     "html": "<p class=\"ta-center\">Week 1 Introduction to Inductive Method – Philemon &amp; Colossians Week 2 Old Testament Narrative: Genesis Week 3 Old Testament Narrative: Deuteronomy Week 4 Hebrew Poetry: Psalms &amp; Proverbs Week 5 Old Testament Narrative: Kings Week 6 Prophets Seminar : Jonah &amp; Amos Week 7 Post-exilic history: Nehemiah Week 8 Introduction to the Gospels: Mark Week 9 New Testament Narrative: Acts Week 10 New Testament Epistle: Romans Week 11 New Testament Epistle: Hebrews Week 12 Apocalyptic Literature: Revelation</p>"
+    },
+    {
+     "t": "text",
+     "html": "<h3>Devote 3 months of your life to immersing yourself in scripture.</h3>"
+    },
+    {
+     "t": "text",
+     "html": "<p>“All scripture is God-breathed and is useful for teaching, rebuking, correcting and training in righteousness, so that the servant of God may be thoroughly equipped for every good work.”</p><p><strong>2 Timothy 3:16-17</strong></p>"
+    },
+    {
+     "t": "text",
+     "html": "<h3 class=\"ta-center\"><strong>Upcoming Schools</strong></h3>"
+    },
+    {
+     "t": "text",
+     "html": "<p><strong>September:</strong> September 14th – December 11th, 2026</p><p><strong>January</strong>: January 5th – March 27th 2027</p>"
+    },
+    {
+     "t": "line"
+    },
+    {
+     "t": "text",
+     "html": "<h3 class=\"ta-center\">Cost</h3>"
+    },
+    {
+     "t": "text",
+     "html": "<p>Lecture $4200</p>"
+    },
+    {
+     "t": "button",
+     "text": "Apply for your BCC",
+     "url": "/apply/",
+     "align": "left"
+    }
+   ]
+  }
+ ],
+ "source": "https://ywamsantacruz.com/biblecorecourse/"
+}

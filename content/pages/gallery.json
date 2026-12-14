@@ -1,0 +1,180 @@
+{
+ "path": "/gallery/",
+ "title": "Gallery",
+ "seo_title": "Gallery - YWAM Santa Cruz",
+ "description": "",
+ "type": "index",
+ "contact_strip": false,
+ "sections": [
+  {
+   "id": "s0",
+   "items": [
+    {
+     "t": "text",
+     "html": "<h1>Gallery</h1>"
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "items": [
+    {
+     "t": "gallery",
+     "images": [
+      {
+       "src": "uploads/IMG_7792.jpg",
+       "alt": "Christian Gap Year"
+      },
+      {
+       "src": "uploads/IMG_5382.jpg",
+       "alt": "Christian Gap Year"
+      },
+      {
+       "src": "uploads/IMG_7307.jpg",
+       "alt": "Christian Gap Year"
+      },
+      {
+       "src": "uploads/IMG_7544.jpg",
+       "alt": "Christian Gap Year"
+      },
+      {
+       "src": "uploads/IMG_5193-2.jpg",
+       "alt": "Christian Gap Year"
+      },
+      {
+       "src": "uploads/IMG_7344.jpg",
+       "alt": "Christian Gap Year"
+      },
+      {
+       "src": "uploads/IMG_7258.jpg",
+       "alt": "Christian Gap Year"
+      },
+      {
+       "src": "uploads/IMG_7245.jpg",
+       "alt": "Christian Gap Year"
+      },
+      {
+       "src": "uploads/IMG_5384.jpg",
+       "alt": "Christian Gap Year"
+      },
+      {
+       "src": "uploads/IMG_5208.jpg",
+       "alt": "Christian Gap Year"
+      },
+      {
+       "src": "uploads/IMG_8905.jpg",
+       "alt": "Christian Gap Year"
+      },
+      {
+       "src": "uploads/IMG_7414.jpg",
+       "alt": "Christian Gap Year"
+      },
+      {
+       "src": "uploads/IMG_5341-2.jpg",
+       "alt": "Christian Gap Year"
+      },
+      {
+       "src": "uploads/IMG_9193.jpg",
+       "alt": "Christian Gap Year"
+      },
+      {
+       "src": "uploads/IMG_5329.jpg",
+       "alt": "Christian Gap Year"
+      },
+      {
+       "src": "uploads/IMG_5218.jpg",
+       "alt": "Christian Gap Year"
+      },
+      {
+       "src": "uploads/IMG_7428.jpg",
+       "alt": "Christian Gap Year"
+      },
+      {
+       "src": "uploads/IMG_7456.jpg",
+       "alt": "Christian Gap Year"
+      },
+      {
+       "src": "uploads/IMG_5317-2-1.jpg",
+       "alt": "Christian Gap Year"
+      },
+      {
+       "src": "uploads/IMG_8853.jpg",
+       "alt": "Christian Gap Year"
+      },
+      {
+       "src": "uploads/IMG_5383-2.jpg",
+       "alt": "Christian Gap Year"
+      },
+      {
+       "src": "uploads/IMG_5343-2.jpg",
+       "alt": "Christian Gap Year"
+      },
+      {
+       "src": "uploads/IMG_5238.jpg",
+       "alt": "Christian Gap Year"
+      },
+      {
+       "src": "uploads/IMG_5357.jpg",
+       "alt": "Christian Gap Year"
+      },
+      {
+       "src": "uploads/IMG_5225.jpg",
+       "alt": "Christian Gap Year"
+      },
+      {
+       "src": "uploads/IMG_4813.jpg",
+       "alt": "Christian Gap Year"
+      },
+      {
+       "src": "uploads/IMG_5197.jpg",
+       "alt": "Christian Gap Year"
+      },
+      {
+       "src": "uploads/IMG_5374-2.jpg",
+       "alt": "Christian Gap Year"
+      },
+      {
+       "src": "uploads/IMG_5385-2.jpg",
+       "alt": "Christian Gap Year"
+      }
+     ],
+     "columns": 4
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "items": [
+    {
+     "t": "row",
+     "cols": [
+      {
+       "span": 6,
+       "items": [
+        {
+         "t": "text",
+         "html": "<h2>A PART OF SOMETHING GREATER</h2>"
+        }
+       ]
+      },
+      {
+       "span": 6,
+       "items": [
+        {
+         "t": "button",
+         "text": "YWAM.org",
+         "url": "https://ywam.org/",
+         "align": "center"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "background": {
+    "tone": "dark"
+   }
+  }
+ ],
+ "source": "https://ywamsantacruz.com/gallery/"
+}

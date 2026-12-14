@@ -1,0 +1,43 @@
+{
+ "path": "/physicalfitness/",
+ "title": "Physical Fitness",
+ "seo_title": "Physical Fitness - YWAM Santa Cruz",
+ "description": "",
+ "type": "index",
+ "contact_strip": false,
+ "sections": [
+  {
+   "id": "s1",
+   "items": [
+    {
+     "t": "text",
+     "html": "<h1>PHYSICAL FITNESS</h1>"
+    }
+   ],
+   "background": {
+    "src": "uploads/IMG_9355.jpg"
+   }
+  },
+  {
+   "id": "s2",
+   "items": [
+    {
+     "t": "text",
+     "html": "<p class=\"ta-center\">Our <strong>Physical Fitness Track</strong> is designed to help students grow in strength, discipline, endurance, and stewardship of their bodies. We believe that caring for our physical health is one important way we honor God and prepare ourselves for a life of ministry, service, and wholehearted living.</p><p class=\"ta-center\">Through hands-on training and active participation, students will explore a variety of fitness and wellness practices including:</p><ul><li>Sports- volleyball, soccer, basketball, pickle ball and more</li><li>Weight training and strength development</li><li>Hiking and outdoor endurance</li><li>Foundational nutrition and intentional wellness practices</li><li>Building sustainable fitness rhythms and discipline</li></ul><p class=\"ta-center\">This track is not about achieving a certain body type or athletic performance level, but about learning how to live healthy, balanced, and intentional lives. Students will be challenged to grow in perseverance, teamwork, self-discipline, and confidence while developing practical habits that support long-term physical and spiritual well-being.</p><p class=\"ta-center\">Whether you are an experienced athlete or simply looking to build healthier rhythms, this track offers an encouraging environment to grow stronger physically while learning to steward the bodies God has given us.</p>"
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "items": [
+    {
+     "t": "button",
+     "text": "APPLY NOW",
+     "url": "/apply/",
+     "align": "center"
+    }
+   ]
+  }
+ ],
+ "source": "https://ywamsantacruz.com/physicalfitness/"
+}

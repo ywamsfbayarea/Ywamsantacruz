@@ -1,0 +1,39 @@
+{
+ "path": "/blog/",
+ "title": "Blogs",
+ "seo_title": "Blogs - YWAM Santa Cruz",
+ "description": "",
+ "type": "list",
+ "contact_strip": false,
+ "sections": [
+  {
+   "id": "s1",
+   "items": [
+    {
+     "t": "text",
+     "html": "<h1>BLOGS</h1>"
+    }
+   ],
+   "background": {
+    "src": "uploads/2-2.jpg"
+   }
+  }
+ ],
+ "source": "https://ywamsantacruz.com/1131-2/",
+ "posts": [
+  {
+   "title": "Is DTS worth it?",
+   "url": "/is-dts-worth-it/",
+   "date": "2026-05-29",
+   "excerpt": "“Is DTS worth it?” is a question people often ask, and one I used to try to answer. I would list every part of DTS that seemed valuable: the things you learn, the places you travel, the experiences you get from YWAM that no other program could offer. But eventually, I realized that what a […]",
+   "image": ""
+  },
+  {
+   "title": "Why I chose to do a Discipleship Training School",
+   "url": "/why-i-chose-to-do-a-discipleship-training-school/",
+   "date": "2026-05-29",
+   "excerpt": "I had just graduated high school, and I thought I had my life figured out. My plan was simple: start a new job, settle into a normal rhythm, and live a comfortable life. Everything was lining up, until, it wasn’t. The job fell through, and just like that I was back at square one with […]",
+   "image": ""
+  }
+ ]
+}

@@ -1,0 +1,127 @@
+{
+ "path": "/ignite/application/",
+ "title": "Ignite Application",
+ "seo_title": "Ignite Application - YWAM Santa Cruz",
+ "description": "",
+ "type": "page",
+ "sections": [
+  {
+   "id": "s1",
+   "items": [
+    {
+     "t": "text",
+     "html": "<h1>APPLY FOR IGNITE</h1>"
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "items": [
+    {
+     "t": "form",
+     "name": "Ignite Application form",
+     "fields": [
+      {
+       "type": "text",
+       "label": "First and Last Name of Student",
+       "required": true
+      },
+      {
+       "type": "radio",
+       "label": "Gender",
+       "options": [
+        "Male",
+        "Female"
+       ],
+       "required": true
+      },
+      {
+       "type": "date",
+       "label": "Date of Birth",
+       "required": true
+      },
+      {
+       "type": "email",
+       "label": "Email",
+       "required": true
+      },
+      {
+       "type": "text",
+       "label": "Parent/Guardian Name",
+       "required": true
+      },
+      {
+       "type": "phone",
+       "label": "Parent/Guardian Phone #",
+       "required": true
+      },
+      {
+       "type": "email",
+       "label": "Parent/Guardian Email",
+       "required": true
+      },
+      {
+       "type": "text",
+       "label": "Home City and State",
+       "required": true
+      },
+      {
+       "type": "text",
+       "label": "Do you have any dietary restrictions or allergies?",
+       "required": true
+      },
+      {
+       "type": "text",
+       "label": "Do you have any medical conditions that we should be aware of?",
+       "required": true
+      },
+      {
+       "type": "text",
+       "label": "How did you hear about IGNITE?",
+       "required": true
+      },
+      {
+       "type": "radio",
+       "label": "I understand that this is a faith-based program led by YWAM Santa Cruz.",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "required": true
+      },
+      {
+       "type": "radio",
+       "label": "I give permission for photos/videos of my child to be used for YWAM Santa Cruz promotional purposes.",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "required": true
+      },
+      {
+       "type": "radio",
+       "label": "T-Shirt Size",
+       "options": [
+        "Small",
+        "Medium",
+        "Large",
+        "X-Large",
+        "2X-Large"
+       ],
+       "required": true
+      },
+      {
+       "type": "text",
+       "label": "Parent/Guardian signature. (Type full name as consent)",
+       "required": true
+      }
+     ],
+     "button": "Submit",
+     "thanks": "Thank you! We received your form and will be in touch soon.",
+     "source": "Gravity Forms #7"
+    }
+   ]
+  }
+ ],
+ "source": "https://ywamsantacruz.com/ignite1__trashed/application/"
+}

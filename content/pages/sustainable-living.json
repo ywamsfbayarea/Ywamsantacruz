@@ -1,0 +1,43 @@
+{
+ "path": "/sustainable-living/",
+ "title": "Sustainable Living",
+ "seo_title": "Sustainable Living - YWAM Santa Cruz",
+ "description": "",
+ "type": "index",
+ "contact_strip": false,
+ "sections": [
+  {
+   "id": "s1",
+   "items": [
+    {
+     "t": "text",
+     "html": "<h1>SUSTAINABLE LIVING</h1>"
+    }
+   ],
+   "background": {
+    "src": "uploads/18-1.jpg"
+   }
+  },
+  {
+   "id": "s2",
+   "items": [
+    {
+     "t": "text",
+     "html": "<p class=\"ta-center\">Our <strong>Sustainable Living Track</strong> is designed to equip students with practical skills for simple, intentional, and sustainable living. In a world increasingly disconnected from food production, stewardship, and traditional skills, this track offers hands-on training that helps students reconnect with creation and live with greater wisdom, creativity, and responsibility.</p><p class=\"ta-center\">Students will receive an introduction to a variety of homesteading and sustainability practices, including:</p><ul><li>Backyard poultry for eggs and meat</li><li>Raising quail and chickens</li><li>Introductory beekeeping</li><li>Traditional tallow making</li><li>Homemade yogurt and simple food preparation</li><li>The value and practice of thrifting and reducing waste</li><li>Traditional composting and earthworm composting</li><li>Windowsill herbs and beginner gardening basics</li></ul><p class=\"ta-center\">This track is not about perfection or going “off-grid,” but about learning practical ways to steward resources well, cultivate healthy rhythms, and develop life-giving skills that can be used anywhere in the world. Whether students hope to start a backyard garden, live more sustainably, serve on missions in rural communities, or simply become more thoughtful consumers, this track provides foundational tools for a more intentional lifestyle.</p><p class=\"ta-center\">Through hands-on learning, you will gain confidence, practical experience, and a deeper appreciation for God’s creation and our role as stewards within it.</p>"
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "items": [
+    {
+     "t": "button",
+     "text": "APPLY NOW",
+     "url": "/apply/",
+     "align": "center"
+    }
+   ]
+  }
+ ],
+ "source": "https://ywamsantacruz.com/sustainable-living/"
+}

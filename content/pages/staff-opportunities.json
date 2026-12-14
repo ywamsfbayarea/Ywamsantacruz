@@ -1,0 +1,294 @@
+{
+ "path": "/staff-opportunities/",
+ "title": "Staff Opportunities",
+ "seo_title": "Staff Opportunities - YWAM Santa Cruz",
+ "description": "",
+ "type": "index",
+ "sections": [
+  {
+   "id": "s1",
+   "items": [
+    {
+     "t": "text",
+     "html": "<h1>JOIN STAFF</h1>"
+    }
+   ],
+   "background": {
+    "src": "uploads/IMG_9745.jpg"
+   }
+  },
+  {
+   "id": "s2",
+   "items": [
+    {
+     "t": "text",
+     "html": "<h3 class=\"ta-center\">We are family and a discipling community, committed to the growth and development of every person on our team.</h3>"
+    },
+    {
+     "t": "text",
+     "html": "<p>YWAM Santa Cruz is in a pioneering season, which means it is an exciting time to join our team and become an early part of our story.</p><p>We are in need of staff for several areas of ministry including:</p><ul><li>operations</li><li>communications</li><li>school staff</li><li>community impact</li></ul><p>If you are passionate about helping others grow in the relationship with God and are looking for a place to serve in full time ministry, we would love to talk to you.</p>"
+    },
+    {
+     "t": "form",
+     "name": "Staff Opportunities form",
+     "fields": [
+      {
+       "type": "step",
+       "label": "Name and Contact"
+      },
+      {
+       "type": "heading",
+       "label": "Name and Contact"
+      },
+      {
+       "type": "name",
+       "label": "Name",
+       "required": true
+      },
+      {
+       "type": "date",
+       "label": "Birthday",
+       "required": true
+      },
+      {
+       "type": "phone",
+       "label": "Phone",
+       "required": true
+      },
+      {
+       "type": "email",
+       "label": "Email",
+       "required": true
+      },
+      {
+       "type": "select",
+       "label": "Gender",
+       "options": [
+        "Male",
+        "Female"
+       ],
+       "required": true
+      },
+      {
+       "type": "select",
+       "label": "Marital Status",
+       "options": [
+        "Single",
+        "Married",
+        "Separated",
+        "Divorced",
+        "Widowed"
+       ],
+       "required": true
+      },
+      {
+       "type": "step",
+       "label": "Personal Info"
+      },
+      {
+       "type": "heading",
+       "label": "Personal Info"
+      },
+      {
+       "type": "address",
+       "label": "What is your country of citizenship?",
+       "required": true
+      },
+      {
+       "type": "radio",
+       "label": "Do you have a current passport?",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "required": true
+      },
+      {
+       "type": "radio",
+       "label": "Do you need a visa to stay and volunteer in the USA?",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "required": true
+      },
+      {
+       "type": "address",
+       "label": "Address",
+       "required": true
+      },
+      {
+       "type": "radio",
+       "label": "What is the highest level of education you have completed?",
+       "options": [
+        "High School",
+        "Ged",
+        "Undergraduate",
+        "Graduate",
+        "Other"
+       ],
+       "required": true
+      },
+      {
+       "type": "step",
+       "label": "Personal History"
+      },
+      {
+       "type": "heading",
+       "label": "Personal History"
+      },
+      {
+       "type": "text",
+       "label": "Name of your church",
+       "required": true
+      },
+      {
+       "type": "text",
+       "label": "Pastor's Name",
+       "required": true
+      },
+      {
+       "type": "text",
+       "label": "How long have you attended this church?",
+       "required": true
+      },
+      {
+       "type": "textarea",
+       "label": "Describe your involvement at the church.",
+       "required": true
+      },
+      {
+       "type": "textarea",
+       "label": "Where and when did you do your DTS lecture phase and outreach?",
+       "required": true
+      },
+      {
+       "type": "textarea",
+       "label": "Have you done any other YWAM schools?",
+       "required": true
+      },
+      {
+       "type": "textarea",
+       "label": "Please explain how you felt led to join YWAM SC staff.",
+       "required": true
+      },
+      {
+       "type": "textarea",
+       "label": "Does your family support your decision to be in full-time ministry?",
+       "required": true
+      },
+      {
+       "type": "textarea",
+       "label": "When are you available to start volunteering with us?",
+       "required": true
+      },
+      {
+       "type": "step",
+       "label": "Personal History Continued"
+      },
+      {
+       "type": "heading",
+       "label": "Personal History Continued"
+      },
+      {
+       "type": "textarea",
+       "label": "Do you have any monthly financial support?",
+       "required": true
+      },
+      {
+       "type": "textarea",
+       "label": "Please list any skills and talents you have.",
+       "required": true
+      },
+      {
+       "type": "textarea",
+       "label": "Tell us about your strengths.",
+       "required": true
+      },
+      {
+       "type": "textarea",
+       "label": "What are some weaknesses or areas you would like to grow in?",
+       "required": true
+      },
+      {
+       "type": "textarea",
+       "label": "Do you have previous work experience?",
+       "required": true
+      },
+      {
+       "type": "textarea",
+       "label": "Do you have a criminal record? If yes please explain.",
+       "required": true
+      },
+      {
+       "type": "textarea",
+       "label": "Is there anything else you would like us to know about you?"
+      },
+      {
+       "type": "step",
+       "label": "References"
+      },
+      {
+       "type": "heading",
+       "label": "References",
+       "html": "<p>Please include 3 email addresses from the following type of reference (1 must come from a YWAM leader).</p>"
+      },
+      {
+       "type": "select",
+       "label": "Type of reference",
+       "options": [
+        "YWAM leader",
+        "Pastor",
+        "Employer",
+        "Teacher",
+        "Friend"
+       ]
+      },
+      {
+       "type": "email",
+       "label": "Email"
+      },
+      {
+       "type": "select",
+       "label": "Type of reference",
+       "options": [
+        "YWAM leader",
+        "Pastor",
+        "Employer",
+        "Teacher",
+        "Friend"
+       ]
+      },
+      {
+       "type": "email",
+       "label": "Email"
+      },
+      {
+       "type": "select",
+       "label": "Type of reference",
+       "options": [
+        "YWAM leader",
+        "Pastor",
+        "Employer",
+        "Teacher",
+        "Friend"
+       ]
+      },
+      {
+       "type": "email",
+       "label": "Email"
+      },
+      {
+       "type": "email",
+       "label": "Email"
+      }
+     ],
+     "button": "Previous",
+     "thanks": "Thank you! We received your form and will be in touch soon.",
+     "source": "Gravity Forms #4"
+    }
+   ]
+  }
+ ],
+ "source": "https://ywamsantacruz.com/staff-opportunities/"
+}

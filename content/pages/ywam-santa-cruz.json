@@ -1,0 +1,250 @@
+{
+ "path": "/ywam-santa-cruz/",
+ "title": "About Us",
+ "seo_title": "YWAM Santa Cruz | Catch the call to mission & share the love of Christ",
+ "description": "Are you passionate about evangelism, discipleship, & knowing God? Join us as we launch a YWAM training location in Santa Cruz!",
+ "type": "page",
+ "sections": [
+  {
+   "id": "s1",
+   "items": [
+    {
+     "t": "text",
+     "html": "<h1>YWAM SANTA CRUZ</h1>"
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "items": [
+    {
+     "t": "text",
+     "html": "<h2 class=\"ta-center\">YWAM SANTA CRUZ</h2><p class=\"ta-center\">A community of Jesus followers equipping others for discipleship, evangelism, and Biblical studies.</p><p class=\"ta-center\">We believe that following Jesus was never meant to be done alone. Here, you’ll step into a Christ-centered community where you can grow in your faith, discover your calling, and be equipped to impact the world.</p>"
+    },
+    {
+     "t": "text",
+     "html": "<h2 class=\"ta-center\"><a href=\"/\">DISCIPLESHIP TRAINING SCHOOL</a></h2>"
+    },
+    {
+     "t": "button",
+     "text": "LEARN MORE",
+     "url": "/"
+    },
+    {
+     "t": "text",
+     "html": "<h2 class=\"ta-center\"><a href=\"/biblecorecourse/\">BIBLE CORE COURSE</a></h2>"
+    },
+    {
+     "t": "button",
+     "text": "LEARN MORE",
+     "url": "/biblecorecourse/"
+    },
+    {
+     "t": "text",
+     "html": "<h2 class=\"ta-center\"><a href=\"/endbiblepovertynow/\">END BIBLE POVERTY NOW</a></h2>"
+    },
+    {
+     "t": "button",
+     "text": "LEARN MORE",
+     "url": "/endbiblepovertynow/"
+    },
+    {
+     "t": "text",
+     "html": "<h2 class=\"ta-center\"><a href=\"/alabasterworship/\">ALABASTER WORSHIP</a></h2>"
+    },
+    {
+     "t": "button",
+     "text": "LEARN MORE",
+     "url": "/alabasterworship/"
+    },
+    {
+     "t": "text",
+     "html": "<h2 class=\"ta-center\">HOMELESS OUTREACH</h2>"
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "items": [
+    {
+     "t": "row",
+     "cols": [
+      {
+       "span": 6,
+       "items": [
+        {
+         "t": "text",
+         "html": "<h2>TOUCH BASE</h2>"
+        }
+       ]
+      },
+      {
+       "span": 6,
+       "items": [
+        {
+         "t": "form",
+         "name": "YWAM Santa Cruz | Catch the call to mission & share the love of Christ contact form",
+         "fields": [
+          {
+           "type": "text",
+           "label": "Name",
+           "required": true
+          },
+          {
+           "type": "email",
+           "label": "Email Address",
+           "required": true
+          },
+          {
+           "type": "textarea",
+           "label": "Message",
+           "required": true
+          }
+         ],
+         "button": "Submit",
+         "thanks": "Thanks for contacting us"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "items": [
+    {
+     "t": "text",
+     "html": "<p class=\"ta-center\">WHY YWAM SANTA CRUZ?</p>"
+    },
+    {
+     "t": "row",
+     "cols": [
+      {
+       "span": 3,
+       "items": [
+        {
+         "t": "image",
+         "src": "uploads/IMG_5383-2.jpg",
+         "alt": ""
+        },
+        {
+         "t": "text",
+         "html": "<h3>Coastal California Location</h3><p>Experience life and ministry in beautiful Santa Cruz while being part of a focused, missional community.</p>"
+        }
+       ]
+      },
+      {
+       "span": 3,
+       "items": [
+        {
+         "t": "image",
+         "src": "uploads/IMG_7973.jpg",
+         "alt": ""
+        },
+        {
+         "t": "text",
+         "html": "<h3>Authentic Community</h3><p>Live, learn, and grow alongside others pursuing Jesus wholeheartedly.</p>"
+        }
+       ]
+      },
+      {
+       "span": 3,
+       "items": [
+        {
+         "t": "image",
+         "src": "uploads/000056140021.jpg",
+         "alt": ""
+        },
+        {
+         "t": "text",
+         "html": "<h3>Hands-On Ministry Training</h3><p>This isn’t just classroom learning—you’ll actively practice evangelism, outreach, and discipleship.</p>"
+        }
+       ]
+      },
+      {
+       "span": 3,
+       "items": [
+        {
+         "t": "image",
+         "src": "uploads/P1060309-1.jpg",
+         "alt": ""
+        },
+        {
+         "t": "text",
+         "html": "<h3>Biblically Grounded</h3><p>Everything we do is rooted in Scripture and centered on Jesus.</p>"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "items": [
+    {
+     "t": "text",
+     "html": "<p class=\"ta-center\"><strong>WHAT IS A DISCIPLESHIP TRAINING SCHOOL?</strong></p>"
+    },
+    {
+     "t": "text",
+     "html": "<p class=\"ta-center\">Our Discipleship Training School (DTS) is a 6 month program designed to help you:</p><ul><li>Grow deeper in your relationship with God</li><li>Understand the Bible in a meaningful way</li><li>Be trained in evangelism and outreach</li><li>Live in authentic Christian community</li></ul><p class=\"ta-center\">The DTS is divided into two phases:</p><p class=\"ta-center\"><strong>Lecture Phase (3 months):</strong><strong><br></strong>Learn from experienced teachers on topics like hearing God’s voice, identity in Christ, missions, and Biblical foundations.</p><p class=\"ta-center\"><strong>Outreach Phase (2–3 months):</strong><strong><br></strong>Go to the nations! Share, serve and put your faith in action overseas.</p>"
+    },
+    {
+     "t": "gallery",
+     "images": [
+      {
+       "src": "uploads/3-1.jpg",
+       "alt": "Surfing Santa Cruz"
+      },
+      {
+       "src": "uploads/2-2.jpg",
+       "alt": "YWAM Beach Worship"
+      },
+      {
+       "src": "uploads/4-1.png",
+       "alt": "Africa Missions"
+      },
+      {
+       "src": "uploads/1-2.jpg",
+       "alt": "YWAM Pickle Ball"
+      }
+     ],
+     "columns": 3
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "items": [
+    {
+     "t": "row",
+     "cols": [
+      {
+       "span": 6,
+       "items": [
+        {
+         "t": "text",
+         "html": "<p class=\"ta-center\">What does YWAM believe?</p>"
+        }
+       ]
+      },
+      {
+       "span": 6,
+       "items": [
+        {
+         "t": "button",
+         "text": "Beliefs & Values",
+         "url": "/beliefs-and-values/",
+         "align": "center"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": "https://ywamsantacruz.com/ywam-santa-cruz/"
+}

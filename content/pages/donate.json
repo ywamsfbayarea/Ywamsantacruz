@@ -1,0 +1,37 @@
+{
+ "path": "/donate/",
+ "title": "Donate",
+ "seo_title": "Donate - YWAM Santa Cruz",
+ "description": "",
+ "type": "index",
+ "sections": [
+  {
+   "id": "s1",
+   "items": [
+    {
+     "t": "text",
+     "html": "<h1 class=\"ta-center\">DONATE</h1>"
+    }
+   ],
+   "background": {
+    "src": "uploads/IMG_5343-2.jpg"
+   }
+  },
+  {
+   "id": "s2",
+   "items": [
+    {
+     "t": "text",
+     "html": "<p class=\"ta-center\">We are partnered with YWAM San Francisco, and process finance through them.</p><p class=\"ta-center\">For giving to <strong>YWAM Santa Cruz</strong>, please specify in the <em><strong>“comment”</strong></em> section on the giving site</p>"
+    },
+    {
+     "t": "button",
+     "text": "Give",
+     "url": "https://www.ywamsanfrancisco.org/give",
+     "align": "center"
+    }
+   ]
+  }
+ ],
+ "source": "https://ywamsantacruz.com/donate/"
+}

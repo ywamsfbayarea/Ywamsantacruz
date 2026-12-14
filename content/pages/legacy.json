@@ -1,0 +1,116 @@
+{
+ "path": "/legacy/",
+ "title": "Legacy",
+ "seo_title": "Legacy - YWAM Santa Cruz",
+ "description": "",
+ "type": "index",
+ "contact_strip": false,
+ "sections": [
+  {
+   "id": "s1",
+   "items": [
+    {
+     "t": "text",
+     "html": "<h1>LEGACY</h1>"
+    }
+   ],
+   "background": {
+    "src": "uploads/000023300041_Original.jpg"
+   }
+  },
+  {
+   "id": "s2",
+   "items": [
+    {
+     "t": "text",
+     "html": "<h2>Be Equipped. Be Sent. Leave a Legacy.</h2>"
+    },
+    {
+     "t": "text",
+     "html": "<h2>A 2-week summer experience of training, community, and fulfilling the Great Commission. Open to individuals, friends, and families who want to grow in their faith and live on mission together.</h2>"
+    }
+   ],
+   "background": {
+    "tone": "sand"
+   }
+  },
+  {
+   "id": "s3",
+   "items": [
+    {
+     "t": "text",
+     "html": "<h2 class=\"ta-center\"><strong>LEGACY</strong></h2><p class=\"ta-center\"><strong>An opportunity to be part of something that lasts.</strong></p><p class=\"ta-center\"><strong>Legacy</strong> is a summer outreach experience designed to <strong>equip</strong> and <strong>send</strong> people into the world with purpose. Whether you’re coming on your own, with friends, or bringing your family, this is an opportunity to grow in your faith, be <strong>equipped</strong> for <strong>outreach</strong>, and take part in what <strong>God</strong> is doing around the world.</p><p class=\"ta-center\">The experience begins with four days of training in <strong>Santa Cruz, California</strong>, where we’ll build <strong>relationships</strong>,<strong> grow together,</strong> and get <strong>equipped for missions</strong>. From there, we’ll spend one week <strong>overseas</strong> putting what we’ve learned into practice through <strong>outreach</strong>, <strong>service</strong>, and <strong>sharing Jesus</strong> with the people we encounter.</p><p class=\"ta-center\">We believe the mission is for <strong>everyone</strong>, and that <strong>families</strong> have a unique and powerful role to play in it. That’s why we’ve intentionally structured our pricing to make it more accessible for <strong>families</strong> to participate together. Whether you’re a <strong>young adult</strong> taking a step of faith, an <strong>individual</strong> looking for a meaningful summer experience, or a family wanting to grow and serve together, there’s a place for you at <strong>Legacy</strong>.</p><p class=\"ta-center\">Our hope is that this experience will be about more than what happens over these <strong>13 days</strong>. We want to invest in people, strengthen families, and inspire a heart for the <strong>mission</strong> that continues long after the summer ends.</p><p class=\"ta-center\"><strong>Come be part of something bigger than yourself. Come be part of Legacy.</strong></p>"
+    },
+    {
+     "t": "row",
+     "cols": [
+      {
+       "span": 6,
+       "items": [
+        {
+         "t": "text",
+         "html": "<h3 class=\"ta-center\"><strong>Program Details</strong></h3><ul><li><strong>Get Equipped at YWAM Santa Cruz, California</strong> — Training, preparation, and community.</li><li><strong>Go Overseas! </strong>— Put your training into practice through hands-on outreach and service.</li><li><strong>Food and lodging included</strong> — Your program fee covers meals and accommodations throughout the program.</li><li><strong>Open to individuals and families</strong> — Come on your own, with friends, or with your children.</li></ul><p class=\"ta-center\"><strong>Dates:</strong></p><p class=\"ta-center\">July 11th-23rd, 2027</p><p class=\"ta-center\"><strong>Age:</strong></p><p class=\"ta-center\">All Generations Welcome – Married, Single, or Families</p><p class=\"ta-center\">Legacy is open to all ages! Children are welcome when accompanied by a participating adult. <em>Those attending without an accompanying adult must be at least 13 years old.</em></p>"
+        }
+       ]
+      },
+      {
+       "span": 6,
+       "items": [
+        {
+         "t": "text",
+         "html": "<h2 class=\"ta-center\"><strong>Individual Registration: </strong>$1,250 <em>+ Airfare</em></h2><h2 class=\"ta-center\"><strong>Family Registration:</strong></h2><p class=\"ta-center\"><em>Making room for every generation</em></p><p class=\"ta-center\">We believe families have an important place in the mission. Our family pricing is designed to make it more affordable for parents and children to participate together.</p><p class=\"ta-center\">Each adult- $1,250 <em>+ Airfare</em></p><p class=\"ta-center\">First child- $1,000 <em>+ Airfare</em></p><p class=\"ta-center\">Second child- $900 <em>+ Airfare</em></p><p class=\"ta-center\">Third child- $800 <em>+ Airfaire</em></p><p class=\"ta-center\">Fourth child and beyond- $700 <em>+ Airfare</em></p><p class=\"ta-center\"><em>All family registration fees include food and lodging. Airfare is additional.</em></p>"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "items": [
+    {
+     "t": "button",
+     "text": "REGISTER",
+     "url": "/legacyapplication/",
+     "align": "center"
+    }
+   ],
+   "background": {
+    "tone": "sand"
+   }
+  },
+  {
+   "id": "s5",
+   "items": [
+    {
+     "t": "form",
+     "name": "Legacy contact form",
+     "fields": [
+      {
+       "type": "text",
+       "label": "Name",
+       "required": true
+      },
+      {
+       "type": "email",
+       "label": "Email Address",
+       "required": true
+      },
+      {
+       "type": "textarea",
+       "label": "Message",
+       "required": true
+      }
+     ],
+     "button": "Submit",
+     "thanks": "Thanks for contacting us"
+    }
+   ],
+   "background": {
+    "tone": "sand"
+   }
+  }
+ ],
+ "source": "https://ywamsantacruz.com/legacy/"
+}

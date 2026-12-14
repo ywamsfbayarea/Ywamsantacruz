@@ -1,0 +1,126 @@
+{
+ "path": "/legacyapplication/",
+ "title": "Legacy Application",
+ "seo_title": "Legacy Application - YWAM Santa Cruz",
+ "description": "",
+ "type": "page",
+ "contact_strip": false,
+ "sections": [
+  {
+   "id": "s0",
+   "items": [
+    {
+     "t": "text",
+     "html": "<h1>Legacy Application</h1>"
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "items": [
+    {
+     "t": "form",
+     "name": "Legacy Application form",
+     "fields": [
+      {
+       "type": "text",
+       "label": "First and Last Name",
+       "required": true
+      },
+      {
+       "type": "radio",
+       "label": "Gender",
+       "options": [
+        "Male",
+        "Female"
+       ],
+       "required": true
+      },
+      {
+       "type": "date",
+       "label": "Date of Birth",
+       "required": true
+      },
+      {
+       "type": "email",
+       "label": "Email",
+       "required": true
+      },
+      {
+       "type": "text",
+       "label": "Home City and State",
+       "required": true
+      },
+      {
+       "type": "text",
+       "label": "Do you have any dietary restrictions or allergies?",
+       "required": true
+      },
+      {
+       "type": "text",
+       "label": "Do you have any medical conditions that we should be aware of?",
+       "required": true
+      },
+      {
+       "type": "radio",
+       "label": "Do you have family members joining?",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "required": true
+      },
+      {
+       "type": "text",
+       "label": "Information for family: names, ages, and gender."
+      },
+      {
+       "type": "radio",
+       "label": "T-Shirt Size(s)",
+       "options": [
+        "Small",
+        "Medium",
+        "Large",
+        "X-Large",
+        "2X-Large"
+       ],
+       "required": true
+      },
+      {
+       "type": "text",
+       "label": "How did you hear about Legacy?",
+       "required": true
+      },
+      {
+       "type": "radio",
+       "label": "I understand that this is a faith-based program led by YWAM Santa Cruz.",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "required": true
+      },
+      {
+       "type": "radio",
+       "label": "I give permission for photos/videos of my child to be used for YWAM Santa Cruz promotional purposes.",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "required": true
+      },
+      {
+       "type": "text",
+       "label": "Signature",
+       "required": true
+      }
+     ],
+     "button": "Submit",
+     "thanks": "Thank you! We received your form and will be in touch soon.",
+     "source": "Gravity Forms #9"
+    }
+   ]
+  }
+ ],
+ "source": "https://ywamsantacruz.com/legacyapplication/"
+}

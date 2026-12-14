@@ -1,0 +1,38 @@
+{
+ "path": "/endbiblepovertynow/",
+ "title": "End Bible Poverty Now",
+ "seo_title": "End Bible Poverty Now - YWAM Santa Cruz",
+ "description": "",
+ "type": "index",
+ "contact_strip": false,
+ "sections": [
+  {
+   "id": "s1",
+   "items": [
+    {
+     "t": "text",
+     "html": "<h1>END BIBLE POVERTY NOW</h1>"
+    }
+   ],
+   "background": {
+    "src": "uploads/17-2.jpg"
+   }
+  },
+  {
+   "id": "s2",
+   "items": [
+    {
+     "t": "stat",
+     "number": "43.8",
+     "suffix": "%",
+     "label": "OF THE WORLD IS UNREACHED"
+    },
+    {
+     "t": "text",
+     "html": "<p class=\"ta-center\">Our mission here in Santa Cruz is to get a Bible into every house in Santa Cruz County</p>"
+    }
+   ]
+  }
+ ],
+ "source": "https://ywamsantacruz.com/endbiblepovertynow/"
+}

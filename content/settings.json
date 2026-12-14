@@ -1,0 +1,148 @@
+{
+ "site_title": "YWAM Santa Cruz",
+ "tagline": "Youth With A Mission Santa Cruz",
+ "description": "Youth With A Mission Santa Cruz is a community of Jesus followers equipping others for Discipleship, Evangelism, and Biblical Studies.",
+ "domain": "ywamsantacruz.com",
+ "logo": "uploads/ywam-santa-cruz-logo.png",
+ "footer_logo": "uploads/ywam-santa-cruz-logo.png",
+ "touch_icon": "uploads/touch-icon.png",
+ "share_image": "uploads/P1060311.jpg",
+ "theme_color": "#1f3b2d",
+ "nav": [
+  {
+   "label": "Training",
+   "items": [
+    {
+     "label": "Training",
+     "url": "/training/"
+    },
+    {
+     "label": "Discipleship Training School (DTS)",
+     "url": "/"
+    },
+    {
+     "label": "Biblical Core Course (BCC)",
+     "url": "/biblecorecourse/"
+    },
+    {
+     "label": "APOSTELLO",
+     "url": "/apostello/"
+    },
+    {
+     "label": "Legacy",
+     "url": "/legacy/"
+    },
+    {
+     "label": "IGNITE",
+     "url": "/ignite/"
+    }
+   ]
+  },
+  {
+   "label": "Join Us",
+   "items": [
+    {
+     "label": "Join Us",
+     "url": "/join-us/"
+    },
+    {
+     "label": "Alabaster Worship",
+     "url": "/alabasterworship/"
+    },
+    {
+     "label": "Staff Opportunities",
+     "url": "/staff-opportunities/"
+    },
+    {
+     "label": "Bible School Staff Gathering",
+     "url": "/bible-school-staff-gathering/"
+    }
+   ]
+  },
+  {
+   "label": "About Us",
+   "url": "/ywam-santa-cruz/"
+  },
+  {
+   "label": "Blogs",
+   "url": "/blog/"
+  }
+ ],
+ "header_buttons": [
+  {
+   "label": "Apply Now",
+   "url": "/apply/"
+  },
+  {
+   "label": "Give",
+   "url": "https://connect.clickandpledge.com/w/Form/e8f3c42e-ee7c-4b0e-95f2-a7db5b08c114"
+  }
+ ],
+ "announcement": {
+  "text": "",
+  "url": "",
+  "until": ""
+ },
+ "contact_strip": {
+  "heading": "Have questions?",
+  "subheading": "Contact Us",
+  "button": "Send Email"
+ },
+ "contact": {
+  "email": "ywamsantacruz@gmail.com",
+  "phone": "",
+  "street": "15000 Two Bar Rd",
+  "city": "Boulder Creek",
+  "region": "CA",
+  "postal": "95006",
+  "address": "15000 Two Bar Rd\nBoulder Creek, CA 95006"
+ },
+ "social": [],
+ "footer_links": [
+  {
+   "label": "Apply",
+   "url": "/apply/"
+  },
+  {
+   "label": "Donate",
+   "url": "/donate/"
+  },
+  {
+   "label": "Beliefs and Values",
+   "url": "/beliefs-and-values/"
+  },
+  {
+   "label": "Bring A Team",
+   "url": "/bring-a-team/"
+  },
+  {
+   "label": "Gallery",
+   "url": "/gallery/"
+  }
+ ],
+ "footer_note": "",
+ "form_email": "ywamsantacruz@gmail.com",
+ "turnstile_site_key": "",
+ "google_site_verification": "",
+ "analytics_cloudflare_token": "",
+ "analytics_ga4_id": "",
+ "not_found_html": "<h1>Page not found</h1><p>Sorry, we couldn’t find that page. It may have moved when our website was updated.</p>",
+ "not_found_links": [
+  {
+   "label": "Discipleship Training School",
+   "url": "/"
+  },
+  {
+   "label": "Training",
+   "url": "/training/"
+  },
+  {
+   "label": "Apply",
+   "url": "/apply/"
+  },
+  {
+   "label": "About Us",
+   "url": "/ywam-santa-cruz/"
+  }
+ ]
+}

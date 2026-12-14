@@ -1,0 +1,156 @@
+{
+ "path": "/bring-a-team/",
+ "title": "Bring A Team",
+ "seo_title": "Bring A Team - YWAM Santa Cruz",
+ "description": "",
+ "type": "page",
+ "sections": [
+  {
+   "id": "s1",
+   "items": [
+    {
+     "t": "text",
+     "html": "<h1>BRING A TEAM</h1>"
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "items": [
+    {
+     "t": "text",
+     "html": "<h3 class=\"ta-center\">We are committed to serving our community with the love of Christ. You can help us be the hands and feet of Jesus in Santa Cruz County by serving on a short term team.</h3>"
+    },
+    {
+     "t": "text",
+     "html": "<p>Santa Cruz is an excellent outreach location with many opportunities.</p><p>Outreach opportunities include:</p>"
+    },
+    {
+     "t": "row",
+     "cols": [
+      {
+       "span": 3,
+       "items": [
+        {
+         "t": "text",
+         "html": "<p class=\"ta-center\"><strong>Food</strong><br><strong> Distribution</strong></p>"
+        }
+       ]
+      },
+      {
+       "span": 3,
+       "items": [
+        {
+         "t": "text",
+         "html": "<p class=\"ta-center\"><strong>Ministry to</strong><br><strong> the Unhoused</strong></p>"
+        }
+       ]
+      },
+      {
+       "span": 3,
+       "items": [
+        {
+         "t": "text",
+         "html": "<p class=\"ta-center\"><strong>Skate</strong><br><strong> Outreach</strong></p>"
+        }
+       ]
+      },
+      {
+       "span": 3,
+       "items": [
+        {
+         "t": "text",
+         "html": "<p class=\"ta-center\"><strong>Surfers</strong><br><strong> Outreach</strong></p>"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "row",
+     "cols": [
+      {
+       "span": 3,
+       "items": [
+        {
+         "t": "text",
+         "html": "<p class=\"ta-center\"><strong>Bible</strong></p><p class=\"ta-center\"><strong>Distribution</strong></p>"
+        }
+       ]
+      },
+      {
+       "span": 3,
+       "items": [
+        {
+         "t": "text",
+         "html": "<p class=\"ta-center\"><strong>Prayer</strong><br><strong> Walks</strong></p>"
+        }
+       ]
+      },
+      {
+       "span": 3,
+       "items": [
+        {
+         "t": "text",
+         "html": "<p class=\"ta-center\"><strong>Creative</strong><br><strong>Evangelism</strong></p>"
+        }
+       ]
+      },
+      {
+       "span": 3,
+       "items": [
+        {
+         "t": "text",
+         "html": "<p class=\"ta-center\"><strong>Farming</strong></p>"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "text",
+     "html": "<h3 class=\"ta-center\"><strong>Outreach Pricing and Structure</strong></h3>"
+    },
+    {
+     "t": "row",
+     "cols": [
+      {
+       "span": 4,
+       "items": [
+        {
+         "t": "text",
+         "html": "<h2 class=\"ta-center\">1 Week Outreach</h2><p class=\"ta-center\">Monday afternoon – Sunday morning</p><p class=\"ta-center\">$375 per participant</p><p class=\"ta-center\">Includes housing, food, transportation, ministry supplies</p>"
+        }
+       ]
+      },
+      {
+       "span": 4,
+       "items": [
+        {
+         "t": "text",
+         "html": "<h2 class=\"ta-center\"><strong>Weekend Outreach</strong></h2><p class=\"ta-center\">Friday afternoon-Sunday morning</p><p class=\"ta-center\">$150 per participant</p><p class=\"ta-center\">Includes housing, food, transportation, ministry supplies</p>"
+        }
+       ]
+      },
+      {
+       "span": 4,
+       "items": [
+        {
+         "t": "text",
+         "html": "<h2 class=\"ta-center\"><strong>YWAM Outreach Teams</strong></h2><p class=\"ta-center\">$25 per participant per day</p><p class=\"ta-center\">Includes housing, food, transportation &amp; ministry supplies</p>"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "button",
+     "text": "Plan Your Outreach",
+     "url": "/outreach-inquiry/",
+     "align": "center"
+    }
+   ]
+  }
+ ],
+ "source": "https://ywamsantacruz.com/bring-a-team/"
+}

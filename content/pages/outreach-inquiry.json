@@ -1,0 +1,99 @@
+{
+ "path": "/outreach-inquiry/",
+ "title": "Outreach Inquiry",
+ "seo_title": "Outreach Inquiry - YWAM Santa Cruz",
+ "description": "",
+ "type": "index",
+ "sections": [
+  {
+   "id": "s1",
+   "items": [
+    {
+     "t": "text",
+     "html": "<h1>OUTREACH INQUIRY</h1>"
+    }
+   ],
+   "background": {
+    "src": "uploads/P1040009.jpg"
+   }
+  },
+  {
+   "id": "s2",
+   "items": [
+    {
+     "t": "text",
+     "html": "<h3 class=\"ta-center\">Thank you for your interest in serving with <strong>YWAM Santa Cruz.</strong></h3>"
+    },
+    {
+     "t": "text",
+     "html": "<p>Please fill out this form and we will contact you as soon as possible to confirm your outreach.</p>"
+    },
+    {
+     "t": "form",
+     "name": "Outreach Inquiry form",
+     "fields": [
+      {
+       "type": "text",
+       "label": "Full Name",
+       "required": true
+      },
+      {
+       "type": "text",
+       "label": "Phone Number",
+       "required": true
+      },
+      {
+       "type": "text",
+       "label": "Email",
+       "required": true
+      },
+      {
+       "type": "text",
+       "label": "Mailing Address",
+       "required": true
+      },
+      {
+       "type": "text",
+       "label": "Name of Church, Organization, or Group",
+       "required": true
+      },
+      {
+       "type": "checkboxes",
+       "label": "Have You Served With YWAM Santa Cruz Before?",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "required": true
+      },
+      {
+       "type": "text",
+       "label": "When would you like to serve with YWAM Santa Cruz?",
+       "required": true
+      },
+      {
+       "type": "checkboxes",
+       "label": "Which type of outreach would you like?",
+       "options": [
+        "1 Week Outreach",
+        "Weekend Outreach",
+        "Team Outreach"
+       ],
+       "required": true
+      },
+      {
+       "type": "number",
+       "label": "Approximately how many people will be in your group?",
+       "required": true,
+       "help": "Please enter a number from 2 to 100 ."
+      }
+     ],
+     "button": "Submit",
+     "thanks": "Thank you! We received your form and will be in touch soon.",
+     "source": "Gravity Forms #3"
+    }
+   ]
+  }
+ ],
+ "source": "https://ywamsantacruz.com/outreach-inquiry/"
+}

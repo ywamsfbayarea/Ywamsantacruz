@@ -1,0 +1,156 @@
+{
+ "path": "/apostello/",
+ "title": "APOSTELLO",
+ "seo_title": "APOSTELLO - YWAM Santa Cruz",
+ "description": "",
+ "type": "index",
+ "contact_strip": false,
+ "sections": [
+  {
+   "id": "s1",
+   "items": [
+    {
+     "t": "text",
+     "html": "<h1>APOSTELLO</h1>"
+    }
+   ],
+   "background": {
+    "src": "uploads/IMG_2100.jpg"
+   }
+  },
+  {
+   "id": "s2",
+   "items": [
+    {
+     "t": "row",
+     "cols": [
+      {
+       "span": 6,
+       "items": [
+        {
+         "t": "text",
+         "html": "<h2>Inspiring the next generation to know God, make Him known, and live a life sent by Jesus.</h2>"
+        }
+       ]
+      },
+      {
+       "span": 6,
+       "items": [
+        {
+         "t": "text",
+         "html": "<p class=\"ta-center\">NOVEMBER 13-15</p>"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "background": {
+    "tone": "dark"
+   }
+  },
+  {
+   "id": "s3",
+   "items": [
+    {
+     "t": "text",
+     "html": "<h2>LIVING SENT</h2>"
+    }
+   ],
+   "background": {
+    "src": "uploads/IMG_5374-2.jpg",
+    "tone": "dark"
+   }
+  },
+  {
+   "id": "s4",
+   "items": [
+    {
+     "t": "row",
+     "cols": [
+      {
+       "span": 6,
+       "items": [
+        {
+         "t": "text",
+         "html": "<p><strong>Apostello</strong> is a weekend retreat where students gather to encounter Jesus, build lasting community, and discover what it means to live sent. Through worship, biblical teaching, small groups, and personal ministry, students will be challenged to deepen their relationship with Christ and learn how to follow Him wherever He leads. Whether at home or around the world, every believer is called to live on mission. Our prayer is that every student leaves ready to say “yes” to wherever Jesus sends them.</p>"
+        }
+       ]
+      },
+      {
+       "span": 6,
+       "items": [
+        {
+         "t": "image",
+         "src": "uploads/IMG_4415.jpg",
+         "alt": "YWAM Youth"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "background": {
+    "tone": "dark"
+   }
+  },
+  {
+   "id": "s5",
+   "items": [
+    {
+     "t": "text",
+     "html": "<h2>$285/ camper $250 before August 31st</h2>"
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "items": [
+    {
+     "t": "button",
+     "text": "SAVE YOUR SPOT",
+     "url": "/apostello-application/",
+     "align": "center"
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "items": [
+    {
+     "t": "text",
+     "html": "<h2>Deadline: OCTOBER 15TH</h2>"
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "items": [
+    {
+     "t": "form",
+     "name": "APOSTELLO contact form",
+     "fields": [
+      {
+       "type": "text",
+       "label": "Name",
+       "required": true
+      },
+      {
+       "type": "email",
+       "label": "Email Address",
+       "required": true
+      },
+      {
+       "type": "textarea",
+       "label": "Message",
+       "required": true
+      }
+     ],
+     "button": "Submit",
+     "thanks": "Thanks for contacting us"
+    }
+   ]
+  }
+ ],
+ "source": "https://ywamsantacruz.com/apostello/"
+}
