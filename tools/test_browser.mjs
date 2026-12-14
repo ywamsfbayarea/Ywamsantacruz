@@ -24,6 +24,9 @@ const server = http.createServer((req, res) => {
   if (fs.existsSync(f) && fs.statSync(f).isDirectory()) f = path.join(f, 'index.html');
   if (!fs.existsSync(f)) { res.writeHead(404, { 'Content-Type': TYPES['.html'] }); return res.end(fs.readFileSync(path.join(SITE, '404.html'))); }
   res.writeHead(200, { 'Content-Type': TYPES[path.extname(f).toLowerCase()] || 'application/octet-stream' });
+  // This test server is plain http; the real site is https. Safari/WebKit obeys the pages' upgrade-insecure-requests
+  // rule even on 127.0.0.1, so it is taken out here (and only here) or no stylesheet would load.
+  if (f.endsWith('.html')) return res.end(fs.readFileSync(f, 'utf8').replace(/upgrade-insecure-requests;?\s*/g, ''));
   fs.createReadStream(f).pipe(res);
 });
 await new Promise((r) => server.listen(0, '127.0.0.1', r));
@@ -53,6 +56,7 @@ async function newPage(viewport, opts = {}) {
   const errors = [];
   page.on('pageerror', (e) => errors.push('script error: ' + e.message));
   page.on('console', (m) => { if (m.type() === 'error' && !/keys\.json|turnstile/i.test(m.text())) errors.push('console: ' + m.text()); });
+  page.on('requestfailed', (r) => { if (r.url().replace(/^https:/, 'http:').startsWith(BASE) && !/cancel|ABORTED/i.test((r.failure() || {}).errorText)) errors.push('could not load ' + r.url().slice(BASE.length) + ' (' + (r.failure() || {}).errorText + ')'); });
   page.on('response', (r) => { if (r.url().startsWith(BASE) && r.status() >= 400 && !/admin\/keys\.json/.test(r.url()) && !opts.allow404) errors.push(r.status() + ' ' + r.url().slice(BASE.length)); });
   // nothing may leave the test machine except the fake form service
   await ctx.route((u) => !u.href.startsWith(BASE), (route) => {
