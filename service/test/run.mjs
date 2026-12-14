@@ -1,6 +1,6 @@
 // End-to-end test of the admin service, run locally: `node test/run.mjs` (from service/).
 // Uses Miniflare (a local Cloudflare) with a real D1 database, plus a fake GitHub and a fake email service.
-import { Miniflare } from 'miniflare';
+import { Miniflare, convertV4MiniflareOptions } from 'miniflare';
 import http from 'node:http';
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
@@ -61,8 +61,8 @@ const base = 'http://127.0.0.1:' + server.address().port;
 
 /* ---------- local Cloudflare */
 const SITE = 'https://ywamsantacruz.com';
-const mfOpts = (bindings) => ({ modules: true, modulesRules: [{ type: 'ESModule', include: ['**/*.js'] }], scriptPath: 'src/index.js', compatibilityDate: '2024-11-01', d1Databases: ['DB'], bindings });
-const mf = new Miniflare(mfOpts({ REPO: 'o/r', BRANCH: 'main', ALLOWED_ORIGINS: SITE + ',https://www.ywamsantacruz.com,http://localhost:8000', ADMIN_URL: SITE + '/admin/', SITE_URL: SITE + '/', GITHUB_API: base, RESEND_API: base + '/emails', GITHUB_TOKEN: 'TEST-GH-TOKEN', RESEND_KEY: 'TEST-RESEND', SETUP_KEY: 'setup-key-123456', MAIL_FROM: 'YWAM Santa Cruz website <forms@ywamsantacruz.com>' }));
+const mfOpts = (bindings) => ({ modules: true, scriptPath: 'src/index.js', compatibilityDate: '2024-11-01', d1Databases: ['DB'], bindings });
+const mf = new Miniflare(convertV4MiniflareOptions(mfOpts({ REPO: 'o/r', BRANCH: 'main', ALLOWED_ORIGINS: SITE + ',https://www.ywamsantacruz.com,http://localhost:8000', ADMIN_URL: SITE + '/admin/', SITE_URL: SITE + '/', GITHUB_API: base, RESEND_API: base + '/emails', GITHUB_TOKEN: 'TEST-GH-TOKEN', RESEND_KEY: 'TEST-RESEND', SETUP_KEY: 'setup-key-123456', MAIL_FROM: 'YWAM Santa Cruz website <forms@ywamsantacruz.com>' })));
 async function schema(m) { const db = await m.getD1Database('DB'); for (const stmt of fs.readFileSync('schema.sql', 'utf8').replace(/--.*$/gm, '').split(';').map((s) => s.trim()).filter(Boolean)) await db.prepare(stmt).run(); return db; }
 const db = await schema(mf);
 
@@ -242,19 +242,19 @@ mailDown = true; r = await call('POST', '/form', form({ Message: 'x' }), null, S
 }
 {
   // No form_email in settings.json: forms go to the FORM_TO secret.
-  const mf2 = new Miniflare(mfOpts({ REPO: 'o/r-empty', BRANCH: 'main', ALLOWED_ORIGINS: SITE, SITE_URL: SITE + '/', GITHUB_API: base, RESEND_API: base + '/emails', GITHUB_TOKEN: 'TEST-GH-TOKEN', RESEND_KEY: 'k', SETUP_KEY: 'k', FORM_TO: 'office@example.org' }));
+  const mf2 = new Miniflare(convertV4MiniflareOptions(mfOpts({ REPO: 'o/r-empty', BRANCH: 'main', ALLOWED_ORIGINS: SITE, SITE_URL: SITE + '/', GITHUB_API: base, RESEND_API: base + '/emails', GITHUB_TOKEN: 'TEST-GH-TOKEN', RESEND_KEY: 'k', SETUP_KEY: 'k', FORM_TO: 'office@example.org' })));
   await schema(mf2);
   r = await call('POST', '/form', form({ Email: 'a@example.org', Message: 'hi' }), null, SITE, mf2); assert.equal(r.ok, true); assert.deepEqual(mails.at(-1).to, ['office@example.org']); ok('without form_email, forms go to FORM_TO');
   r = await call('GET', '/health', null, null, SITE, mf2); assert.deepEqual(r.forms, { email: true, FORM_TO: true, turnstile: false }); await mf2.dispose();
   // Turnstile: with a secret set, a form needs a valid token
-  const mf4 = new Miniflare(mfOpts({ REPO: 'o/r-empty', BRANCH: 'main', ALLOWED_ORIGINS: SITE, SITE_URL: SITE + '/', GITHUB_API: base, RESEND_API: base + '/emails', TURNSTILE_API: base + '/turnstile', TURNSTILE_SECRET: 'ts', GITHUB_TOKEN: 'TEST-GH-TOKEN', RESEND_KEY: 'k', SETUP_KEY: 'k', FORM_TO: 'office@example.org' }));
+  const mf4 = new Miniflare(convertV4MiniflareOptions(mfOpts({ REPO: 'o/r-empty', BRANCH: 'main', ALLOWED_ORIGINS: SITE, SITE_URL: SITE + '/', GITHUB_API: base, RESEND_API: base + '/emails', TURNSTILE_API: base + '/turnstile', TURNSTILE_SECRET: 'ts', GITHUB_TOKEN: 'TEST-GH-TOKEN', RESEND_KEY: 'k', SETUP_KEY: 'k', FORM_TO: 'office@example.org' })));
   await schema(mf4);
   mc = mails.length;
   r = await call('POST', '/form', form({ Message: 'no token' }), null, SITE, mf4); assert.equal(r.status, 403);
   r = await call('POST', '/form', form({ Message: 'bad token' }, { turnstile: 'BAD' }), null, SITE, mf4); assert.equal(r.status, 403); assert.equal(mails.length, mc);
   r = await call('POST', '/form', form({ Message: 'good token' }, { turnstile: 'GOOD-TOKEN' }), null, SITE, mf4); assert.equal(r.ok, true); assert.equal(mails.length, mc + 1);
   ok('with TURNSTILE_SECRET set, forms need a valid Turnstile token'); await mf4.dispose();
-  const mf3 = new Miniflare(mfOpts({ REPO: 'o/r-empty', ALLOWED_ORIGINS: SITE, GITHUB_API: base, RESEND_API: base + '/emails', GITHUB_TOKEN: 'TEST-GH-TOKEN', RESEND_KEY: 'k', SETUP_KEY: 'k' }));
+  const mf3 = new Miniflare(convertV4MiniflareOptions(mfOpts({ REPO: 'o/r-empty', ALLOWED_ORIGINS: SITE, GITHUB_API: base, RESEND_API: base + '/emails', GITHUB_TOKEN: 'TEST-GH-TOKEN', RESEND_KEY: 'k', SETUP_KEY: 'k' })));
   await schema(mf3);
   mc = mails.length; r = await call('POST', '/form', form({ Message: 'hi' }), null, SITE, mf3); assert.equal(r.status, 503); assert.equal(mails.length, mc); ok('no address anywhere: the visitor is asked to email instead');
   await mf3.dispose();

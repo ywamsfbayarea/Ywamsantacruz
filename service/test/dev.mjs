@@ -3,7 +3,7 @@
 // Then, from the folder with the built site (it must contain admin/):  python3 -m http.server 8000
 // and open http://localhost:8000/admin/ with the admin-service meta set to http://127.0.0.1:8787 in that local copy
 // (and http://127.0.0.1:8787 added to its connect-src). The setup key is "local-setup-key". Emails: http://127.0.0.1:8788/_mails
-import { Miniflare } from 'miniflare';
+import { Miniflare, convertV4MiniflareOptions } from 'miniflare';
 import http from 'node:http'; import fs from 'node:fs'; import crypto from 'node:crypto';
 const REPO = '..';  // run from service/
 const files = new Map(), commits = [], mails = [];
@@ -34,8 +34,8 @@ const server = http.createServer(async (req, res) => {
   send(404, {});
 });
 server.listen(8788, '127.0.0.1');
-const mf = new Miniflare({ modules: true, modulesRules: [{ type: 'ESModule', include: ['**/*.js'] }], scriptPath: 'src/index.js', compatibilityDate: '2024-11-01', d1Databases: ['DB'], port: 8787, host: '127.0.0.1',
-  bindings: { REPO: 'o/r', BRANCH: 'main', ALLOWED_ORIGINS: 'http://localhost:8000,http://127.0.0.1:8000', ADMIN_URL: 'http://localhost:8000/admin/', SITE_URL: 'http://localhost:8000/', GITHUB_API: 'http://127.0.0.1:8788', RESEND_API: 'http://127.0.0.1:8788/emails', GITHUB_TOKEN: 't', RESEND_KEY: 'k', SETUP_KEY: 'local-setup-key' } });
+const mf = new Miniflare(convertV4MiniflareOptions({ modules: true, scriptPath: 'src/index.js', compatibilityDate: '2024-11-01', d1Databases: ['DB'], port: 8787, host: '127.0.0.1',
+  bindings: { REPO: 'o/r', BRANCH: 'main', ALLOWED_ORIGINS: 'http://localhost:8000,http://127.0.0.1:8000', ADMIN_URL: 'http://localhost:8000/admin/', SITE_URL: 'http://localhost:8000/', GITHUB_API: 'http://127.0.0.1:8788', RESEND_API: 'http://127.0.0.1:8788/emails', GITHUB_TOKEN: 't', RESEND_KEY: 'k', SETUP_KEY: 'local-setup-key' } }));
 await mf.ready;
 const db = await mf.getD1Database('DB');
 for (const s of fs.readFileSync('schema.sql', 'utf8').replace(/--.*$/gm, '').split(';').map((x) => x.trim()).filter(Boolean)) await db.prepare(s).run();

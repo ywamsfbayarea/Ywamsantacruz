@@ -2,6 +2,7 @@
   "name": "ywamsantacruz-admin",
   "version": "1.0.0",
   "private": true,
+  "engines": { "node": ">=22.19" },
   "description": "YWAM Santa Cruz website admin service (Cloudflare Worker + D1)",
   "type": "module",
   "scripts": {
@@ -10,6 +11,7 @@
   },
   "license": "UNLICENSED",
   "devDependencies": {
-    "wrangler": "^3.99.0"
+    "miniflare": "^5.20261208.1",
+    "wrangler": "^4.173.1"
   }
 }

@@ -1,0 +1,18 @@
+# Weekly update pull requests for the service's npm packages and the GitHub Actions used by the workflows.
+# Security fixes arrive as soon as they're published (turn on Settings → Code security → Dependabot security updates).
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /service
+    schedule: { interval: weekly }
+    open-pull-requests-limit: 5
+    groups:
+      service-deps: { patterns: ['*'] }
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly }
+    groups:
+      actions: { patterns: ['*'] }
+  - package-ecosystem: pip
+    directory: /
+    schedule: { interval: monthly }
