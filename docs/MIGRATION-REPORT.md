@@ -67,6 +67,10 @@ archive pages (all forward to `/blog/`), the "Website by Lindsay Laidlaw" footer
 | Header "Give" button (every page, phone menu too) | `https://connect.clickandpledge.com/w/Form/e8f3c42e-ee7c-4b0e-95f2-a7db5b08c114` | identical to the old site's menu link; checked by the browser test |
 | Donate page "Give" button | `https://www.ywamsanfrancisco.org/give` (with the old text about writing "YWAM Santa Cruz" in the comment) | identical; checked by the browser test |
 
+The old site also loaded Click & Pledge's form-loader script on every page (most likely to open this same form in
+a pop-up). The new site links to the form's own page instead; the form, its ID and its recipient are the same. Bringing
+the pop-up back is a small change if wanted (CONTENT-QUESTIONS #27).
+
 No campaign IDs, recipients or wording were changed. The site has no card fields; the test checks for that too.
 No payment was made during testing.
 
