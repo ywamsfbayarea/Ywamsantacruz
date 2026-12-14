@@ -10,9 +10,6 @@ on:
         description: 'Also take desktop/phone screenshots'
         type: boolean
         default: true
-  push:
-    branches: ['claude/**']
-    paths: ['tools/audit/**', '.github/workflows/audit-source.yml']
 
 permissions:
   contents: write
