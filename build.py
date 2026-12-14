@@ -22,7 +22,7 @@ BASE = os.environ.get('BASE', '/')
 SITE_URL = os.environ.get('SITE_URL', 'https://ywamsantacruz.com').rstrip('/')
 TODAY = date.fromisoformat(os.environ['BUILD_DATE']) if os.environ.get('BUILD_DATE') else date.today()
 INDEXING = os.environ.get('INDEXING', '1') == '1'
-SIZES = (800, 1600)
+SIZES = (400, 800, 1600)
 PAGE_TYPES = ('index', 'page', 'list', 'post')
 RESERVED = {'admin', 'assets', 'uploads', '404', 'sitemap.xml', 'robots.txt', 'fonts', 'feed'}  # resized photo copies made for phones and normal screens
 
@@ -262,9 +262,11 @@ def render_item(it, key, ctx, width):
         pics = [x for x in (it.get('images') or []) if photo_ok(x.get('src'))]
         if not pics: return ''
         cols = max(2, min(int(it.get('columns') or 3), 5))
-        cells = ''.join('<figure><a href="%s" class="gal-a" data-caption="%s">%s</a>%s</figure>' % (
+        cells = ''.join('<figure><a href="%s" class="gal-a" data-caption="%s" aria-label="%s">%s</a>%s</figure>' % (
             esc(asset(photo_ok(x['src']))), esc(plain(x.get('caption')) or x.get('alt') or ''),
-            img_tag(x['src'], x.get('alt'), '(max-width: 640px) 50vw, %dvw' % (100 // cols), edit='%s.images.%d.src' % (key, i)),
+            esc('Open photo %d of %d%s' % (i + 1, len(pics), (': ' + x['alt']) if x.get('alt') else '')),
+            img_tag(x['src'], x.get('alt'), '(max-width: 640px) 50vw, %dvw' % (100 // cols), edit='%s.images.%d.src' % (key, i),
+                    lazy=not (ctx.get('sec_i', 9) <= 1 and i < cols)),   # the first row of a gallery near the top loads straight away
             '<figcaption>%s</figcaption>' % esc(plain(x['caption'])) if x.get('caption') else '') for i, x in enumerate(pics))
         return '<div class="b b-gallery" style="--cols:%d">%s</div>' % (cols, cells)
     if t == 'code':
@@ -300,7 +302,7 @@ def form_html(it, key, ctx):
                 steps.append((len(rows), f.get('label') or 'Step %d' % (len(steps) + 1)))
                 continue
             if typ == 'heading':
-                rows.append('<div class="ff-head"><h3>%s</h3>%s</div>' % (lab, rich(f.get('html'))))
+                rows.append('<div class="ff-head"><h2>%s</h2>%s</div>' % (lab, rich(f.get('html'))))
                 continue
             if typ == 'note':
                 rows.append('<div class="ff-note">%s</div>' % rich(f.get('html')))
@@ -651,6 +653,7 @@ def shell(st, page, body, ctx, edit_file):
 # ---------------------------------------------------------------- page bodies
 TONES = ('sand', 'sea', 'sage', 'clay', 'dark', 'mist')
 def section_html(sec, key, ctx, page_type, first=False):
+    ctx['sec_i'] = int(key.rsplit('.', 1)[-1]) if key.rsplit('.', 1)[-1].isdigit() else 9
     bg = sec.get('background') or {}
     items = render_items(sec.get('items'), key + '.items', ctx, top=True)
     extra = ' sec-btnmap' if any(is_btnmap(x) for x in sec.get('items') or []) else ''
@@ -708,7 +711,7 @@ def body_for(page, ef, ctx):
             im = img_tag(p.get('image'), p.get('title'), '(max-width: 640px) 100vw, 33vw', edit=k + '.image')
             # a "link post" sends its title to an outside site, and its photo and Read More to the post page
             page_url = url(p.get('page') or p.get('url'))
-            cards.append('<article class="card"><a class="card-img" href="%s">%s</a><a class="card-title" href="%s"%s>%s</a>'
+            cards.append('<article class="card"><a class="card-img" href="%s" tabindex="-1" aria-hidden="true">%s</a><a class="card-title" href="%s"%s>%s</a>'
                          '%s<div class="card-ex"%s>%s</div><a class="more" href="%s" aria-label="Read more: %s">Read More <span aria-hidden="true">&rarr;</span></a></article>' % (
                 esc(page_url), im, esc(url(p.get('url'))), E(k + '.title'), esc(p.get('title')),
                 '<p class="card-date"><time datetime="%s">%s</time></p>' % (esc(str(p['date'])[:10]), fmt_date(p['date'])) if p.get('date') else '',
