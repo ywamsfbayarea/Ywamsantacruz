@@ -534,7 +534,36 @@ def json_ld(st, page, canon, share):
         graph.append(co)
     return json.dumps({'@context': 'https://schema.org', '@graph': graph}, ensure_ascii=False).replace('</', '<\\/')
 
+GENERIC_LINK = {'learn more', 'read more', 'more', 'click here', 'here', 'more info', 'find out more', 'details', 'go', 'see more'}
+TOKEN_RE = re.compile(r'<h([1-6])((?:\s[^>]*)?)>(.*?)</h\1>|(<a class="btn[^"]*"[^>]*>)([^<]*)</a>', re.S)
+
+def tidy_a11y(body):
+    """Two fixes that leave what people see alone: a heading that skips a level (an h4 straight after an h1) becomes
+    the next level down but keeps its look through an h3/h4 class, and a button that only says "Learn more" gets
+    hidden words naming the heading above it, so screen readers and search engines know where it goes."""
+    state = {'prev': 0, 'last': ''}
+    def fix(m):
+        if m.group(1):
+            lvl, attrs, inner = int(m.group(1)), m.group(2) or '', m.group(3)
+            text = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', inner)).strip()
+            if text: state['last'] = text
+            if state['prev'] and lvl > state['prev'] + 1:
+                new = state['prev'] + 1
+                look = 'h%d' % lvl
+                if 'class="' in attrs: attrs = attrs.replace('class="', 'class="%s ' % look, 1)
+                else: attrs += ' class="%s"' % look
+                state['prev'] = new
+                return '<h%d%s>%s</h%d>' % (new, attrs, inner, new)
+            state['prev'] = lvl
+            return m.group(0)
+        tag, text = m.group(4), m.group(5)
+        if text.strip().lower().rstrip('.!→ ') in GENERIC_LINK and state['last'] and 'aria-label' not in tag:
+            return '%s%s<span class="sr"> about %s</span></a>' % (tag, text, esc(html.unescape(state['last'])[:80]))
+        return m.group(0)
+    return TOKEN_RE.sub(fix, body)
+
 def shell(st, page, body, ctx, edit_file):
+    body = tidy_a11y(body)
     title = page.get('title') or ''
     site = st.get('site_title') or 'YWAM Santa Cruz'
     full = page.get('seo_title') or (site if page['path'] == '/' else '%s — %s' % (title, site))
