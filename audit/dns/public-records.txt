@@ -1,4 +1,4 @@
-# Public DNS records for ywamsantacruz.com (exported 2026-12-14T00:36:19Z from runnervm5g69j)
+# Public DNS records for ywamsantacruz.com (exported 2026-12-14T01:31:31Z from runnervm5g69j)
 # Resolver: 1.1.1.1 and 8.8.8.8. Read-only lookups.
 
 ## ywamsantacruz.com SOA
