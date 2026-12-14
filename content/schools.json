@@ -1,0 +1,147 @@
+{
+ "_about": "School dates and costs, edited under Admin → Schools & dates. Everything below is copied word for word from the old website (December 2026). Each school is hidden until staff confirm its dates: see docs/CONTENT-QUESTIONS.md.",
+ "price_note": "",
+ "no_dates_text": "New dates are coming soon. Contact us to hear when applications open.",
+ "schools": [
+  {
+   "id": "dts",
+   "name": "Discipleship Training School",
+   "short": "DTS",
+   "page": "/",
+   "apply_url": "/apply/",
+   "length": "6 months",
+   "summary": "A 6 month intensive program designed to help you grow in your relationship with the living God, and learn how to demonstrate His love to the world.",
+   "image": "uploads/IMG_5321-2.jpg",
+   "hidden": true,
+   "sessions": [
+    {
+     "label": "Summer DTS 2027",
+     "start": "2027-06-19",
+     "lecture_cost": "$4200",
+     "outreach_cost": "$2400 plus airfare & visa to location",
+     "status": "open",
+     "note": "Old home page: “SUMMER DTS 2027 – June 19th”. The application form lists “Discipleship Training School (June 2027)”."
+    },
+    {
+     "label": "DTS September 2027",
+     "start": "",
+     "status": "open",
+     "hidden": true,
+     "note": "Only in the application form's list: “Discipleship Training School (September 2027)”. No start date on the site."
+    }
+   ]
+  },
+  {
+   "id": "bcc",
+   "name": "Biblical Core Course",
+   "short": "BCC",
+   "page": "/biblecorecourse/",
+   "apply_url": "/apply/",
+   "length": "12 weeks",
+   "summary": "The goal of the Bible Core Course (BCC) is to equip students with the ability, passion and confidence necessary for a lifetime of learning and love of scripture.",
+   "image": "uploads/P1060222.jpg",
+   "hidden": true,
+   "sessions": [
+    {
+     "label": "September",
+     "start": "2026-09-14",
+     "end": "2026-12-11",
+     "lecture_cost": "$4200",
+     "status": "open"
+    },
+    {
+     "label": "January",
+     "start": "2027-01-05",
+     "end": "2027-03-27",
+     "lecture_cost": "$4200",
+     "status": "open",
+     "note": "The application form lists “CBCC (March 2027)”."
+    }
+   ]
+  },
+  {
+   "id": "ignite",
+   "name": "IGNITE",
+   "short": "IGNITE",
+   "page": "/ignite/",
+   "apply_url": "/ignite/application/",
+   "length": "2 weeks",
+   "summary": "Get ready for an unforgettable two-week adventure!",
+   "image": "uploads/IMG_4165.jpg",
+   "hidden": true,
+   "sessions": [
+    {
+     "label": "Summer 2027 (ages 13-17)",
+     "start": "2027-07-11",
+     "end": "2027-07-23",
+     "cost": "$1,000 per person",
+     "deadline": "",
+     "status": "open",
+     "note": "July 11th-18th at YWAM Santa Cruz (Boulder Creek, CA); July 18th-22nd at YWAM San Francisco (357 Ellis Street). Registration deadline: June 27th. **Early Bird discount: $75 off if you apply before May 16th."
+    }
+   ]
+  },
+  {
+   "id": "legacy",
+   "name": "Legacy",
+   "short": "Legacy",
+   "page": "/legacy/",
+   "apply_url": "/legacyapplication/",
+   "length": "2 weeks",
+   "summary": "A 2-week summer experience of training, community, and fulfilling the Great Commission. Open to individuals, friends, and families who want to grow in their faith and live on mission together.",
+   "image": "uploads/000023300041_Original.jpg",
+   "hidden": true,
+   "sessions": [
+    {
+     "label": "Summer 2027",
+     "start": "2027-07-11",
+     "end": "2027-07-23",
+     "cost": "Individual Registration: $1,250 + Airfare",
+     "status": "open",
+     "note": "Family registration: each adult $1,250 + airfare; first child $1,000 + airfare; second child $900 + airfare; third child $800 + airfare; fourth child and beyond $700 + airfare. All family registration fees include food and lodging."
+    }
+   ]
+  },
+  {
+   "id": "apostello",
+   "name": "APOSTELLO",
+   "short": "APOSTELLO",
+   "page": "/apostello/",
+   "apply_url": "/apostello-application/",
+   "length": "Weekend retreat",
+   "summary": "Inspiring the next generation to know God, make Him known, and live a life sent by Jesus.",
+   "image": "uploads/IMG_2100.jpg",
+   "hidden": true,
+   "sessions": [
+    {
+     "label": "November 13-15",
+     "start": "",
+     "cost": "$285/ camper $250 before August 31st",
+     "status": "open",
+     "hidden": true,
+     "note": "The site gives no year. Deadline: OCTOBER 15TH."
+    }
+   ]
+  },
+  {
+   "id": "acts242",
+   "name": "Acts 2:42 Gathering (Bible School Staff Gathering)",
+   "short": "Gathering",
+   "page": "/bible-school-staff-gathering/",
+   "apply_url": "/bible-school-staff-gathering/",
+   "summary": "You are invited to the Acts 2:42 Gathering.",
+   "image": "uploads/P1060449.jpg",
+   "hidden": true,
+   "sessions": [
+    {
+     "label": "2026",
+     "start": "2026-10-23",
+     "end": "2026-10-26",
+     "cost": "$180 USD",
+     "status": "open",
+     "note": "will include accommodation from Friday night through Monday morning and meals through Monday morning as well. Payments can be made upon arrival."
+    }
+   ]
+  }
+ ]
+}

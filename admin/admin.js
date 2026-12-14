@@ -366,7 +366,7 @@
     photo: function (k, l, o) { return Object.assign({ k: k, l: l || 'Photo', t: 'photo', full: true }, o); },
     link: function (k, l, o) { return Object.assign({ k: k, l: l, t: 'link' }, o); }
   };
-  var NAV_LINK_HINT = 'A page on this site like /peoples, or a full link starting with https://';
+  var NAV_LINK_HINT = 'A page on this site like /apply/, or a full link starting with https://';
   var SECTIONS = [
     { id: 'overview', title: 'Home' },
     { id: 'pages', grp: 'Website', title: 'Pages' },
@@ -388,12 +388,39 @@
               fields: [F.text('label', 'Label', { req: true }), F.link('url', 'Link', { req: true, hint: NAV_LINK_HINT })] }] },
         { k: 'footer_links', l: 'Footer links', t: 'list', add: 'Add a footer link', title: function (x) { return x.label || 'New link'; }, sub: function (x) { return x.url || ''; }, blank: { label: '', url: '' },
           fields: [F.text('label', 'Label', { req: true }), F.link('url', 'Link', { req: true, hint: NAV_LINK_HINT })] },
-        F.area('footer_note', 'Footer note (optional)', { hint: 'A line of small print at the bottom of every page.' })] },
+        F.area('footer_note', 'Footer note (optional)', { hint: 'A line of small print at the bottom of every page.' }),
+        { k: 'header_buttons', l: 'Header buttons (at most 2: the first is the bright one)', t: 'list', add: 'Add a button', title: function (x) { return x.label || 'New button'; }, sub: function (x) { return x.url || ''; }, blank: { label: '', url: '' },
+          fields: [F.text('label', 'Label', { req: true }), F.link('url', 'Link', { req: true, hint: 'e.g. /apply/ or the Click & Pledge giving link' })] },
+        { k: 'social', l: 'Social media links (shown in the footer)', t: 'list', add: 'Add a social link', title: function (x) { return x.label || x.url || 'New link'; }, sub: function (x) { return x.url || ''; }, blank: { label: '', url: '' },
+          fields: [F.text('label', 'Name (e.g. Instagram)', { req: true }), F.link('url', 'Link', { req: true, hint: 'The full https:// address of the page' })] }] },
+    { id: 'announce', grp: 'Every page', file: 'settings.json', title: 'Announcement & contact', page: '', summary: 'Announcement & contact',
+      intro: 'A short message across the top of every page, the contact details in the footer and the “Have questions?” band.',
+      fields: [{ k: 'announcement', t: 'group', l: 'Announcement bar', fields: [F.text('text', 'Message (leave empty for none)', { full: true }), F.link('url', 'Link (optional)'),
+          { k: 'until', l: 'Hide it after this date (optional)', t: 'date' }] },
+        { k: 'contact', t: 'group', l: 'Contact details', fields: [{ k: 'email', l: 'Email', t: 'email' }, F.text('phone', 'Phone (optional)'),
+          F.area('address', 'Address shown in the footer'), F.text('city', 'City (for Google)'), F.text('region', 'State'), F.text('postal', 'ZIP'), F.text('street', 'Street (for Google)')] },
+        { k: 'contact_strip', t: 'group', l: '“Have questions?” band at the end of pages', fields: [F.text('heading', 'Small heading'), F.text('subheading', 'Big heading'), F.text('button', 'Button text')] }] },
     { id: 'settings', grp: 'Every page', file: 'settings.json', title: 'Settings', page: '', summary: 'Settings',
       intro: 'Where the website’s forms are sent, and visitor statistics.',
       fields: [{ k: 'form_email', l: 'Form emails', t: 'emails', full: true, hint: 'Every contact and sign-up form on the site is emailed here. Separate several addresses with commas. Nothing is stored on the website.' },
         { k: 'analytics_cloudflare_token', t: 'text', full: true, l: 'Cloudflare Web Analytics token (optional, no cookies)', hint: 'The 32-character token from Cloudflare → Web Analytics → Add a site. Leave empty to turn off.' },
-        { k: 'analytics_ga4_id', t: 'text', full: true, l: 'Google Analytics 4 measurement ID (optional)', hint: 'Looks like G-ABC123XYZ. Leave empty for no Google Analytics.' }] }
+        { k: 'analytics_ga4_id', t: 'text', full: true, l: 'Google Analytics 4 measurement ID (optional)', hint: 'Looks like G-ABC123XYZ. Leave empty for no Google Analytics.' },
+        { k: 'turnstile_site_key', t: 'text', full: true, l: 'Cloudflare Turnstile site key (spam protection on forms, optional)', hint: 'From Cloudflare → Turnstile. The matching secret key is set on the form service, never here.' }] },
+    { id: 'schools', grp: 'Website', file: 'schools.json', title: 'Schools & dates', page: '/training/', summary: 'Schools & dates',
+      intro: 'Every school’s dates and costs, in one place. Pages show them with a “School dates” block; dates that have passed disappear by themselves.',
+      fields: [F.area('price_note', 'Note under every price list (optional)'), F.text('no_dates_text', 'Shown when a school has no upcoming dates', { full: true }),
+        { k: 'schools', l: 'Schools and programs', t: 'list', add: 'Add a school', title: function (x) { return (x.name || 'New school') + (x.hidden ? ' (hidden)' : ''); }, sub: function (x) { return (x.sessions || []).length + ' date' + ((x.sessions || []).length === 1 ? '' : 's') + (x.page ? ' · ' + x.page : ''); },
+          blank: { id: '', name: '', short: '', page: '', summary: '', sessions: [] },
+          fields: [F.text('name', 'Name', { req: true }), F.text('short', 'Short name (e.g. DTS)'), F.text('id', 'ID (letters and dashes; used by blocks)', { req: true }), F.link('page', 'Its page'),
+            F.text('length', 'Length (e.g. 5 months)'), F.link('apply_url', 'Apply link'), F.area('summary', 'One or two sentences for its card'), F.photo('image', 'Card photo'),
+            { k: 'hidden', l: 'Hide this school everywhere', t: 'bool' },
+            { k: 'sessions', l: 'Dates', t: 'list', add: 'Add dates', title: function (x) { return (x.label || '') + ' ' + (x.start ? fmtDate(x.start) : 'New dates'); }, sub: function (x) { return [x.status, x.hidden ? 'hidden' : ''].filter(Boolean).join(' · '); },
+              blank: { label: '', start: '', end: '', status: 'open' },
+              fields: [F.text('label', 'Name (e.g. Fall 2027)'), { k: 'start', l: 'Starts', t: 'date', req: true }, { k: 'end', l: 'Ends', t: 'date' },
+                F.text('lecture', 'Lecture phase (dates or words)'), F.text('outreach', 'Outreach (dates or words)'), { k: 'deadline', l: 'Apply by', t: 'date' },
+                F.text('lecture_cost', 'Lecture cost'), F.text('outreach_cost', 'Outreach cost'), F.text('cost', 'Cost'), F.text('application_fee', 'Application fee'),
+                { k: 'status', l: 'Applications', t: 'select', opts: [['open', 'Open'], ['soon', 'Opening soon'], ['waitlist', 'Waitlist'], ['full', 'Full'], ['closed', 'Closed']] },
+                F.link('apply_url', 'Apply link for these dates (optional)'), F.area('note', 'Note (optional)'), { k: 'hidden', l: 'Hide these dates', t: 'bool' }] }] }] }
   ];
   function pageSec(name) {
     var p = PAGE_MAP[name] || {};
@@ -410,7 +437,9 @@
     pages: ['Every page of the website is listed here. Type in the search box to find one.', 'Click a page to edit its title, its description for Google and everything on it, block by block.', 'To just change some words or a photo, the Visual editor is quicker.'],
     page: ['The page is made of sections, and each section of blocks (text, photos, buttons…), in the order they appear. Click a block to open it.', 'Text: select words and use the buttons above the text for bold, italic, headings, lists and links.', 'Use ↑ and ↓ to move a block, ✕ to remove it, and the “Add” buttons at the end of a section or column for new text, photos, buttons, space or a line.', '“Columns” blocks place things side by side. Open a column to change what’s in it.', 'Press Publish at the bottom when you’re done. History shows earlier versions.'],
     visual: ['Pick a page at the top. Everything outlined can be changed: click a heading, paragraph or button label and type.', 'In longer text, the small bar has B (bold), I (italic) and Link. Enter starts a new paragraph, Shift+Enter a new line; press Done or click elsewhere to finish, Esc to undo.', 'Click an outlined photo (or “Change photo” on a background) to replace it.', 'The menu and footer are shared by every page, so changes there show everywhere.', 'Use Desktop, Tablet and Phone to check how it looks. Your changes are kept as a draft in this browser until you press Publish, and History can undo them afterwards.', 'To add, remove or move things, or change links, open the page under Pages.'],
-    menu: ['Each menu item is a link, or a folder with links inside it (leave the item’s own link empty and add links to the folder).', 'Links to pages on this site start with a slash, like /peoples. Links elsewhere start with https://.', 'Use ↑ and ↓ to change the order, ✕ to remove an item.', 'The tagline and logo appear at the top of every page.'],
+    menu: ['Each menu item is a link, or a folder with links inside it (leave the item’s own link empty and add links to the folder).', 'Links to pages on this site start with a slash, like /apply/. Links elsewhere start with https://.', 'Use ↑ and ↓ to change the order, ✕ to remove an item.', 'The tagline and logo appear at the top of every page.'],
+    schools: ['Each school (DTS, BCC, IGNITE…) has its dates and costs here. Change a date or price once and every page that shows it updates.', 'Add dates for a new session with “Add dates”. Dates that have finished disappear from the website by themselves the next day.', 'Set Applications to Full or Closed to hide the Apply button for those dates.', 'To show a school’s dates on a page, add a “School dates” block to that page (under Pages) and list the school’s ID.'],
+    announce: ['The announcement bar shows across the top of every page until the date you choose. Leave the message empty to turn it off.', 'Contact details appear in the footer of every page and help Google show your address.', 'The “Have questions?” band with its contact form appears at the end of most pages.'],
     settings: ['Form emails: every contact and sign-up form on the site is sent to these addresses. Replying to one of those emails answers the person who filled in the form.', 'The analytics settings are optional. Leave them empty if you don’t use them.'],
     approvals: ['Each card is a change someone submitted. “See what changed” shows the old and new text side by side.', 'Approve it to publish it, or Send back with a short note saying what to change.', 'They get an email either way.'],
     mine: ['Changes you submitted that are waiting for approval, and ones that were sent back with a note.', 'To fix a sent-back change, open it: your version is still there. Make the change and submit it again.'],
@@ -702,7 +731,7 @@
   }
   function fieldsFor(fields, obj) {
     var wrap = h('div', { class: 'grid' });
-    fields.forEach(function (f) { var el = renderField(f, obj); if (f.full || f.t === 'list' || f.t === 'area' || f.t === 'photo' || f.t === 'bool' || f.t === 'rich') el.classList.add('full'); wrap.appendChild(el); });
+    fields.forEach(function (f) { var el = renderField(f, obj); if (f.full || f.t === 'list' || f.t === 'group' || f.t === 'area' || f.t === 'lines' || f.t === 'photo' || f.t === 'bool' || f.t === 'rich') el.classList.add('full'); wrap.appendChild(el); });
     return wrap;
   }
   function inputFor(f, obj, type) {
@@ -728,6 +757,12 @@
     }
     if (t === 'area') { var a = h('textarea', { required: f.req || null, class: f.cls || null }); a.value = obj[f.k] || ''; a.addEventListener('input', function () { obj[f.k] = a.value; changed(); a.dispatchEvent(new CustomEvent('retitle', { bubbles: true })); }); return field(f.l, a, f.hint); }
     if (t === 'rich') return h('div', { class: 'fld' }, h('span', { text: f.l }), richField(f, obj), f.hint ? h('small', { text: f.hint }) : null);
+    if (t === 'date') { var di = inputFor(f, obj, 'date'); return field(f.l, di, f.hint); }
+    if (t === 'lines') {   // a list of short answers, one per line (stored as an array)
+      var ta = h('textarea', { rows: 4 }); ta.value = (obj[f.k] || []).join('\n');
+      ta.addEventListener('input', function () { obj[f.k] = ta.value.split('\n').map(function (x) { return x.trim(); }).filter(Boolean); changed(); });
+      return field(f.l, ta, f.hint);
+    }
     if (t === 'select') {
       var sel = h('select'), cur = obj[f.k], vals = f.opts.map(function (o) { return Array.isArray(o) ? o[0] : o; });
       if (cur == null || cur === '') sel.appendChild(h('option', { value: '', text: '(the usual)' }));
@@ -740,6 +775,7 @@
     if (t === 'bool') { var cb = h('input', { type: 'checkbox', checked: !!obj[f.k] }); cb.addEventListener('change', function () { obj[f.k] = cb.checked; changed(); cb.dispatchEvent(new CustomEvent('retitle', { bubbles: true })); }); return h('label', { class: 'toggle' }, cb, h('span', { class: 'sw', 'aria-hidden': 'true' }), h('span', { text: f.l })); }
     if (t === 'photo') return photoField(f, obj);
     if (t === 'list') return listField(f, obj);
+    if (t === 'group') { if (!obj[f.k] || typeof obj[f.k] !== 'object') obj[f.k] = {}; return h('div', { class: 'sublist' }, h('div', { class: 'fld' }, h('span', { text: f.l })), fieldsFor(f.fields, obj[f.k])); }
     return h('div');
   }
 
@@ -832,8 +868,10 @@
   SECTIONS.forEach(function (s) { (s.fields || []).forEach(function (f) { (f.fields || []).forEach(function (g) { if (g.t === 'list') g.nested = true; }); }); });
 
   /* ------------------------------------------------------------------ page editor: title, description and every block */
-  var BLOCK_LABEL = { text: 'Text', image: 'Photo', button: 'Button', spacer: 'Space', line: 'Line', quote: 'Quote', map: 'Map', form: 'Form', code: 'Embed', row: 'Columns' };
-  var FORM_TYPES = [['name', 'Name'], ['email', 'Email'], ['text', 'Short answer'], ['textarea', 'Long answer']];
+  var BLOCK_LABEL = { text: 'Text', image: 'Photo', button: 'Button', spacer: 'Space', line: 'Line', quote: 'Quote', map: 'Map', form: 'Form', code: 'Embed', row: 'Columns',
+    schools: 'School dates', video: 'Video', gallery: 'Gallery', countdown: 'Countdown', stat: 'Big number' };
+  var FORM_TYPES = [['name', 'Name'], ['email', 'Email'], ['phone', 'Phone'], ['text', 'Short answer'], ['textarea', 'Long answer'], ['number', 'Number'], ['date', 'Date'],
+    ['select', 'Pick one (list)'], ['radio', 'Pick one (buttons)'], ['checkboxes', 'Pick any'], ['address', 'Address'], ['heading', 'Heading inside the form'], ['note', 'Text inside the form'], ['step', 'New step (long forms)']];
   var BLOCK_FIELDS = {
     text: [{ k: 'html', l: 'Text', t: 'rich' }],
     image: [F.photo('src', 'Photo', { dims: true, noRemove: true, base: 'photo' }), F.text('alt', 'Describe the photo for people who can’t see it (alt text)', { full: true }),
@@ -846,9 +884,18 @@
     map: [F.text('title', 'Place name'), F.text('address', 'Address', { full: true }), { k: 'lat', l: 'Latitude', t: 'decimal', hint: 'e.g. 37.7749' }, { k: 'lng', l: 'Longitude', t: 'decimal', hint: 'e.g. -122.4194' }, { k: 'zoom', l: 'Zoom (1 = world, 18 = street)', t: 'number' }],
     form: [F.text('name', 'Form name (used in the email subject)'), F.text('button', 'Button text'), F.area('thanks', 'Message after sending'),
       { k: 'fields', l: 'Questions', t: 'list', nested: true, add: 'Add a question', title: function (x) { return x.label || 'New question'; }, sub: function (x) { var o = FORM_TYPES.filter(function (t) { return t[0] === x.type; })[0]; return (o ? o[1] : x.type || '') + (x.required ? ' · required' : ''); },
-        blank: { type: 'text', label: '', required: false }, fields: [{ k: 'type', l: 'Kind of answer', t: 'select', opts: FORM_TYPES }, F.text('label', 'Question', { req: true }), { k: 'required', l: 'Required', t: 'bool' }] }]
+        blank: { type: 'text', label: '', required: false }, fields: [{ k: 'type', l: 'Kind of answer', t: 'select', opts: FORM_TYPES }, F.text('label', 'Question', { req: true }), { k: 'required', l: 'Required', t: 'bool' },
+          { k: 'options', l: 'Choices, one per line (for “Pick one” and “Pick any”)', t: 'lines' }, F.text('help', 'Help text under the question (optional)', { full: true }), { k: 'html', l: 'Text (for “Text inside the form” and headings)', t: 'rich' }] }],
+    schools: [{ k: 'show', l: 'Show', t: 'select', opts: [['dates', 'Dates and costs'], ['cards', 'Program cards']] }, { k: 'only', l: 'Only these schools (their IDs, one per line; empty = all)', t: 'lines' }, F.text('heading', 'Heading (optional)', { full: true })],
+    video: [F.text('id', 'YouTube or Vimeo video ID', { req: true, hint: 'The part after v= in a YouTube link, or the number in a Vimeo link' }), { k: 'provider', l: 'Site', t: 'select', opts: [['youtube', 'YouTube'], ['vimeo', 'Vimeo']] }, F.text('title', 'What the video is (for screen readers)', { full: true })],
+    gallery: [{ k: 'columns', l: 'Columns (2–5)', t: 'number' }, { k: 'images', l: 'Photos', t: 'list', nested: true, add: 'Add a photo', title: function (x) { return x.alt || (x.src || '').replace(/^uploads\//, '') || 'New photo'; }, blank: { src: '', alt: '' },
+      fields: [F.photo('src', 'Photo'), F.text('alt', 'Describe the photo (alt text)', { full: true }), F.text('caption', 'Caption (optional)', { full: true })] }],
+    countdown: [F.text('title', 'Title (e.g. Days until DTS)', { full: true }), F.text('until', 'Counts down to (YYYY-MM-DDTHH:MM:SSZ)', { full: true, hint: 'It hides itself once the date has passed.' })],
+    stat: [F.text('number', 'Number', { req: true }), F.text('suffix', 'After the number (e.g. %)'), F.text('label', 'Words under it', { full: true })]
   };
-  var BLOCK_BLANK = { text: { t: 'text', html: '' }, image: { t: 'image', src: '', alt: '' }, button: { t: 'button', text: '', url: '', size: 'small', align: 'center' }, spacer: { t: 'spacer', size: 1 }, line: { t: 'line' } };
+  BLOCK_FIELDS.button.push(F.photo('image', 'Photo (optional: turns the button into a photo tile)'));
+  var BLOCK_BLANK = { text: { t: 'text', html: '' }, image: { t: 'image', src: '', alt: '' }, button: { t: 'button', text: '', url: '', size: 'small', align: 'center' }, spacer: { t: 'spacer', size: 1 }, line: { t: 'line' },
+    schools: { t: 'schools', show: 'dates', only: [] }, video: { t: 'video', id: '', provider: 'youtube' }, gallery: { t: 'gallery', columns: 3, images: [] } };
   function blockSummary(b) {
     switch (b.t) {
       case 'text': return plainText(b.html).slice(0, 100) || '(empty line)';
@@ -861,6 +908,11 @@
       case 'form': return (b.name || 'Form') + ' · ' + (b.fields || []).length + ' questions';
       case 'code': return 'Embedded code (videos, widgets)';
       case 'row': return (b.cols || []).length + ' columns side by side';
+      case 'schools': return (b.show === 'cards' ? 'Program cards' : 'School dates and costs') + ((b.only || []).length ? ': ' + b.only.join(', ') : '');
+      case 'video': return 'Video ' + (b.id || '');
+      case 'gallery': return (b.images || []).length + ' photos';
+      case 'countdown': return (b.title || 'Countdown') + (b.until ? ' → ' + String(b.until).slice(0, 10) : '');
+      case 'stat': return (b.number || '') + (b.suffix || '') + ' ' + (b.label || '');
       default: return b.t || '';
     }
   }
@@ -888,7 +940,8 @@
       function drawBg() {
         bg.textContent = '';
         if (sec.background && typeof sec.background === 'object') bg.appendChild(photoField({ k: 'src', l: 'Background photo', base: 'background', hint: 'Shown behind this section. Remove it for a plain background.' }, sec.background));
-        else bg.appendChild(h('button', { class: 'btn ghost small', type: 'button', text: '+ Background photo', onclick: function () { sec.background = { src: '' }; drawBg(); } }));
+        else bg.appendChild(h('button', { class: 'btn ghost small', type: 'button', text: '+ Background photo or colour', onclick: function () { sec.background = { src: '' }; drawBg(); } }));
+        if (sec.background && typeof sec.background === 'object') bg.appendChild(fieldsFor([{ k: 'tone', l: 'Background colour', t: 'select', opts: [['sand', 'Sand'], ['sea', 'Sea foam'], ['sage', 'Redwood sage'], ['clay', 'Clay'], ['dark', 'Deep forest'], ['mist', 'Fog']] }], sec.background));
       }
       drawBg();
       main.appendChild(h('div', { class: 'panel' }, h('div', { class: 'panel-head' }, h('h2', { text: 'Section ' + (si + 1) }), sec.id ? h('small', { text: String(sec.id).replace(/[-_]/g, ' ') }) : null), bg, blockList(sec.items)));
@@ -902,7 +955,7 @@
       if (!arr.length) box.appendChild(h('p', { class: 'empty', text: 'Nothing here yet.' }));
       arr.forEach(function (b, i) { box.appendChild(blockCard(arr, i, draw, openIdx === i)); });
       var add = h('div', { class: 'addbar' }, h('span', { text: 'Add' }));
-      [['text', 'Text'], ['image', 'Photo'], ['button', 'Button'], ['spacer', 'Space'], ['line', 'Line']].forEach(function (t) {
+      [['text', 'Text'], ['image', 'Photo'], ['button', 'Button'], ['gallery', 'Gallery'], ['video', 'Video'], ['schools', 'School dates'], ['spacer', 'Space'], ['line', 'Line']].forEach(function (t) {
         add.appendChild(h('button', { class: 'btn ghost small', type: 'button', text: '+ ' + t[1], onclick: function () { arr.push(JSON.parse(JSON.stringify(BLOCK_BLANK[t[0]]))); changed(); draw(arr.length - 1); var last = box.querySelectorAll(':scope > .item'); last = last[last.length - 1]; if (last) { last.scrollIntoView({ block: 'nearest' }); var ed = last.querySelector('.rich-ed,input'); if (ed) ed.focus(); } } }));
       });
       box.appendChild(add);
@@ -970,7 +1023,7 @@
   }
   function cleanPage(d) {
     (d.sections || []).forEach(function (sec) {
-      if (sec.background && !String(sec.background.src || '').trim()) delete sec.background;
+      if (sec.background && !String(sec.background.src || '').trim()) { delete sec.background.src; if (!sec.background.tone) delete sec.background; }
       (function walk(items) { (items || []).forEach(function (b) {
         if (b.t === 'row') return (b.cols || []).forEach(function (c) { walk(c.items); });
         if (b.t === 'image') { if (b.link === '') delete b.link; if (b.caption === '') delete b.caption; }
@@ -984,11 +1037,13 @@
     fields.forEach(function (f) {
       var v = obj[f.k];
       if (f.t === 'list') { (v || []).forEach(function (x, i) { validate(f.fields, x, path + ' › ' + (f.title ? f.title(x) : (x.label || x.title || (f.l + ' #' + (i + 1)))), errs); }); return; }
+      if (f.t === 'group') { validate(f.fields, v || {}, path + ' › ' + f.l, errs); return; }
       if (f.req && (v == null || String(v).trim() === '')) errs.push(path + ': “' + f.l + '” is required.');
-      if (f.t === 'link' && v && !LINK_RE.test(String(v).trim())) errs.push(path + ': “' + f.l + '” must be a page address like /peoples, or start with https://');
+      if (f.t === 'link' && v && !LINK_RE.test(String(v).trim())) errs.push(path + ': “' + f.l + '” must be a page address like /apply/, or start with https://');
       if (f.t === 'email' && v && !/^[^\s@<>"]+@[^\s@<>"]+\.[a-z]{2,}$/i.test(String(v).trim())) errs.push(path + ': “' + f.l + '” isn’t a valid email address.');
       if (f.t === 'emails' && v && String(v).split(/[\s,;]+/).filter(Boolean).some(function (e) { return !/^[^\s@<>"]+@[^\s@<>"]+\.[a-z]{2,}$/i.test(e); })) errs.push(path + ': “' + f.l + '” must be email addresses separated by commas.');
       if (f.t === 'number' && v !== '' && v != null && (isNaN(+v) || +v < 0)) errs.push(path + ': “' + f.l + '” must be a number.');
+      if (f.t === 'date' && v && !/^\d{4}-\d{2}-\d{2}$/.test(String(v))) errs.push(path + ': “' + f.l + '” must be a date.');
     });
     return errs;
   }
@@ -1632,8 +1687,8 @@
     main.appendChild(top('Help guide', 'Every “How this works” panel in one place. Print it or save it as a PDF to keep a copy.', [h('button', { class: 'btn ghost', type: 'button', text: 'Print', onclick: function () { window.print(); } }), h('button', { class: 'btn slate', type: 'button', text: 'Take the tour', onclick: function () { startTour(); } })]));
     main.appendChild(h('div', { class: 'panel' }, h('h2', { text: 'Your level: ' + ROLE_LABEL() }), h('p', { class: 'hint', text: levelText() }),
       h('ol', { class: 'basics' }, h('li', { text: 'Choose what to change in the menu (on a phone, tap ☰ Menu).' }), h('li', { text: 'Make your changes. Nothing is saved until you press the button at the bottom.' }), h('li', { text: SERVICE && ROLE() === 'contributor' ? 'Press “Submit for approval”.' : 'Press “Publish”. Watch the message at the top: it tells you when it’s live.' }), h('li', { text: 'Made a mistake? Press History to see or put back an earlier version.' }))));
-    var titles = { overview: 'Getting started', pages: 'Pages', page: 'Editing a page', visual: 'Visual editor', menu: 'Menu & footer', settings: 'Settings', approvals: 'Approving changes', mine: 'Your submitted changes', people: 'People and levels', account: 'Your account' };
-    ['overview', 'pages', 'page', 'visual', 'menu', 'settings'].concat(SERVICE ? ['approvals', 'mine', 'people', 'account'] : []).forEach(function (id) {
+    var titles = { overview: 'Getting started', pages: 'Pages', page: 'Editing a page', visual: 'Visual editor', menu: 'Menu & footer', schools: 'Schools & dates', announce: 'Announcement & contact', settings: 'Settings', approvals: 'Approving changes', mine: 'Your submitted changes', people: 'People and levels', account: 'Your account' };
+    ['overview', 'pages', 'page', 'visual', 'schools', 'menu', 'announce', 'settings'].concat(SERVICE ? ['approvals', 'mine', 'people', 'account'] : []).forEach(function (id) {
       if (!HOWTO[id]) return;
       main.appendChild(h('div', { class: 'panel guide-item' }, h('h2', { text: titles[id] }), h('ol', null, HOWTO[id].map(function (t) { return h('li', { text: t }); }))));
     });

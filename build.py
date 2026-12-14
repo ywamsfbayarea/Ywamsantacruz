@@ -816,7 +816,7 @@ def main():
     open(os.path.join(OUT, '.nojekyll'), 'w').write('')
     nf = {'path': '/404/', 'title': 'Page not found', 'type': 'page', 'sections': [{'id': 'main', 'items': [
         {'t': 'text', 'html': st.get('not_found_html') or '<h1>Page not found</h1><p>Sorry, that page isn’t here. It may have moved when our website was rebuilt.</p><p>These may help:</p>'},
-        {'t': 'text', 'html': '<ul>' + ''.join('<li><a href="%s">%s</a></li>' % (esc(url(l.get('url'))), esc(l.get('label'))) for l in st.get('not_found_links') or []) + '</ul>'} if st.get('not_found_links') else {'t': 'spacer'},
+        {'t': 'text', 'html': '<ul>' + ''.join('<li><a href="%s">%s</a></li>' % (esc(l.get('url')), esc(l.get('label'))) for l in st.get('not_found_links') or []) + '</ul>'} if st.get('not_found_links') else {'t': 'spacer'},
         {'t': 'button', 'text': 'Go to the home page', 'url': '/', 'size': 'small', 'align': 'left'}]}], 'noindex': True}
     nctx = {'v': v, 'forms': 0, 'first_bg_done': False}
     open(os.path.join(OUT, '404.html'), 'w').write(shell(st, nf, body_for(nf, '', nctx), nctx, ''))
