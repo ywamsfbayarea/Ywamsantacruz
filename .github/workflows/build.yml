@@ -61,3 +61,15 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+      - name: Purge Cloudflare cache
+        # Only once Cloudflare is in front of the site (docs/CLOUDFLARE.md step 6): repository secret CLOUDFLARE_PURGE_TOKEN
+        # (an API token with only Zone → Cache Purge) and repository variable CLOUDFLARE_ZONE_ID.
+        env:
+          TOKEN: ${{ secrets.CLOUDFLARE_PURGE_TOKEN }}
+          ZONE: ${{ vars.CLOUDFLARE_ZONE_ID }}
+        run: |
+          if [ -z "$TOKEN" ] || [ -z "$ZONE" ]; then echo "Cloudflare not set up yet: nothing to purge"; exit 0; fi
+          sleep 20   # let GitHub Pages finish switching to the new version
+          curl -sS --fail-with-body -X POST "https://api.cloudflare.com/client/v4/zones/$ZONE/purge_cache" \
+            -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" --data '{"purge_everything":true}' \
+            | grep -q '"success":true' && echo "Cloudflare cache purged" || { echo "::warning::Cloudflare purge failed"; exit 0; }

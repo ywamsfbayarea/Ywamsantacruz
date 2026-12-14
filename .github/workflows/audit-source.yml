@@ -43,7 +43,7 @@ jobs:
         timeout-minutes: 200
       - name: Commit the crawl
         if: ${{ always() }}
-        run: bash tools/audit/commit.sh "Audit of ywamsantacruz.com: pages, files, inventory"
+        run: bash tools/audit/commit.sh "Audit of ywamsantacruz.com - pages, files, inventory"
       - name: Screenshots
         if: ${{ github.event_name == 'push' || inputs.screenshots }}
         run: |
@@ -51,4 +51,4 @@ jobs:
           python3 tools/audit/screenshots.py audit/inventory.json audit/screenshots || echo "::warning::screenshots failed"
       - name: Commit the screenshots
         if: ${{ always() }}
-        run: bash tools/audit/commit.sh "Audit of ywamsantacruz.com: desktop and phone screenshots"
+        run: bash tools/audit/commit.sh "Audit of ywamsantacruz.com - desktop and phone screenshots"
