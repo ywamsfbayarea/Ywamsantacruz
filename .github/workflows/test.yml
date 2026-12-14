@@ -20,6 +20,15 @@ jobs:
         env: { BASE: /Ywamsantacruz/, INDEXING: '0' }
       - run: BASE=/Ywamsantacruz/ python3 tools/check_links.py
       - run: BASE=/Ywamsantacruz/ python3 tools/check_site.py
+      - name: Every old address still leads somewhere
+        run: python3 tools/url_map.py
+      - name: Browser test (Chromium and WebKit/Safari), on a build with BASE=/
+        run: |
+          OUT=_site_root BASE=/ INDEXING=0 python3 build.py
+          npm i --no-save --no-fund --no-audit playwright@1.63.0
+          npx playwright install --with-deps chromium webkit
+          OUT=_site_root node tools/test_browser.mjs
+          OUT=_site_root BROWSER=webkit node tools/test_browser.mjs
       - name: No secrets committed
         run: |
           if git grep -nE '(re_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|ghp_[A-Za-z0-9]{30,}|0x4AAAAAAA[A-Za-z0-9_-]{20,}|-----BEGIN [A-Z ]*PRIVATE KEY)' -- . ':!audit'; then
