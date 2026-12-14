@@ -712,6 +712,27 @@ def post_footer(page, ctx):
     if nxt: nav += '<a class="pn-next" href="%s"><span>Next</span>%s</a>' % (esc(url(nxt['url'])), esc(nxt.get('title')))
     return '<div class="post-share" aria-label="Share">%s</div>%s' % (share, '<nav class="post-nav" aria-label="More posts">%s</nav>' % nav if nav else '')
 
+def first_photo(x):
+    if isinstance(x, dict):
+        if x.get('t') == 'image' and photo_ok(x.get('src')): return x['src']
+        for v in x.values():
+            r = first_photo(v)
+            if r: return r
+    elif isinstance(x, list):
+        for v in x:
+            r = first_photo(v)
+            if r: return r
+    return ''
+
+def list_posts(page, auto):
+    """The blog list: the entries typed into the list page, plus every blog post page not already listed, newest first.
+    Returns (entry, index in the page's own list or None)."""
+    own = [(p, j) for j, p in enumerate(page.get('posts') or [])]
+    if page.get('auto_posts', True) is not False:
+        have = {'/' + str(p.get('page') or p.get('url') or '').strip('/') + '/' for p, _ in own}
+        own += [(p, None) for p in auto if p['url'] not in have]
+    return sorted(own, key=lambda e: str(e[0].get('date') or ''), reverse=True)
+
 def body_for(page, ef, ctx):
     secs = page.get('sections') or []
     typ = page.get('type')
@@ -735,8 +756,8 @@ def body_for(page, ef, ctx):
                                                           render_items(s.get('items'), key + '.items', ctx, top=True)))
     if typ == 'list':
         cards = []
-        for j, p in enumerate(page.get('posts') or []):
-            k = '%s|posts.%d' % (ef, j)
+        for p, j in list_posts(page, ctx.get('auto_posts') or []):
+            k = '%s|posts.%d' % (ef, j) if j is not None else ''
             im = img_tag(p.get('image'), p.get('title'), '(max-width: 640px) 100vw, 33vw', edit=k + '.image')
             # a "link post" sends its title to an outside site, and its photo and Read More to the post page
             page_url = url(p.get('page') or p.get('url'))
@@ -781,11 +802,18 @@ def main():
     v = file_hash(os.path.join(ROOT, 'assets', 'site.css'), os.path.join(ROOT, 'assets', 'site.js'))
     pages_dir = os.path.join(CONTENT, 'pages')
     sitemap = []
-    siblings = {}
+    siblings, auto_posts, lists = {}, [], []
     for f in sorted(os.listdir(pages_dir)):
         if not f.endswith('.json') or '--tag--' in f: continue
         lp = json.load(open(os.path.join(pages_dir, f), encoding='utf-8'))
-        posts = [dict(p, url=p.get('page') or p.get('url')) for p in (lp.get('posts') or []) if p.get('url')] if lp.get('type') == 'list' else []
+        if lp.get('type') == 'list': lists.append(lp)
+        name = f[:-5]
+        if lp.get('type') == 'post' and not lp.get('hidden') and re.match(r'^[a-z0-9][a-z0-9-]*$', name):
+            auto_posts.append({'title': lp.get('heading') or lp.get('title') or name, 'url': '/' + '/'.join(name.split('--')) + '/',
+                               'date': str(lp.get('date') or '')[:10], 'excerpt': lp.get('excerpt') or esc(lp.get('description') or ''),
+                               'image': photo_ok(lp.get('share_image')) or first_photo(lp.get('sections'))})
+    for lp in lists:
+        posts = [dict(p, url=p.get('page') or p.get('url')) for p, _ in list_posts(lp, auto_posts) if p.get('url')]
         for i, p in enumerate(posts):
             key = '/' + str(p['url']).strip('/') + '/'
             siblings.setdefault(key, (posts[i - 1] if i else None, posts[i + 1] if i + 1 < len(posts) else None))
@@ -802,7 +830,7 @@ def main():
         page['path'] = path
         if page.get('type') not in PAGE_TYPES: page['type'] = 'page'
         ef = 'pages/' + f
-        ctx = {'v': v, 'forms': 0, 'code': False, 'first_bg_done': False, 'siblings': siblings, 'turnstile': st.get('turnstile_site_key'), 'st': st}
+        ctx = {'v': v, 'forms': 0, 'code': False, 'first_bg_done': False, 'siblings': siblings, 'auto_posts': auto_posts, 'turnstile': st.get('turnstile_site_key'), 'st': st}
         body = body_for(page, ef, ctx)
         doc = shell(st, page, body, ctx, ef)
         dest = os.path.join(OUT, path.strip('/'), 'index.html')

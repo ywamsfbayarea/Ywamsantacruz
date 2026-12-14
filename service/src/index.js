@@ -509,6 +509,7 @@ route('PUT', '/content', async (req, env, body) => {
   if (!pol) fail(400, 'That can’t be edited here.');
   checkContent(path, body.content);
   const cur = await gh(env).get(path);
+  if (body.create === true && cur.sha) fail(409, 'There is already a page at that address. Please choose another one.');
   const needsAdmin = adminOnly(path, cur.text, body.content);
   if (canPublish(u, path, needsAdmin)) {
     await publish(env, u, path, body.content, body.summary, body.base_sha, null);

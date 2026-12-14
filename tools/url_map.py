@@ -45,7 +45,7 @@ extra = [(f, t) for f, t in redirects.items() if f not in {urllib.parse.urlsplit
 out = ['# Old address → new address', '',
        'Every address found on the old WordPress site (crawl and sitemap, `audit/inventory.json`) and where it leads now.',
        'Made by `tools/url_map.py` (run after `python3 build.py`; the Test workflow runs it, so a missing page fails the build).',
-       'Moved addresses are listed in `content/redirects.json` (editable in Admin → Redirects). On GitHub Pages each one is',
+       'Moved addresses are listed in `content/redirects.json` (a developer edits it; see docs/MAINTENANCE.md). On GitHub Pages each one is',
        'a small page that forwards instantly and tells Google the new address (canonical link); after the move to Cloudflare',
        'they also become real 301 redirects (docs/CLOUDFLARE.md step 10, `docs/redirects.csv` for Bulk Redirects).', '',
        '| Old address | New address | What happens | Check |', '|---|---|---|---|']

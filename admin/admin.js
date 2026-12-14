@@ -164,14 +164,15 @@
       if (SERVICE) return api('GET', '/content?path=' + encodeURIComponent(path)).then(function (r) { return { text: r.content, sha: r.sha, pending: r.pending }; });
       return readFile(path);
     },
-    save: function (path, text, summary, sha, photos) {
+    save: function (path, text, summary, sha, photos, create) {
       if (PRACTICE) return new Promise(function (res) { setTimeout(function () { res({ published: canPublishFile(path), practice: true }); }, 700); });
       if (SERVICE) {
         var up = Promise.resolve();
         Object.keys(photos).forEach(function (p) { up = up.then(function () { return api('POST', '/upload', { name: p.replace(/^uploads\//, ''), data: photos[p] }).catch(function (e) { if (e.status !== 409) throw e; }); }); });
-        return up.then(function () { return api('PUT', '/content', { path: path, content: text, summary: summary, base_sha: sha }); });
+        return up.then(function () { return api('PUT', '/content', { path: path, content: text, summary: summary, base_sha: sha, create: !!create }); });
       }
       return currentSha(path).then(function (cur) {
+        if (cur && create) { var ce = new Error('There is already a page at that address. Please choose another one.'); ce.conflict = true; throw ce; }
         if (cur && sha && cur !== sha) { var e = new Error('Someone else changed this while you were editing. Copy anything you need, then reload.'); e.conflict = true; throw e; }
         var files = [{ path: path, text: text }].concat(Object.keys(photos).map(function (p) { return { path: 'content/' + p, base64: photos[p] }; }));
         return commitFiles(files, summary + ': updated by ' + ME + ' (site admin)');
@@ -371,6 +372,21 @@
     { id: 'overview', title: 'Home' },
     { id: 'pages', grp: 'Website', title: 'Pages' },
     { id: 'visual', grp: 'Website', title: 'Visual editor' },
+    { id: 'schools', grp: 'Website', file: 'schools.json', title: 'Schools & dates', page: '/training/', summary: 'Schools & dates',
+      intro: 'Every school’s dates and costs, in one place. Pages show them with a “School dates” block; dates that have passed disappear by themselves.',
+      fields: [F.area('price_note', 'Note under every price list (optional)'), F.text('no_dates_text', 'Shown when a school has no upcoming dates', { full: true }),
+        { k: 'schools', l: 'Schools and programs', t: 'list', add: 'Add a school', title: function (x) { return (x.name || 'New school') + (x.hidden ? ' (hidden)' : ''); }, sub: function (x) { return (x.sessions || []).length + ' date' + ((x.sessions || []).length === 1 ? '' : 's') + (x.page ? ' · ' + x.page : ''); },
+          blank: { id: '', name: '', short: '', page: '', summary: '', sessions: [] },
+          fields: [F.text('name', 'Name', { req: true }), F.text('short', 'Short name (e.g. DTS)'), F.text('id', 'ID (letters and dashes; used by blocks)', { req: true }), F.link('page', 'Its page'),
+            F.text('length', 'Length (e.g. 5 months)'), F.link('apply_url', 'Apply link'), F.area('summary', 'One or two sentences for its card'), F.photo('image', 'Card photo'),
+            { k: 'hidden', l: 'Hide this school everywhere', t: 'bool' },
+            { k: 'sessions', l: 'Dates', t: 'list', add: 'Add dates', title: function (x) { return (x.label || '') + ' ' + (x.start ? fmtDate(x.start) : 'New dates'); }, sub: function (x) { return [x.status, x.hidden ? 'hidden' : ''].filter(Boolean).join(' · '); },
+              blank: { label: '', start: '', end: '', status: 'open' },
+              fields: [F.text('label', 'Name (e.g. Fall 2027)'), { k: 'start', l: 'Starts', t: 'date', req: true }, { k: 'end', l: 'Ends', t: 'date' },
+                F.text('lecture', 'Lecture phase (dates or words)'), F.text('outreach', 'Outreach (dates or words)'), { k: 'deadline', l: 'Apply by', t: 'date' },
+                F.text('lecture_cost', 'Lecture cost'), F.text('outreach_cost', 'Outreach cost'), F.text('cost', 'Cost'), F.text('application_fee', 'Application fee'),
+                { k: 'status', l: 'Applications', t: 'select', opts: [['open', 'Open'], ['soon', 'Opening soon'], ['waitlist', 'Waitlist'], ['full', 'Full'], ['closed', 'Closed']] },
+                F.link('apply_url', 'Apply link for these dates (optional)'), F.area('note', 'Note (optional)'), { k: 'hidden', l: 'Hide these dates', t: 'bool' }] }] }] },
     { id: 'menu', grp: 'Every page', file: 'settings.json', title: 'Menu & footer', page: '', summary: 'Menu & footer',
       intro: 'The menu at the top of every page, the footer links, the tagline and the logo.',
       beforeSave: function (d) {
@@ -405,22 +421,7 @@
       fields: [{ k: 'form_email', l: 'Form emails', t: 'emails', full: true, hint: 'Every contact and sign-up form on the site is emailed here. Separate several addresses with commas. Nothing is stored on the website.' },
         { k: 'analytics_cloudflare_token', t: 'text', full: true, l: 'Cloudflare Web Analytics token (optional, no cookies)', hint: 'The 32-character token from Cloudflare → Web Analytics → Add a site. Leave empty to turn off.' },
         { k: 'analytics_ga4_id', t: 'text', full: true, l: 'Google Analytics 4 measurement ID (optional)', hint: 'Looks like G-ABC123XYZ. Leave empty for no Google Analytics.' },
-        { k: 'turnstile_site_key', t: 'text', full: true, l: 'Cloudflare Turnstile site key (spam protection on forms, optional)', hint: 'From Cloudflare → Turnstile. The matching secret key is set on the form service, never here.' }] },
-    { id: 'schools', grp: 'Website', file: 'schools.json', title: 'Schools & dates', page: '/training/', summary: 'Schools & dates',
-      intro: 'Every school’s dates and costs, in one place. Pages show them with a “School dates” block; dates that have passed disappear by themselves.',
-      fields: [F.area('price_note', 'Note under every price list (optional)'), F.text('no_dates_text', 'Shown when a school has no upcoming dates', { full: true }),
-        { k: 'schools', l: 'Schools and programs', t: 'list', add: 'Add a school', title: function (x) { return (x.name || 'New school') + (x.hidden ? ' (hidden)' : ''); }, sub: function (x) { return (x.sessions || []).length + ' date' + ((x.sessions || []).length === 1 ? '' : 's') + (x.page ? ' · ' + x.page : ''); },
-          blank: { id: '', name: '', short: '', page: '', summary: '', sessions: [] },
-          fields: [F.text('name', 'Name', { req: true }), F.text('short', 'Short name (e.g. DTS)'), F.text('id', 'ID (letters and dashes; used by blocks)', { req: true }), F.link('page', 'Its page'),
-            F.text('length', 'Length (e.g. 5 months)'), F.link('apply_url', 'Apply link'), F.area('summary', 'One or two sentences for its card'), F.photo('image', 'Card photo'),
-            { k: 'hidden', l: 'Hide this school everywhere', t: 'bool' },
-            { k: 'sessions', l: 'Dates', t: 'list', add: 'Add dates', title: function (x) { return (x.label || '') + ' ' + (x.start ? fmtDate(x.start) : 'New dates'); }, sub: function (x) { return [x.status, x.hidden ? 'hidden' : ''].filter(Boolean).join(' · '); },
-              blank: { label: '', start: '', end: '', status: 'open' },
-              fields: [F.text('label', 'Name (e.g. Fall 2027)'), { k: 'start', l: 'Starts', t: 'date', req: true }, { k: 'end', l: 'Ends', t: 'date' },
-                F.text('lecture', 'Lecture phase (dates or words)'), F.text('outreach', 'Outreach (dates or words)'), { k: 'deadline', l: 'Apply by', t: 'date' },
-                F.text('lecture_cost', 'Lecture cost'), F.text('outreach_cost', 'Outreach cost'), F.text('cost', 'Cost'), F.text('application_fee', 'Application fee'),
-                { k: 'status', l: 'Applications', t: 'select', opts: [['open', 'Open'], ['soon', 'Opening soon'], ['waitlist', 'Waitlist'], ['full', 'Full'], ['closed', 'Closed']] },
-                F.link('apply_url', 'Apply link for these dates (optional)'), F.area('note', 'Note (optional)'), { k: 'hidden', l: 'Hide these dates', t: 'bool' }] }] }] }
+        { k: 'turnstile_site_key', t: 'text', full: true, l: 'Cloudflare Turnstile site key (spam protection on forms, optional)', hint: 'From Cloudflare → Turnstile. The matching secret key is set on the form service, never here.' }] }
   ];
   function pageSec(name) {
     var p = PAGE_MAP[name] || {};
@@ -434,7 +435,7 @@
   /* "How this works" panels: the exact steps for each part of the admin. */
   var HOWTO = {
     overview: ['Pick what you want to change in the menu on the left.', 'For quick word or photo changes, use the Visual editor: open a page and click the text right on it.', 'To change anything else on a page (links, buttons, the order of things, adding or removing a photo or paragraph), open it under Pages.', 'The menu at the top of every page and the footer are under Menu & footer.', 'Make your changes, then press the button at the bottom of the screen. Changes go live about 1–2 minutes after they’re published; refresh the page (Cmd+Shift+R or Ctrl+Shift+R) if you don’t see them.'],
-    pages: ['Every page of the website is listed here. Type in the search box to find one.', 'Click a page to edit its title, its description for Google and everything on it, block by block.', 'To just change some words or a photo, the Visual editor is quicker.'],
+    pages: ['Every page of the website is listed here. Type in the search box to find one.', 'Click a page to edit its title, its description for Google and everything on it, block by block.', 'To just change some words or a photo, the Visual editor is quicker.', '“+ New page or blog post” starts a new one. Blog posts appear on the Blogs page by themselves, newest first. To add a new page to the menu, use Menu & footer afterwards.'],
     page: ['The page is made of sections, and each section of blocks (text, photos, buttons…), in the order they appear. Click a block to open it.', 'Text: select words and use the buttons above the text for bold, italic, headings, lists and links.', 'Use ↑ and ↓ to move a block, ✕ to remove it, and the “Add” buttons at the end of a section or column for new text, photos, buttons, space or a line.', '“Columns” blocks place things side by side. Open a column to change what’s in it.', 'Press Publish at the bottom when you’re done. History shows earlier versions.'],
     visual: ['Pick a page at the top. Everything outlined can be changed: click a heading, paragraph or button label and type.', 'In longer text, the small bar has B (bold), I (italic) and Link. Enter starts a new paragraph, Shift+Enter a new line; press Done or click elsewhere to finish, Esc to undo.', 'Click an outlined photo (or “Change photo” on a background) to replace it.', 'The menu and footer are shared by every page, so changes there show everywhere.', 'Use Desktop, Tablet and Phone to check how it looks. Your changes are kept as a draft in this browser until you press Publish, and History can undo them afterwards.', 'To add, remove or move things, or change links, open the page under Pages.'],
     menu: ['Each menu item is a link, or a folder with links inside it (leave the item’s own link empty and add links to the folder).', 'Links to pages on this site start with a slash, like /apply/. Links elsewhere start with https://.', 'Use ↑ and ↓ to change the order, ✕ to remove an item.', 'The tagline and logo appear at the top of every page.'],
@@ -565,6 +566,7 @@
   }
 
   /* ------------------------------------------------------------------ app shell */
+  var NEW_PAGES = {};
   var CUR = null, DATA = null, SHA = null, DIRTY = false, PENDING = {}, PREVIEW = {}, VE_NEXT = null;
   var shellEls = {};
   function extraNav() {
@@ -594,7 +596,7 @@
     nav.appendChild(h('div', { class: 'grp', text: 'You' }));
     extraNav().filter(function (i) { return ['approvals', 'mine'].indexOf(i.id) < 0; }).forEach(navBtn);
     var helpBtn = h('button', { class: 'help-btn', type: 'button', 'data-tour': 'help', onclick: function () { openHelp(helpBtn); } }, h('span', { class: 'q', 'aria-hidden': 'true', text: '?' }), 'Help & tour');
-    var side = h('aside', { class: 'side' }, h('div', { class: 'brand' }, 'YWAM SF BAY AREA', h('small', { text: 'Site admin' })), nav, helpBtn,
+    var side = h('aside', { class: 'side' }, h('div', { class: 'brand' }, 'YWAM SANTA CRUZ', h('small', { text: 'Site admin' })), nav, helpBtn,
       h('div', { class: 'who' }, 'Signed in as', h('b', { text: ME }), h('small', { class: 'lvl', text: ROLE_LABEL() }), h('button', { class: 'link', type: 'button', text: 'Sign out', onclick: function () { if (!DIRTY || PRACTICE || confirm('You have unsaved changes. Sign out anyway?')) logout('You’ve been signed out.'); } })));
     var main = h('main', { class: 'main', id: 'main' });
     var saveSt = h('span', { class: 'st' }), saveBtn = h('button', { class: 'btn', type: 'button', 'data-tour': 'save', text: 'Publish', onclick: save });
@@ -629,6 +631,11 @@
     var s = secFor(id);
     if (!s) return go('overview', true);
     shellEls.saveBtn.textContent = saveLabel(s);
+    if (s.isPage && NEW_PAGES[s.name]) {   // a page made with "New page" that isn't saved yet
+      DATA = NEW_PAGES[s.name]; SHA = null;
+      (s.render || renderSection)(s, h('div', { class: 'notice' }, h('b', { text: 'New page, not saved yet. ' }), 'Fill it in, then press ' + saveLabel(s) + '. Until then it exists only in this browser tab.'));
+      setDirty(true); return;
+    }
     store.read('content/' + s.file).then(function (f) {
       if (CUR !== id) return;
       if (f.text == null && !f.pending) throw new Error('This file isn’t in the website (any more).');
@@ -698,7 +705,8 @@
   function renderPages() {
     var main = shellEls.main; main.textContent = '';
     var refresh = h('button', { class: 'btn ghost', type: 'button', text: 'Refresh list', onclick: function () { PAGES = null; renderPages(); } });
-    main.appendChild(top('Pages', 'Every page on the website. Click one to edit everything on it.', [refresh]));
+    var newBtn = h('button', { class: 'btn', type: 'button', text: '+ New page or blog post', onclick: function () { newPageForm(main, newBtn); } });
+    main.appendChild(top('Pages', 'Every page on the website. Click one to edit everything on it.', [newBtn, refresh]));
     main.appendChild(howto('pages'));
     var q = h('input', { type: 'search', class: 'search', placeholder: 'Search pages…', 'aria-label': 'Search pages' });
     var list = h('div', { class: 'page-list', 'data-tour': 'pagelist' }, h('p', { class: 'loading', text: 'Loading the list of pages…' }));
@@ -716,6 +724,42 @@
     }
     q.addEventListener('input', draw);
     loadPages().then(function () { if (CUR === 'pages') draw(); }).catch(function (e) { list.textContent = ''; list.appendChild(h('p', { class: 'err', text: 'Couldn’t load the list of pages: ' + e.message })); });
+  }
+
+  var RESERVED_NAMES = ['admin', 'assets', 'uploads', '404', 'fonts', 'feed', 'sitemap', 'robots'];
+  function slugify(t) { return String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80); }
+  function newPageForm(main, opener) {
+    if (main.querySelector('.new-page')) { main.querySelector('.new-page input').focus(); return; }
+    var kind = h('select', null, h('option', { value: 'post', text: 'Blog post (listed on the Blogs page automatically)' }), h('option', { value: 'page', text: 'Page' }));
+    var title = h('input', { type: 'text', required: true, maxlength: '120' });
+    var addr = h('input', { type: 'text', spellcheck: 'false', autocapitalize: 'off', maxlength: '80' });
+    var touched = false, msg = h('p', { class: 'err', role: 'alert' });
+    title.addEventListener('input', function () { if (!touched) addr.value = slugify(title.value); });
+    addr.addEventListener('input', function () { touched = true; });
+    var box = h('div', { class: 'panel new-page' }, h('div', { class: 'panel-head' }, h('h2', { text: 'New page or blog post' })),
+      h('div', { class: 'grid' }, field('What is it?', kind), field('Title', title, 'For example: Summer DTS 2027 outreach stories'),
+        field('Address', addr, 'The end of the web address: ywamsantacruz.com/' + '… (lowercase letters, numbers and dashes). It can’t be changed later.')),
+      msg,
+      h('div', { class: 'acts' }, h('button', { class: 'btn', type: 'button', text: 'Create and start editing', onclick: create }), h('button', { class: 'btn ghost', type: 'button', text: 'Cancel', onclick: function () { box.remove(); opener.focus(); } })),
+      h('p', { class: 'hint', text: SERVICE && ROLE() !== 'admin' ? 'New pages go live after an administrator approves them.' : 'Nothing is published until you press Publish on the next screen.' }));
+    main.insertBefore(box, main.querySelector('.panel'));
+    title.focus();
+    function create() {
+      msg.textContent = '';
+      var t = title.value.trim(), name = slugify(addr.value || t);
+      if (!t) { msg.textContent = 'Please give it a title.'; title.focus(); return; }
+      if (!PAGE_FILE.test(name + '.json') || RESERVED_NAMES.indexOf(name) >= 0) { msg.textContent = 'Please choose another address (lowercase letters, numbers and dashes).'; addr.focus(); return; }
+      loadPages(true).then(function () {
+        if (PAGE_MAP[name] || NEW_PAGES[name]) { msg.textContent = 'There is already a page at /' + name + '/. Please choose another address.'; addr.focus(); return; }
+        var post = kind.value === 'post';
+        var d = post
+          ? { title: t, description: '', type: 'post', date: todaySF(), author: String(ME || ''), excerpt: '', share_image: '', sections: [{ id: 's1', items: [{ t: 'text', html: '<p></p>' }] }] }
+          : { title: t, description: '', type: 'page', sections: [{ id: 's1', items: [{ t: 'text', html: '<h1>' + escHtml(t) + '</h1>' }] }, { id: 's2', items: [{ t: 'text', html: '<p></p>' }] }] };
+        NEW_PAGES[name] = d;
+        PAGE_MAP[name] = { name: name, file: 'pages/' + name + '.json', path: pathFromName(name), title: t, type: d.type };
+        go('page:' + name, true);
+      }).catch(function (e) { msg.textContent = 'Couldn’t check the list of pages: ' + e.message; });
+    }
   }
 
   /* ------------------------------------------------------------------ generic form editor (Menu & footer, Settings) */
@@ -930,6 +974,7 @@
     main.appendChild(h('div', { id: 'pubstatus' }));
     var about = [F.text('title', 'Page title', { req: true, full: true, hint: 'Shown at the top of the page, in the browser tab and in Google.' }), F.area('description', 'Description for Google and sharing', { hint: 'About 120–155 characters: what someone will find on this page.' })];
     if (d.heading !== undefined) about.splice(1, 0, F.text('heading', 'Heading on the page', { full: true }));
+    if (d.type === 'post') about.push({ k: 'date', l: 'Date', t: 'date' }, F.text('author', 'Written by'), F.area('excerpt', 'Short summary for the blog list', { hint: 'One or two sentences. Shown on the Blogs page under the title.' }), F.photo('share_image', 'Photo for the blog list and sharing'));
     main.appendChild(h('div', { class: 'panel', 'data-tour': 'form' }, h('div', { class: 'panel-head' }, h('h2', { text: 'About this page' })), fieldsFor(about, d)));
     if (Array.isArray(d.posts)) main.appendChild(h('div', { class: 'panel' }, h('div', { class: 'panel-head' }, h('h2', { text: 'Listed on this page' }), h('small', { text: d.posts.length + ' items' })),
       fieldsFor([{ k: 'posts', l: 'Items', t: 'list', add: 'Add an item', title: function (x) { return x.title || 'New item'; }, sub: function (x) { return x.url || ''; }, blank: { title: '', url: '', image: '', excerpt: '' },
@@ -1058,8 +1103,9 @@
     var btn = shellEls.saveBtn, label = saveLabel(s); busy(btn, true, PRACTICE ? 'Practising…' : (label === 'Submit for approval' ? 'Submitting…' : 'Publishing…'));
     var photos = {}; Object.keys(usedPhotos(data, {})).forEach(function (p) { photos[p] = PENDING[p]; });
     var summary = s.isPage ? 'Page: ' + (data.title || s.name) : (s.summary || s.title);
-    store.save('content/' + s.file, JSON.stringify(data, null, 1) + '\n', summary, SHA, photos).then(function (r) {
+    store.save('content/' + s.file, JSON.stringify(data, null, 1) + '\n', summary, SHA, photos, !!(s.isPage && NEW_PAGES[s.name])).then(function (r) {
       PENDING = {}; setDirty(false); busy(btn, false, label);
+      if (s.isPage && NEW_PAGES[s.name]) { delete NEW_PAGES[s.name]; PAGES = null; }
       if (s.isPage && PAGE_MAP[s.name]) PAGE_MAP[s.name].title = data.title;
       if (r.practice) { toast(r.published ? 'Practice: this would now be published.' : 'Practice: this would now be sent for approval.'); return; }
       if (!r.published) { toast('Sent for approval. ' + (r.reviewers ? 'We’ll email ' + r.reviewers + '.' : '')); refreshWaiting(); return; }
