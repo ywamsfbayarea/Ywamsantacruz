@@ -15,7 +15,7 @@ corrected or brought up to date. Things that look out of date are listed for the
 | Pages and posts | 26 pages, a blog list, 2 blog posts, plus WordPress's sample post, archives and a duplicate address | 26 pages, the blog list and 2 blog posts (every real page kept) |
 | Forms | 11 Gravity Forms + a Divi contact form on most pages | the same 11 forms + a "Have questions?" contact band on the same pages |
 | Photos and documents | 66 files used by the pages | 66 files, originals kept, plus phone-sized WebP copies made at build time |
-| Text kept (words on the old page found on the new one) | | 90–100 % on every page; the difference is listed below |
+| Text kept (words on the old page found on the new one) | | 90–100 % on content pages; lower figures are explained below (a 250-country list, the blog list printing whole posts, very short pages) |
 | Addresses | | 38 of 38 old addresses work: 29 unchanged, 9 forward to the new address (docs/URL-MAP.md) |
 
 ## Page by page

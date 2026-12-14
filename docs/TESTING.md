@@ -13,7 +13,7 @@ below should not be published. Today staging deploys from the working branch; at
 | Link check | `python3 tools/check_links.py` | every internal link, photo, script and font points to a file that exists (also under the staging address `/Ywamsantacruz/`) | 0 missing |
 | Old addresses | `python3 tools/url_map.py` | every address of the old WordPress site leads to a real page (writes docs/URL-MAP.md) | 43 addresses, 0 problems |
 | Browser test | `node tools/test_browser.mjs` | see below | **Chromium 74/74, WebKit (Safari) 74/74** |
-| Form & admin service | `cd service && npm test` | 90 checks: sign-in, roles and approvals, publishing, photo uploads, password reset, lock-out, history/restore, audit log, and every form rule (Turnstile, honeypot, CORS, size limits, rate limit, nothing stored, email failures reported honestly) | 90 passed |
+| Form & admin service | `cd service && npm test` | 92 checks: sign-in, roles and approvals, publishing, creating pages without overwriting, photo uploads, password reset, lock-out, history/restore, audit log, and every form rule (Turnstile, honeypot, CORS, size limits, rate limit, nothing stored, email failures reported honestly) | 92 passed |
 | Packages | `npm audit --audit-level=high` | no known vulnerable package in the service's tools | 0 high |
 | Secrets | `git grep` for key patterns | no API key, token or private key is committed | none found |
 | Code scanning | CodeQL (weekly + pull requests) | common security mistakes in the JavaScript and Python | see Security → Code scanning |
@@ -47,6 +47,9 @@ those checks fail.
 - **Safari engine on the live staging site**: no sideways scrolling, styles load (home, DTS, Apply, Gallery, Join Us).
 - **Content check**: a script compared the words of every old page with the new page (docs/MIGRATION-REPORT.md,
   "Text kept"); every difference is explained there.
+- **Admin page, end to end** with the local service (`service/test/dev.mjs`: pretend GitHub and mailbox): first-time
+  setup, sign-in, creating a blog post, publishing it, seeing it in the page list, and being stopped from creating a
+  second page at the same address. No script errors.
 - **Screenshots** of every old page (phone and desktop) are in `audit/screenshots/` for side-by-side review.
 
 ## Not tested yet (needs accounts or approval)
