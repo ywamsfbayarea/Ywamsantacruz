@@ -34,7 +34,7 @@
        "items": [
         {
          "t": "text",
-         "html": "<h4>SUSTAINABLE LIVING</h4>"
+         "html": "<h4><a href=\"/sustainable-living/\">SUSTAINABLE LIVING</a></h4>"
         }
        ]
       },
@@ -43,7 +43,7 @@
        "items": [
         {
          "t": "text",
-         "html": "<h2>PHYSICAL FITNESS</h2>"
+         "html": "<h2><a href=\"/physicalfitness/\">PHYSICAL FITNESS</a></h2>"
         }
        ]
       },
@@ -52,7 +52,7 @@
        "items": [
         {
          "t": "text",
-         "html": "<h2>MUSIC</h2>"
+         "html": "<h2><a href=\"/music/\">MUSIC</a></h2>"
         }
        ]
       }

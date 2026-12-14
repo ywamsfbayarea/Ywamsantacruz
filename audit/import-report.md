@@ -49,7 +49,7 @@ Made by `tools/import_wordpress.py` from the crawl in `audit/`. Run it again onl
 | `/author/shane/` | `/blog/` | author archive |
 | `/category/uncategorized/` | `/blog/` | category archive |
 | `/hello-world/` | `/blog/` | WordPress's sample post, not ministry content |
-| `/worshiptrack/` | `/alabasterworship/` | returned 404 on the old site |
+| `/worshiptrack/` | `/music/` | returned 404 on the old site; the MUSIC heading on /dts/ linked to it |
 
 ## Left out or changed
 

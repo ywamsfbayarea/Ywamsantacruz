@@ -42,7 +42,7 @@ MOVES = {
     '/author/shane/': '/blog/',
     '/category/uncategorized/': '/blog/',
     '/hello-world/': '/blog/',       # WordPress's sample post ("Welcome to WordPress..."), not ministry content
-    '/worshiptrack/': '/alabasterworship/',
+    '/worshiptrack/': '/music/',     # 404 on the old site; /dts/ linked its MUSIC heading here
 }
 SKIP = {'/1131-2/page/2/', '/sustainable%20living/', '/author/lindsay/', '/author/shane/',
         '/category/uncategorized/', '/hello-world/', '/ignite/application/', '/imunify-bot-check', '/worshiptrack/'}
@@ -365,7 +365,14 @@ def module_blocks(m, pg, page, styles):
         h = m.select_one('h1,h2,h3,h4,h5,h6')
         if h:
             wrap = BeautifulSoup('<div></div>', 'html.parser').div
-            wrap.append(h.__copy__())
+            hc = h.__copy__()
+            a = h.find_parent('a')
+            if a and a.get('href') and not hc.find('a'):   # Divi puts the heading's link around it: keep it inside
+                link = BeautifulSoup('<a></a>', 'html.parser').a
+                link['href'] = a['href']
+                for ch in list(hc.contents): link.append(ch)
+                hc.append(link)
+            wrap.append(hc)
             t = clean(wrap, pg, al)
             if t: out.append({'t': 'text', 'html': t})
         return out
@@ -716,8 +723,13 @@ def main():
         json.dump(page, open(os.path.join(CONTENT, 'pages', file_for(path)), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
         log('wrote', file_for(path), len(page['sections']), 'sections')
     if not a.only:
-        red = [{'from': k, 'to': v} for k, v in MOVES.items() if '%20' not in k]
+        red = [{'from': k, 'to': v} for k, v in MOVES.items() if '%20' not in k and ' ' not in k]
         red += [{'from': '/sustainable%20living/', 'to': '/sustainable-living/'}]
+        # WordPress addresses other sites or old emails may link to (Cloudflare redirects these; see docs/CLOUDFLARE.md)
+        red += [{'from': '/feed/', 'to': '/feed.xml'}, {'from': '/comments/feed/', 'to': '/feed.xml'}]
+        for u, m in sorted(MEDIA.items()):
+            pth = urllib.parse.urlparse(urllib.parse.urljoin(OLD + '/', u)).path
+            if m and m.endswith('.pdf') and '/wp-content/uploads/' in pth: red.append({'from': pth, 'to': '/' + m})
         json.dump({'redirects': red}, open(os.path.join(CONTENT, 'redirects.json'), 'w'), indent=1)
         write_report(done)
 
@@ -742,7 +754,7 @@ def write_report(done):
         L.append('| `%s` | `%s` | %s | %d | %d |' % (old, path, p['type'], len(p['sections']), forms))
     L += ['', '## Addresses that change', '', '| Old | New | Why |', '|---|---|---|']
     why = {'/1131-2/': 'clearer blog address', '/1131-2/page/2/': 'all posts fit on one page', '/ignite1__trashed/application/': 'the old address has "trashed" in it; /ignite/application/ already redirected there',
-           '/hello-world/': "WordPress's sample post, not ministry content", '/worshiptrack/': 'returned 404 on the old site',
+           '/hello-world/': "WordPress's sample post, not ministry content", '/worshiptrack/': 'returned 404 on the old site; the MUSIC heading on /dts/ linked to it',
            '/author/lindsay/': 'author archive', '/author/shane/': 'author archive', '/category/uncategorized/': 'category archive',
            '/sustainable%20living/': 'duplicate of /sustainable-living/', '/sustainable living/': 'duplicate of /sustainable-living/'}
     for k, v in MOVES.items(): L.append('| `%s` | `%s` | %s |' % (k, v, why.get(k, '')))

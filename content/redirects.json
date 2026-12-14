@@ -13,10 +13,6 @@
    "to": "/ignite/application/"
   },
   {
-   "from": "/sustainable living/",
-   "to": "/sustainable-living/"
-  },
-  {
    "from": "/author/lindsay/",
    "to": "/blog/"
   },
@@ -34,11 +30,31 @@
   },
   {
    "from": "/worshiptrack/",
-   "to": "/alabasterworship/"
+   "to": "/music/"
   },
   {
    "from": "/sustainable%20living/",
    "to": "/sustainable-living/"
+  },
+  {
+   "from": "/feed/",
+   "to": "/feed.xml"
+  },
+  {
+   "from": "/comments/feed/",
+   "to": "/feed.xml"
+  },
+  {
+   "from": "/wp-content/uploads/2021/09/Liability-Form-YWAM-SC.pdf",
+   "to": "/uploads/Liability-Form-YWAM-SC.pdf"
+  },
+  {
+   "from": "/wp-content/uploads/2021/09/Moral-Standard-Agreement-YWAM-SC.pdf",
+   "to": "/uploads/Moral-Standard-Agreement-YWAM-SC.pdf"
+  },
+  {
+   "from": "/wp-content/uploads/2021/09/Statement-of-Burial-YWAM-SC.pdf",
+   "to": "/uploads/Statement-of-Burial-YWAM-SC.pdf"
   }
  ]
 }
