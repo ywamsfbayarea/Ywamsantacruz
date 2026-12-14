@@ -32,7 +32,7 @@ jobs:
           python-version: '3.12'
       - run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq dnsutils whois >/dev/null
-          pip install -q requests==2.32.3 beautifulsoup4==4.12.3 lxml==5.3.0 playwright==1.48.0
+          pip install -q requests==2.32.3 beautifulsoup4==4.12.3 lxml==5.3.0
       - name: Public DNS, TLS and HTTP headers
         run: |
           mkdir -p audit/dns
@@ -47,8 +47,8 @@ jobs:
       - name: Screenshots
         if: ${{ github.event_name == 'push' || inputs.screenshots }}
         run: |
-          python -m playwright install --with-deps chromium >/dev/null
-          python3 tools/audit/screenshots.py audit/inventory.json audit/screenshots || echo "::warning::screenshots failed"
+          npm i --no-save --no-fund playwright@1.48.2 >/dev/null && npx playwright install --with-deps chromium >/dev/null
+          node tools/audit/screenshots.mjs --inventory audit/inventory.json --out audit/screenshots || echo "::warning::screenshots failed"
       - name: Commit the screenshots
         if: ${{ always() }}
         run: bash tools/audit/commit.sh "Audit of ywamsantacruz.com - desktop and phone screenshots"
