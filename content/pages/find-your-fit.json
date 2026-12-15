@@ -1,0 +1,264 @@
+{
+ "path": "/find-your-fit/",
+ "title": "Find Your Fit",
+ "type": "index",
+ "share_image": "uploads/IMG_8853.jpg",
+ "description": "Four quick questions to point you to the YWAM Santa Cruz programs and ways to serve that fit your season.",
+ "sections": [
+  {
+   "id": "top",
+   "items": [
+    {
+     "t": "text",
+     "html": "<h1>Find Your Fit</h1><p>Four quick questions. We’ll point you to the programs and ways to serve that fit your time, your people and what draws you.</p>"
+    }
+   ],
+   "background": {
+    "src": "uploads/IMG_8853.jpg"
+   }
+  },
+  {
+   "id": "quiz",
+   "items": [
+    {
+     "t": "quiz",
+     "questions": [
+      {
+       "q": "How much time do you have?",
+       "options": [
+        {
+         "label": "One evening a week",
+         "add": [
+          "alabaster"
+         ]
+        },
+        {
+         "label": "A weekend",
+         "add": [
+          "apostello",
+          "team",
+          "gathering"
+         ]
+        },
+        {
+         "label": "About two weeks",
+         "add": [
+          "ignite",
+          "legacy",
+          "team"
+         ]
+        },
+        {
+         "label": "About three months",
+         "add": [
+          "bcc"
+         ]
+        },
+        {
+         "label": "Six months",
+         "add": [
+          "dts"
+         ]
+        },
+        {
+         "label": "Longer: full-time ministry",
+         "add": [
+          "staff"
+         ]
+        }
+       ]
+      },
+      {
+       "q": "Who is coming?",
+       "options": [
+        {
+         "label": "Just me",
+         "add": [
+          "dts",
+          "bcc",
+          "staff",
+          "alabaster"
+         ]
+        },
+        {
+         "label": "I’m 13–17",
+         "add": [
+          "ignite",
+          "apostello"
+         ]
+        },
+        {
+         "label": "My family",
+         "add": [
+          "legacy"
+         ]
+        },
+        {
+         "label": "A church or ministry team",
+         "add": [
+          "team"
+         ]
+        }
+       ]
+      },
+      {
+       "q": "What draws you most?",
+       "options": [
+        {
+         "label": "Growing closer to God",
+         "add": [
+          "dts",
+          "apostello"
+         ]
+        },
+        {
+         "label": "Studying the Bible in depth",
+         "add": [
+          "bcc",
+          "gathering"
+         ]
+        },
+        {
+         "label": "Serving and outreach",
+         "add": [
+          "team",
+          "dts",
+          "legacy",
+          "ignite"
+         ]
+        },
+        {
+         "label": "Worship",
+         "add": [
+          "alabaster"
+         ]
+        },
+        {
+         "label": "Getting Bibles to people",
+         "add": [
+          "ebpn",
+          "gathering"
+         ]
+        },
+        {
+         "label": "Serving behind the scenes",
+         "add": [
+          "staff"
+         ]
+        }
+       ]
+      },
+      {
+       "q": "Where would you like to serve?",
+       "options": [
+        {
+         "label": "Here in Santa Cruz County",
+         "add": [
+          "team",
+          "alabaster",
+          "ebpn",
+          "staff"
+         ]
+        },
+        {
+         "label": "Overseas",
+         "add": [
+          "dts",
+          "legacy"
+         ]
+        },
+        {
+         "label": "San Francisco",
+         "add": [
+          "ignite"
+         ]
+        },
+        {
+         "label": "Wherever God leads",
+         "add": [
+          "dts"
+         ]
+        }
+       ]
+      }
+     ],
+     "results": [
+      {
+       "id": "dts",
+       "title": "Discipleship Training School",
+       "text": "6 months: 12 weeks of lecture in Santa Cruz, then outreach to the nations.",
+       "image": "uploads/P1060311.jpg",
+       "url": "/dts/"
+      },
+      {
+       "id": "bcc",
+       "title": "Biblical Core Course",
+       "text": "A 12 week intense Bible school covering every genre of Biblical literature.",
+       "image": "uploads/P1060309-1.jpg",
+       "url": "/biblecorecourse/"
+      },
+      {
+       "id": "ignite",
+       "title": "IGNITE",
+       "text": "Ages 13–17. Two weeks in the Santa Cruz Mountains and San Francisco.",
+       "image": "uploads/IMG_4165.jpg",
+       "url": "/ignite/"
+      },
+      {
+       "id": "legacy",
+       "title": "Legacy",
+       "text": "Two weeks for individuals, friends and families: training in Santa Cruz, then one week overseas.",
+       "image": "uploads/000023300041_Original.jpg",
+       "url": "/legacy/"
+      },
+      {
+       "id": "apostello",
+       "title": "APOSTELLO",
+       "text": "A weekend retreat where students gather to encounter Jesus and discover what it means to live sent.",
+       "image": "uploads/IMG_2100.jpg",
+       "url": "/apostello/"
+      },
+      {
+       "id": "team",
+       "title": "Bring a Team",
+       "text": "A week or a weekend of outreach in Santa Cruz County with your church or group.",
+       "image": "uploads/IMG_9193.jpg",
+       "url": "/bring-a-team/"
+      },
+      {
+       "id": "staff",
+       "title": "Join Staff",
+       "text": "Serve in full-time ministry: operations, communications, school staff or community impact.",
+       "image": "uploads/IMG_9745.jpg",
+       "url": "/staff-opportunities/"
+      },
+      {
+       "id": "alabaster",
+       "title": "Alabaster Worship",
+       "text": "Every Monday night, 6:30 – 8:30 PM, Boulder Creek Community Church.",
+       "image": "uploads/IMG_1736.jpg",
+       "url": "/alabasterworship/"
+      },
+      {
+       "id": "ebpn",
+       "title": "End Bible Poverty Now",
+       "text": "Our mission here in Santa Cruz is to get a Bible into every house in Santa Cruz County.",
+       "image": "uploads/P1060222.jpg",
+       "url": "/endbiblepovertynow/"
+      },
+      {
+       "id": "gathering",
+       "title": "Acts 2:42 Gathering",
+       "text": "A weekend for everyone working in Bible ministry within YWAM and the University of the Nations.",
+       "image": "uploads/BibleStaff.jpeg",
+       "url": "/bible-school-staff-gathering/"
+      }
+     ],
+     "button": "Show my matches",
+     "all_heading": "Every way to get involved",
+     "note": "This is a simple guide based on your answers, not a word from God. Pray about it, and talk with our team: we’d love to help you find your next step."
+    }
+   ]
+  }
+ ]
+}

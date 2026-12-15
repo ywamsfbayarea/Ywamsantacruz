@@ -232,12 +232,15 @@ def render_item(it, key, ctx, width):
         src = '<figcaption%s>%s</figcaption>' % (E(key + '.source'), esc(it['source'])) if it.get('source') else ''
         return '<figure class="b b-quote"><blockquote%s>%s</blockquote>%s</figure>' % (E(key + '.html'), rich(it.get('html')), src)
     if t == 'map':
-        try: lat, lng, z = float(it['lat']), float(it['lng']), int(it.get('zoom') or 12)
-        except Exception: return ''
-        z = max(1, min(z, 20))
+        try: z = max(1, min(int(it.get('zoom') or 12), 20))
+        except (TypeError, ValueError): z = 12
+        try: lat, lng = float(it['lat']), float(it['lng']); q = '%.6f,%.6f' % (lat, lng)
+        except Exception:
+            q = str(it.get('address') or '').strip()   # no coordinates: the map finds the street address
+            if not q: return ''
         # no key needed for this embed; a plain Google map, like the old site
-        src = 'https://maps.google.com/maps?q=%.6f,%.6f&z=%d&output=embed' % (lat, lng, z)
-        link = 'https://www.google.com/maps/search/?api=1&query=%.6f%%2C%.6f' % (lat, lng)
+        src = 'https://maps.google.com/maps?q=%s&z=%d&output=embed' % (urllib.parse.quote(q, safe=','), z)
+        link = 'https://www.google.com/maps/search/?api=1&query=%s' % urllib.parse.quote(q, safe='')
         h = max(250, min(int(it.get('size') or 12) * 35, 700))
         return ('<div class="b b-map"><iframe title="Map: %s" src="%s" style="height:%dpx" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>'
                 '<a class="map-link" href="%s" target="_blank" rel="noopener">View larger map</a></div>') % (esc(it.get('title') or 'location'), esc(src), h, esc(link))
@@ -269,6 +272,8 @@ def render_item(it, key, ctx, width):
                     lazy=not (ctx.get('sec_i', 9) <= 1 and i < cols)),   # the first row of a gallery near the top loads straight away
             '<figcaption>%s</figcaption>' % esc(plain(x['caption'])) if x.get('caption') else '') for i, x in enumerate(pics))
         return '<div class="b b-gallery" style="--cols:%d">%s</div>' % (cols, cells)
+    if t in NEW_BLOCKS:
+        return NEW_BLOCKS[t](it, key, ctx)
     if t == 'code':
         ctx['code'] = True
         h = str(it.get('html') or '')
@@ -355,6 +360,239 @@ def form_html(it, key, ctx):
             ' form-steps' if steps else '', fid, esc(it.get('name') or 'Contact form'), esc(plain(it.get('thanks')) or 'Thank you!'), nav, body, ts,
             E(key + '.button') if key else '', esc(it.get('button') or 'Submit'), esc(privacy))
 
+# ---------------------------------------------------------------- story blocks (the 2026 redesign)
+# Each block is plain JSON that the admin can edit. Text fields are escaped (esc) or checked rich text (rich); links go
+# through url(); photos through img_tag(). Every interactive block works as plain content without JavaScript: site.js
+# only adds the behaviour (slides, filters, the quiz, saved checklists, the step-by-step journey).
+def _focus(v):
+    try: fx, fy = [float(x) * 100 for x in str(v or '0.5,0.5').split(',')]
+    except ValueError: fx = fy = 50
+    return 'style="object-position:%.0f%% %.0f%%"' % (fx, fy)
+
+def _ext(u): return ' target="_blank" rel="noopener"' if u.startswith('http') else ''
+
+def btn_row(lst, key, cls=''):
+    """[{text, url, style: primary|ghost|light|link}] -> a row of buttons. The first is the primary one unless a style is given."""
+    out = []
+    for i, b in enumerate(lst or []):
+        if not isinstance(b, dict) or not b.get('text') or not url(b.get('url')): continue
+        u = url(b['url'])
+        style = b.get('style') if b.get('style') in ('primary', 'ghost', 'light', 'link') else ('primary' if not out else 'ghost')
+        out.append('<a class="btn btn-%s" href="%s"%s%s>%s%s</a>' % (style, esc(u), _ext(u), E('%s.%d.text' % (key, i)) if key else '', esc(b['text']),
+                   ' <span aria-hidden="true">&rarr;</span>' if style == 'link' else ''))
+    return '<div class="btns%s">%s</div>' % (cls, ''.join(out)) if out else ''
+
+def _lines(title, key):
+    """A display title; each line (split on a new line) rises into view on its own (see .motion .ln)."""
+    ls = [x for x in str(title or '').split('\n') if x.strip()]
+    return ''.join('<span class="ln"><span style="--i:%d">%s</span></span>' % (i, esc(x)) for i, x in enumerate(ls))
+
+def b_hero(it, key, ctx):
+    """Full-screen opening: up to 6 photos that cross-fade (with a pause button), the headline, a line under it and buttons."""
+    slides = [x for x in it.get('slides') or [] if isinstance(x, dict) and photo_ok(x.get('src'))][:6]
+    media = ''.join('<div class="hero-slide%s">%s</div>' % (' on' if i == 0 else '', img_tag(x['src'], '', '100vw', '', '%s.slides.%d.src' % (key, i),
+                    lazy=i > 0, extra=_focus(x.get('focus')))) for i, x in enumerate(slides))
+    ctl = ('<button type="button" class="hero-pause" aria-pressed="false" hidden><span class="sr">Pause the photos</span></button>'
+           if len(slides) > 1 else '')
+    cue = '<a class="hero-cue" href="#%s"><span>%s</span></a>' % (esc(it.get('cue_to') or 'start'), esc(it.get('cue') or 'Scroll')) if it.get('cue', 'Scroll') else ''
+    return ('<div class="hero%s"><div class="hero-media" aria-hidden="true">%s</div><div class="hero-in">'
+            '%s<h1 class="hero-t"%s>%s</h1>%s%s</div>%s%s</div>') % (
+        ' hero-short' if it.get('short') else '', media,
+        '<p class="kicker hero-k"%s>%s</p>' % (E(key + '.kicker'), esc(it['kicker'])) if it.get('kicker') else '',
+        '', _lines(it.get('title'), key),
+        '<p class="hero-lead"%s>%s</p>' % (E(key + '.text'), esc(it['text'])) if it.get('text') else '',
+        btn_row(it.get('buttons'), key + '.buttons', ' hero-btns'), ctl, cue)
+
+def b_chapter(it, key, ctx):
+    """A chapter opening: a large number, a small label, the heading and a short paragraph."""
+    al = ' chap-c' if it.get('align') == 'center' else ''
+    return '<header class="b chap%s">%s<div class="chap-in">%s<h2 class="chap-t"%s>%s</h2>%s</div></header>' % (
+        al, '<span class="chap-n" aria-hidden="true">%s</span>' % esc(it['n']) if it.get('n') else '',
+        '<p class="kicker"%s>%s</p>' % (E(key + '.kicker'), esc(it['kicker'])) if it.get('kicker') else '',
+        E(key + '.title'), esc(it.get('title')),
+        '<div class="chap-text"%s>%s</div>' % (E(key + '.html'), rich(it['html'])) if it.get('html') else '')
+
+def _card_img(x, key, sizes):
+    return img_tag(x.get('image'), x.get('alt') or '', sizes, edit=key + '.image', extra=_focus(x.get('focus')))
+
+def b_bento(it, key, ctx):
+    """A grid of tiles of different sizes (l = large, w = wide, t = tall, s = small). A tile with a photo shows it behind
+    its words; one without a photo takes a colour (tone). Each tile can link somewhere."""
+    cells = []
+    for i, x in enumerate(it.get('items') or []):
+        k = '%s.items.%d' % (key, i)
+        size = x.get('size') if x.get('size') in ('l', 'w', 't', 's') else 's'
+        tone = x.get('tone') if x.get('tone') in TONES else ''
+        im = _card_img(x, k, '(max-width: 760px) 100vw, %s' % ('66vw' if size in ('l', 'w') else '33vw'))
+        u = url(x.get('url'))
+        facts = ''.join('<li>%s</li>' % esc(f) for f in x.get('facts') or [] if f)
+        inner = '%s<div class="bt-in">%s<h3 class="bt-t"%s>%s</h3>%s%s%s</div>' % (
+            im, '<p class="bt-k"%s>%s</p>' % (E(k + '.kicker'), esc(x['kicker'])) if x.get('kicker') else '',
+            E(k + '.title'), esc(x.get('title')), '<p class="bt-x"%s>%s</p>' % (E(k + '.text'), esc(x['text'])) if x.get('text') else '',
+            '<ul class="bt-f">%s</ul>' % facts if facts else '', '<span class="bt-go" aria-hidden="true">&rarr;</span>' if u else '')
+        cls = 'bt bt-%s%s%s' % (size, ' bt-img' if im else '', ' tone-' + tone if tone and not im else '')
+        cells.append('<a class="%s tilt" href="%s"%s>%s</a>' % (cls, esc(u), _ext(u), inner) if u else '<div class="%s">%s</div>' % (cls, inner))
+    return '<div class="b bento">%s</div>' % ''.join(cells) if cells else ''
+
+def b_journey(it, key, ctx):
+    """Steps told one after another. On wide screens a photo panel stays in view and changes with the step being read;
+    a line along the steps fills in as the reader goes. Every step is ordinary content, so it reads well anywhere."""
+    steps = [x for x in it.get('steps') or [] if isinstance(x, dict) and x.get('title')]
+    if not steps: return ''
+    pics, lis, last = [], [], ''
+    for i, x in enumerate(steps):
+        k = '%s.steps.%d' % (key, i)
+        src = photo_ok(x.get('image')) or last
+        if photo_ok(x.get('image')): last = src
+        im = img_tag(src, x.get('alt') or '', '(max-width: 900px) 100vw, 45vw', edit=k + '.image', extra=_focus(x.get('focus'))) if src else ''
+        pics.append('<div class="jr-pic%s" data-i="%d">%s</div>' % (' on' if i == 0 else '', i, im))
+        lis.append('<li class="jr-step" data-i="%d"><span class="jr-n" aria-hidden="true">%02d</span><div class="jr-body">%s<h3 class="jr-t"%s>%s</h3>'
+                   '<div class="jr-x"%s>%s</div>%s</div>%s</li>' % (
+            i, i + 1, '<p class="jr-k">%s</p>' % esc(x['kicker']) if x.get('kicker') else '', E(k + '.title'), esc(x['title']),
+            E(k + '.html'), rich(x.get('html')), btn_row(x.get('buttons'), k + '.buttons'), '<div class="jr-m">%s</div>' % im if im else ''))
+    return ('<div class="b journey"><div class="jr-media" aria-hidden="true">%s</div><ol class="jr-steps" aria-label="%s">%s</ol></div>') % (
+        ''.join(pics), esc(it.get('label') or 'Steps'), ''.join(lis))
+
+def b_hscroll(it, key, ctx):
+    """A row of cards that scrolls sideways (swipe, trackpad, keyboard or the arrow buttons)."""
+    cards = []
+    for i, x in enumerate(it.get('items') or []):
+        k = '%s.items.%d' % (key, i)
+        u = url(x.get('url'))
+        body = '%s<div class="hs-in">%s<h3 class="hs-t"%s>%s</h3>%s</div>' % (
+            _card_img(x, k, '(max-width: 760px) 80vw, 30vw'), '<p class="bt-k">%s</p>' % esc(x['kicker']) if x.get('kicker') else '',
+            E(k + '.title'), esc(x.get('title')), '<p%s>%s</p>' % (E(k + '.text'), esc(x['text'])) if x.get('text') else '')
+        cards.append('<li class="hs-card%s">%s</li>' % (' hs-noimg' if not photo_ok(x.get('image')) else '',
+                     '<a href="%s"%s>%s</a>' % (esc(u), _ext(u), body) if u else body))
+    if not cards: return ''
+    lab = esc(it.get('label') or 'More')
+    return ('<div class="b hs"><div class="hs-ctl" hidden><button type="button" class="hs-prev" aria-label="Scroll back">&larr;</button>'
+            '<button type="button" class="hs-next" aria-label="Scroll on">&rarr;</button></div>'
+            '<ul class="hs-track" role="list" aria-label="%s" tabindex="0">%s</ul></div>') % (lab, ''.join(cards))
+
+def b_faq(it, key, ctx):
+    """Questions and answers that open and close (no JavaScript needed). They are also given to search engines as an FAQ."""
+    out = []
+    for i, x in enumerate(it.get('items') or []):
+        if not x.get('q') or not x.get('html'): continue
+        k = '%s.items.%d' % (key, i)
+        ctx.setdefault('faq', []).append((plain(x['q']), re.sub(r'\s+', ' ', plain(rich(x['html']))).strip()))
+        out.append('<details class="faq-i"><summary%s>%s</summary><div class="faq-a"%s>%s</div></details>' % (E(k + '.q'), esc(x['q']), E(k + '.html'), rich(x['html'])))
+    return '<div class="b faq">%s</div>' % ''.join(out) if out else ''
+
+def b_finder(it, key, ctx):
+    """Cards with filter buttons above them (e.g. by length or who it is for). Without JavaScript every card simply shows."""
+    filters = [f for f in it.get('filters') or [] if f.get('key') and f.get('options')]
+    cards = []
+    for i, x in enumerate(it.get('items') or []):
+        k = '%s.items.%d' % (key, i)
+        tags = {f['key']: [str(v) for v in (x.get('tags') or {}).get(f['key']) or []] for f in filters}
+        u = url(x.get('url'))
+        facts = ''.join('<li>%s</li>' % esc(f) for f in x.get('facts') or [] if f)
+        chips = ''.join('<span class="chip">%s</span>' % esc(v) for f in filters for v in tags[f['key']])
+        cards.append(('<article class="fd-card" data-tags="%s">%s<div class="fd-in">%s<h3 class="fd-t"%s>%s</h3>%s%s<div class="chips">%s</div>%s</div></article>') % (
+            esc(json.dumps(tags)), _card_img(x, k, '(max-width: 640px) 100vw, (max-width: 1040px) 50vw, 33vw'),
+            '<p class="bt-k">%s</p>' % esc(x['kicker']) if x.get('kicker') else '',
+            E(k + '.title'), '<a href="%s"%s>%s</a>' % (esc(u), _ext(u), esc(x.get('title'))) if u else esc(x.get('title')),
+            '<p class="fd-x"%s>%s</p>' % (E(k + '.text'), esc(x['text'])) if x.get('text') else '', '<ul class="fd-f">%s</ul>' % facts if facts else '', chips,
+            '<span class="fd-go" aria-hidden="true">%s &rarr;</span>' % esc(x.get('more') or 'Learn more') if u else ''))
+    if not cards: return ''
+    groups = ''.join('<div class="fd-g" role="group" aria-label="%s"><span class="fd-l" aria-hidden="true">%s</span><button type="button" class="chipbtn" data-k="%s" data-v="" aria-pressed="true">All</button>%s</div>' % (
+        esc(f.get('label') or f['key']), esc(f.get('label') or f['key']), esc(f['key']),
+        ''.join('<button type="button" class="chipbtn" data-k="%s" data-v="%s" aria-pressed="false">%s</button>' % (esc(f['key']), esc(o), esc(o)) for o in f['options']))
+        for f in filters)
+    return ('<div class="b finder"><div class="fd-filters" hidden>%s</div><p class="fd-count" role="status" aria-live="polite"></p>'
+            '<div class="fd-grid">%s</div><p class="fd-empty" hidden>%s</p></div>') % (
+        groups, ''.join(cards), esc(it.get('empty') or 'Nothing matches all of those. Try fewer filters.'))
+
+def b_quiz(it, key, ctx):
+    """A short set of questions; each answer points toward one or more of the results. site.js shows the best matches.
+    Without JavaScript the questions are hidden and every result is listed."""
+    results = [r for r in it.get('results') or [] if r.get('id') and r.get('title')]
+    ids = {r['id'] for r in results}
+    qs = []
+    for i, q in enumerate(it.get('questions') or []):
+        opts = ''.join('<label class="qz-o"><input type="radio" name="qz%d" value="%s"> <span>%s</span></label>' % (
+            i, esc(' '.join(x for x in o.get('add') or [] if x in ids)), esc(o.get('label'))) for o in q.get('options') or [] if o.get('label'))
+        qs.append('<fieldset class="qz-q" data-q="%d"><legend><span class="qz-n">%d / %d</span>%s</legend><div class="qz-os">%s</div></fieldset>' % (
+            i, i + 1, len(it.get('questions') or []), esc(q.get('q')), opts))
+    res = []
+    for j, r in enumerate(results):
+        k = '%s.results.%d' % (key, j)
+        u = url(r.get('url'))
+        res.append('<article class="qz-r" data-id="%s">%s<div class="qz-ri"><h3%s>%s</h3><p%s>%s</p>%s</div></article>' % (
+            esc(r['id']), _card_img(r, k, '(max-width: 640px) 100vw, 30vw'), E(k + '.title'), esc(r['title']), E(k + '.text'), esc(r.get('text')),
+            '<a class="btn btn-small" href="%s"%s>%s</a>' % (esc(u), _ext(u), esc(r.get('button') or 'Learn more')) if u else ''))
+    return ('<div class="b quiz"><form class="qz-form" hidden>%s<div class="qz-go"><button type="submit" class="btn">%s</button>'
+            '<button type="reset" class="btn btn-ghost">Start again</button></div></form>'
+            '<div class="qz-out" tabindex="-1"><h3 class="qz-h">%s</h3><div class="qz-rs">%s</div></div><p class="qz-note"%s>%s</p></div>') % (
+        ''.join(qs), esc(it.get('button') or 'Show my matches'), esc(it.get('all_heading') or 'Every way to get involved'),
+        ''.join(res), E(key + '.note'), esc(it.get('note') or ''))
+
+def b_checklist(it, key, ctx):
+    """Tick-boxes that this browser remembers (nothing is sent anywhere)."""
+    items = [x for x in it.get('items') or [] if str(x).strip()]
+    if not items: return ''
+    cid = re.sub(r'[^a-z0-9-]', '', str(it.get('id') or 'list').lower())[:30] or 'list'
+    lis = ''.join('<li><label class="ck-i"><input type="checkbox" data-n="%d"> <span>%s</span></label></li>' % (i, esc(x)) for i, x in enumerate(items))
+    return ('<div class="b checklist" data-ck="%s">%s<div class="ck-bar" aria-hidden="true"><span></span></div><p class="ck-count" aria-live="polite"></p>'
+            '<ul class="ck">%s</ul><p class="ck-note">Your ticks are saved only in this browser.</p></div>') % (
+        cid, '<h3%s>%s</h3>' % (E(key + '.title'), esc(it['title'])) if it.get('title') else '', lis)
+
+def b_feature(it, key, ctx):
+    """A photo and words side by side, the photo a little larger and offset (flip puts the photo on the right)."""
+    im = img_tag(it.get('image'), it.get('alt') or '', '(max-width: 860px) 100vw, 55vw', edit=key + '.image', extra=_focus(it.get('focus')))
+    facts = ''.join('<div><dt>%s</dt><dd>%s</dd></div>' % (esc(f.get('label')), esc(f.get('value'))) for f in it.get('facts') or [] if f.get('label'))
+    return ('<div class="b feature%s">%s<div class="ft-in">%s<h2 class="ft-t"%s>%s</h2><div class="ft-x"%s>%s</div>%s%s</div></div>') % (
+        ' ft-flip' if it.get('flip') else '', '<figure class="ft-img tilt">%s</figure>' % im if im else '',
+        '<p class="kicker"%s>%s</p>' % (E(key + '.kicker'), esc(it['kicker'])) if it.get('kicker') else '',
+        E(key + '.title'), esc(it.get('title')), E(key + '.html'), rich(it.get('html')),
+        '<dl class="facts">%s</dl>' % facts if facts else '', btn_row(it.get('buttons'), key + '.buttons'))
+
+def b_facts(it, key, ctx):
+    """Key facts as a row of labelled values (length, dates, cost …)."""
+    cells = ''.join('<div><dt>%s</dt><dd>%s</dd></div>' % (esc(f.get('label')), esc(f.get('value'))) for f in it.get('items') or [] if f.get('label'))
+    return '<dl class="b facts facts-row">%s</dl>' % cells if cells else ''
+
+def b_steps(it, key, ctx):
+    """Numbered steps in a row (how to apply, how a team visit works)."""
+    lis = ''.join('<li><h3%s>%s</h3><div%s>%s</div></li>' % (E('%s.items.%d.title' % (key, i)), esc(x.get('title')), E('%s.items.%d.html' % (key, i)), rich(x.get('html')))
+                  for i, x in enumerate(it.get('items') or []) if x.get('title'))
+    return '<ol class="b stepsb">%s</ol>' % lis if lis else ''
+
+def b_cta(it, key, ctx):
+    """A closing call to action, over a photo if one is given."""
+    im = img_tag(it.get('image'), '', '100vw', 'cta-bg', key + '.image', extra=_focus(it.get('focus')))
+    return '<div class="b ctab%s">%s<div class="ctab-in"><h2 class="ctab-t"%s>%s</h2>%s%s</div></div>' % (
+        ' ctab-img' if im else '', im, E(key + '.title'), _lines(it.get('title'), key),
+        '<p class="ctab-x"%s>%s</p>' % (E(key + '.text'), esc(it['text'])) if it.get('text') else '', btn_row(it.get('buttons'), key + '.buttons'))
+
+def b_posts(it, key, ctx):
+    """The newest blog posts as a magazine spread (the first large)."""
+    posts = sorted(ctx.get('auto_posts') or [], key=lambda p: p.get('date') or '', reverse=True)[:max(1, min(int(it.get('count') or 3), 6))]
+    out = []
+    for i, p in enumerate(posts):
+        im = img_tag(p.get('image'), '', '(max-width: 760px) 100vw, %s' % ('60vw' if i == 0 else '30vw'))
+        out.append('<article class="mg-i%s">%s<div class="mg-in">%s<h3><a href="%s">%s</a></h3><p>%s</p><span class="more" aria-hidden="true">Read the story <span>&rarr;</span></span></div></article>' % (
+            ' mg-lead' if i == 0 else '', '<div class="mg-img">%s</div>' % im if im else '',
+            '<p class="card-date"><time datetime="%s">%s</time></p>' % (esc(p['date']), fmt_date(p['date'])) if p.get('date') else '',
+            esc(url(p['url'])), esc(p['title']), esc(plain(p.get('excerpt')))))
+    return '<div class="b mag">%s</div>' % ''.join(out) if out else ''
+
+def b_split(it, key, ctx):
+    """A short list of points, each with a photo (the About page's "Why YWAM Santa Cruz?")."""
+    cells = []
+    for i, x in enumerate(it.get('items') or []):
+        k = '%s.items.%d' % (key, i)
+        cells.append('<article class="pt">%s<h3%s>%s</h3><p%s>%s</p></article>' % (
+            '<div class="pt-img">%s</div>' % _card_img(x, k, '(max-width: 640px) 100vw, 25vw') if photo_ok(x.get('image')) else '',
+            E(k + '.title'), esc(x.get('title')), E(k + '.text'), esc(x.get('text'))))
+    return '<div class="b points">%s</div>' % ''.join(cells) if cells else ''
+
+NEW_BLOCKS = {'hero': b_hero, 'chapter': b_chapter, 'bento': b_bento, 'journey': b_journey, 'hscroll': b_hscroll, 'faq': b_faq,
+              'finder': b_finder, 'quiz': b_quiz, 'checklist': b_checklist, 'feature': b_feature, 'facts': b_facts, 'steps': b_steps,
+              'cta': b_cta, 'posts': b_posts, 'points': b_split}
+
 # ---------------------------------------------------------------- schools (content/schools.json)
 SCHOOLS = {'schools': []}
 def _d(v):
@@ -436,13 +674,23 @@ def video_html(it):
 # Fonts are served from this site (assets/fonts/, see assets/fonts.css): no Google Fonts request, nothing to block in the CSP.
 FONT_PRELOAD = ('assets/fonts/display.woff2', 'assets/fonts/sans.woff2')
 def nav_html(st, cls):
+    """The main menu. A folder opens a panel ("mega menu") of its links, each with an optional one-line description,
+    and, on wide screens, an optional photo and introduction that link to the folder's own page."""
     out = []
     for i, n in enumerate(st.get('nav') or []):
         if n.get('items'):
-            sub = ''.join('<a href="%s"%s>%s</a>' % (esc(url(x.get('url'))), E('settings.json|nav.%d.items.%d.label' % (i, j)), esc(x.get('label')))
-                          for j, x in enumerate(n['items']))
-            out.append('<div class="nav-folder"><button type="button" class="nav-item" aria-expanded="false"%s>%s</button><div class="nav-sub">%s</div></div>'
-                       % (E('settings.json|nav.%d.label' % i), esc(n.get('label')), sub))
+            sub = ''.join('<a href="%s"><span class="mm-l"%s>%s</span>%s</a>' % (
+                esc(url(x.get('url'))), E('settings.json|nav.%d.items.%d.label' % (i, j)), esc(x.get('label')),
+                '<span class="mm-d"%s>%s</span>' % (E('settings.json|nav.%d.items.%d.desc' % (i, j)), esc(x['desc'])) if x.get('desc') else '')
+                for j, x in enumerate(n['items']))
+            feat = ''
+            if cls == 'nav' and (n.get('intro') or photo_ok(n.get('image'))):
+                u = url(n.get('url')) or url(n['items'][0].get('url'))
+                feat = '<a class="mm-feat" href="%s" tabindex="-1">%s<span class="mm-fi"><span class="mm-fl">%s</span>%s</span></a>' % (
+                    esc(u), img_tag(n.get('image'), '', '320px'), esc(n.get('label')),
+                    '<span class="mm-fx">%s</span>' % esc(n['intro']) if n.get('intro') else '')
+            out.append('<div class="nav-folder"><button type="button" class="nav-item" aria-expanded="false"%s>%s</button><div class="nav-sub%s"><div class="mm-links">%s</div>%s</div></div>'
+                       % (E('settings.json|nav.%d.label' % i), esc(n.get('label')), ' mega' if feat else '', sub, feat))
         else:
             out.append('<a class="nav-item" href="%s"%s>%s</a>' % (esc(url(n.get('url'))), E('settings.json|nav.%d.label' % i), esc(n.get('label'))))
     return '<nav class="%s" aria-label="Main">%s</nav>' % (cls, ''.join(out))
@@ -492,6 +740,7 @@ def social_kind(u):
         if k in str(u).lower(): return k
     return ''
 
+FAQ_NOW = []
 def json_ld(st, page, canon, share):
     """Structured data: the organisation on every page, plus BlogPosting on posts, Course on school pages and a breadcrumb."""
     site = st.get('site_title') or 'YWAM Santa Cruz'
@@ -532,6 +781,8 @@ def json_ld(st, page, canon, share):
                 for se in upcoming(sc) if _d(se.get('start'))]
         if inst: co['hasCourseInstance'] = inst
         graph.append(co)
+    if FAQ_NOW:
+        graph.append({'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in FAQ_NOW]})
     return json.dumps({'@context': 'https://schema.org', '@graph': graph}, ensure_ascii=False).replace('</', '<\\/')
 
 GENERIC_LINK = {'learn more', 'read more', 'more', 'click here', 'here', 'more info', 'find out more', 'details', 'go', 'see more'}
@@ -564,6 +815,7 @@ def tidy_a11y(body):
 
 def shell(st, page, body, ctx, edit_file):
     body = tidy_a11y(body)
+    FAQ_NOW[:] = ctx.get('faq') or []
     title = page.get('title') or ''
     site = st.get('site_title') or 'YWAM Santa Cruz'
     full = page.get('seo_title') or (site if page['path'] == '/' else '%s — %s' % (title, site))
@@ -573,7 +825,7 @@ def shell(st, page, body, ctx, edit_file):
     share = photo_ok(page.get('share_image') or st.get('share_image') or st.get('logo'))
     is_home = page['path'] == '/'
     secs = page.get('sections') or [{}]
-    hero = is_home or bool(photo_ok((secs[0].get('background') or {}).get('src')))
+    hero = bool(photo_ok((secs[0].get('background') or {}).get('src'))) or any(isinstance(x, dict) and x.get('t') == 'hero' for x in secs[0].get('items') or [])
     analytics = ''
     if st.get('analytics_cloudflare_token'):
         analytics += '<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{"token": "%s"}\'></script>' % esc(re.sub(r'[^A-Za-z0-9]', '', st['analytics_cloudflare_token']))
@@ -606,6 +858,9 @@ def shell(st, page, body, ctx, edit_file):
     ctas = ''.join('<a class="cta cta-%d" href="%s"%s>%s</a>' % (i, esc(url(b.get('url'))), E('settings.json|header_buttons.%d.label' % i), esc(b.get('label')))
                    for i, b in enumerate((st.get('header_buttons') or [])[:2]) if b.get('label') and b.get('url'))
     service = esc(service_url(st))
+    hb = (st.get('header_buttons') or [{}])[0]
+    mapply = '' if not hb.get('url') or url(hb['url']) == BASE.rstrip('/') + page['path'] else \
+        '<a class="m-apply" href="%s">%s <span aria-hidden="true">&rarr;</span></a>\n' % (esc(url(hb['url'])), esc(hb.get('label')))
     preload = ''.join('<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>\n' % esc(asset(p)) for p in FONT_PRELOAD)
     og_type = 'article' if page.get('type') == 'post' else 'website'
     art = ('<meta property="article:published_time" content="%s">\n' % esc(page['date'])) if page.get('type') == 'post' and page.get('date') else ''
@@ -643,6 +898,7 @@ def shell(st, page, body, ctx, edit_file):
 <a class="brand" href="{home}" aria-label="{site} home">{logo}</a>
 {nav}
 <div class="ctas">{ctas}</div>
+<button type="button" class="search-btn" aria-label="Search this site" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button>
 <button type="button" class="menu-btn" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu"><span></span><span></span><span></span></button>
 </header>
 </div>
@@ -662,6 +918,7 @@ def shell(st, page, body, ctx, edit_file):
 {note}<p class="copy">&copy; {year} {site} · A ministry of <a href="https://ywam.org" target="_blank" rel="noopener">Youth With A Mission</a></p>
 </footer>
 <button type="button" class="to-top" aria-label="Back to top">&uarr;</button>
+{mapply}<dialog class="search" aria-label="Search this site"><form class="search-f" role="search"><label class="sr" for="q">Search</label><input id="q" type="search" placeholder="Search programs, dates, stories…" autocomplete="off" spellcheck="false" data-index="{sindex}"><button type="button" class="search-x" aria-label="Close search">&times;</button></form><p class="search-n" role="status" aria-live="polite"></p><ul class="search-r"></ul></dialog>
 <dialog class="lightbox" aria-label="Photo viewer"><button type="button" class="lb-close" aria-label="Close">&times;</button><img alt=""><p class="lb-cap"></p></dialog>
 </body>
 </html>
@@ -677,7 +934,7 @@ def shell(st, page, body, ctx, edit_file):
            logo=img_tag(logo, site + ' logo', '180px', 'logo', 'settings.json|logo', lazy=False) if logo else esc(site),
            flogo=img_tag(photo_ok(st.get('footer_logo')) or logo, site, '160px', 'flogo') if (st.get('footer_logo') or logo) else '',
            nav=nav_html(st, 'nav'), mnav=nav_html(st, 'mnav'), ctas=ctas, body=body, foot_links=foot_links, social=social, contact=contact,
-           note=note, year=TODAY.year)
+           note=note, year=TODAY.year, sindex=esc(asset('search.json')), mapply=mapply)
 
 # ---------------------------------------------------------------- page bodies
 TONES = ('sand', 'sea', 'sage', 'clay', 'dark', 'mist')
@@ -689,6 +946,8 @@ def section_html(sec, key, ctx, page_type, first=False):
     if bg.get('tone') in TONES: extra += ' tone-' + bg['tone']
     only_title = len(sec.get('items') or []) == 1 and (sec['items'][0].get('t') == 'text') and '<h1' in str(sec['items'][0].get('html'))
     if first and only_title: extra += ' sec-hero' if photo_ok(bg.get('src')) else ' sec-title'
+    if sec.get('full'):   # edge to edge (the full-screen opening)
+        return '<section class="sec-full%s" id="%s">%s</section>' % (extra, esc(sec.get('id')), render_items(sec.get('items'), key + '.items', ctx))
     if photo_ok(bg.get('src')):
         focus = bg.get('focus') or '0.5,0.5'
         try: fx, fy = [float(x) * 100 for x in focus.split(',')]
@@ -773,7 +1032,7 @@ def body_for(page, ef, ctx):
                 'thanks': cs.get('thanks') or 'Thanks for contacting us! We will get back to you soon.',
                 'fields': [{'type': 'text', 'label': 'Your Name', 'required': True}, {'type': 'email', 'label': 'Your Email', 'required': True},
                            {'type': 'textarea', 'label': 'How can we help?', 'required': True}]}
-        out.append('<section class="sec contact-strip tone-sea" aria-labelledby="cs-h"><div class="sec-in"><div class="cs-grid"><div class="cs-copy">'
+        out.append('<section class="sec contact-strip tone-sea" id="contact" aria-labelledby="cs-h"><div class="sec-in"><div class="cs-grid"><div class="cs-copy">'
                    '<p class="kicker"%s>%s</p><h2 id="cs-h"%s>%s</h2></div>%s</div></div></section>' % (
                        E('settings.json|contact_strip.heading'), esc(cs.get('heading')), E('settings.json|contact_strip.subheading'),
                        esc(cs.get('subheading') or 'Contact Us'), form_html(form, '', ctx)))
@@ -802,7 +1061,7 @@ def main():
     v = file_hash(os.path.join(ROOT, 'assets', 'site.css'), os.path.join(ROOT, 'assets', 'site.js'))
     pages_dir = os.path.join(CONTENT, 'pages')
     sitemap = []
-    siblings, auto_posts, lists = {}, [], []
+    siblings, auto_posts, lists, search = {}, [], [], []
     for f in sorted(os.listdir(pages_dir)):
         if not f.endswith('.json') or '--tag--' in f: continue
         lp = json.load(open(os.path.join(pages_dir, f), encoding='utf-8'))
@@ -836,6 +1095,9 @@ def main():
         dest = os.path.join(OUT, path.strip('/'), 'index.html')
         os.makedirs(os.path.dirname(dest), exist_ok=True)
         open(dest, 'w', encoding='utf-8').write(doc)
+        if not page.get('noindex'):
+            words = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<(script|style|form)\b.*?</\1>|<[^>]+>', ' ', body, flags=re.S))).strip()
+            search.append({'t': plain(page.get('heading') or page.get('title')), 'u': BASE.rstrip('/') + path, 'd': page.get('description') or '', 'x': words[:2000]})
         if not page.get('noindex'): sitemap.append((SITE_URL + path, str(page.get('modified') or page.get('date') or '')[:10]))
         if page['type'] == 'post' and page.get('date'): posts_feed.append(page)
     # photos: originals plus the resized copies
@@ -855,6 +1117,8 @@ def main():
         open(os.path.join(OUT, folder, 'index.html'), 'w').write(
             '<!DOCTYPE html><meta charset="utf-8"><title>Moved</title><meta name="robots" content="noindex"><link rel="canonical" href="%s">'
             '<meta http-equiv="refresh" content="0; url=%s"><a href="%s">This page has moved.</a>\n' % (esc(SITE_URL + r.get('to', '/')), esc(dst), esc(dst)))
+    # the site search (site.js loads this only when someone opens the search)
+    open(os.path.join(OUT, 'search.json'), 'w', encoding='utf-8').write(json.dumps(search, ensure_ascii=False, separators=(',', ':')))
     open(os.path.join(OUT, 'sitemap.xml'), 'w').write(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n%s</urlset>\n'
         % ''.join('<url><loc>%s</loc>%s</url>\n' % (esc(u), '<lastmod>%s</lastmod>' % esc(m) if _d(m) else '') for u, m in sitemap))

@@ -1,279 +1,121 @@
 {
  "path": "/",
- "title": "Discipleship Training School (DTS)",
- "seo_title": "Discipleship Training School (DTS) - YWAM Santa Cruz",
+ "title": "YWAM Santa Cruz",
+ "seo_title": "YWAM Santa Cruz — Know God. Make Him Known.",
  "description": "Youth With A Mission Santa Cruz is a community of Jesus followers equipping others for Discipleship, Evangelism, and Biblical Studies.",
  "type": "index",
+ "share_image": "uploads/IMG_7414.jpg",
  "sections": [
   {
-   "id": "s1",
+   "id": "top",
    "items": [
     {
-     "t": "text",
-     "html": "<h1>DISCIPLESHIP TRAINING SCHOOL</h1>"
+     "t": "hero",
+     "kicker": "YWAM Santa Cruz",
+     "title": "Know God.\nMake Him Known.",
+     "text": "Discover your purpose. Grow in your faith. Live on mission.",
+     "cue": "Scroll",
+     "cue_to": "discover",
+     "slides": [
+      {
+       "src": "uploads/IMG_7414.jpg",
+       "focus": "0.5,0.6"
+      },
+      {
+       "src": "uploads/P1060311.jpg",
+       "focus": "0.5,0.5"
+      },
+      {
+       "src": "uploads/IMG_5383-2.jpg",
+       "focus": "0.5,0.6"
+      },
+      {
+       "src": "uploads/IMG_9193.jpg",
+       "focus": "0.5,0.45"
+      }
+     ],
+     "buttons": [
+      {
+       "text": "Become a Student",
+       "url": "/apply/",
+       "style": "primary"
+      },
+      {
+       "text": "Explore DTS",
+       "url": "/dts/",
+       "style": "ghost"
+      },
+      {
+       "text": "Volunteer With Us",
+       "url": "/join-us/",
+       "style": "ghost"
+      }
+     ]
     }
    ],
-   "background": {
-    "src": "uploads/P1060311.jpg"
-   }
+   "full": true
   },
   {
-   "id": "s2",
+   "id": "discover",
    "items": [
     {
-     "t": "text",
-     "html": "<h2>DTS TRACKS</h2>"
+     "t": "chapter",
+     "n": "01",
+     "kicker": "Discover",
+     "title": "A community of Jesus followers",
+     "html": "<p>YWAM Santa Cruz is a community of Jesus followers equipping others for discipleship, evangelism, and Biblical studies.</p><p>We believe that following Jesus was never meant to be done alone. Here, you’ll step into a Christ-centered community where you can grow in your faith, discover your calling, and be equipped to impact the world.</p>"
     },
     {
-     "t": "row",
-     "cols": [
+     "t": "points",
+     "items": [
       {
-       "span": 4,
-       "items": [
-        {
-         "t": "button",
-         "text": "SUSTAINABLE LIVING",
-         "url": "/sustainable-living/",
-         "align": "center",
-         "image": "uploads/18-1.jpg"
-        }
-       ]
+       "title": "Coastal California Location",
+       "text": "Experience life and ministry in beautiful Santa Cruz while being part of a focused, missional community.",
+       "image": "uploads/IMG_5383-2.jpg",
+       "alt": "Students walking on the beach"
       },
       {
-       "span": 4,
-       "items": [
-        {
-         "t": "button",
-         "text": "PHYSICAL FITNESS",
-         "url": "/physicalfitness/",
-         "align": "center",
-         "image": "uploads/IMG_9355.jpg"
-        }
-       ]
+       "title": "Authentic Community",
+       "text": "Live, learn, and grow alongside others pursuing Jesus wholeheartedly.",
+       "image": "uploads/IMG_7973.jpg",
+       "alt": "Friends sharing a meal"
       },
       {
-       "span": 4,
-       "items": [
-        {
-         "t": "button",
-         "text": "MUSIC",
-         "url": "/music/",
-         "align": "center",
-         "image": "uploads/IMG_1736.jpg"
-        }
-       ]
-      }
-     ]
-    }
-   ],
-   "background": {
-    "src": "uploads/Untitled-design-18.png",
-    "tone": "sea"
-   }
-  },
-  {
-   "id": "s3",
-   "items": [
-    {
-     "t": "row",
-     "cols": [
-      {
-       "span": 6,
-       "items": [
-        {
-         "t": "text",
-         "html": "<h2>TOUCH BASE</h2>"
-        }
-       ]
+       "title": "Hands-On Ministry Training",
+       "text": "This isn’t just classroom learning—you’ll actively practice evangelism, outreach, and discipleship.",
+       "image": "uploads/000056140021.jpg",
+       "alt": "A team building together"
       },
       {
-       "span": 6,
-       "items": [
-        {
-         "t": "form",
-         "name": "Discipleship Training School (DTS) contact form",
-         "fields": [
-          {
-           "type": "text",
-           "label": "Name",
-           "required": true
-          },
-          {
-           "type": "email",
-           "label": "Email Address",
-           "required": true
-          },
-          {
-           "type": "textarea",
-           "label": "Message",
-           "required": true
-          }
-         ],
-         "button": "Submit",
-         "thanks": "Thanks for contacting us"
-        }
-       ]
+       "title": "Biblically Grounded",
+       "text": "Everything we do is rooted in Scripture and centered on Jesus.",
+       "image": "uploads/P1060309-1.jpg",
+       "alt": "Open Bibles in a circle"
       }
      ]
     }
    ]
   },
   {
-   "id": "s4",
+   "id": "calling",
    "items": [
     {
-     "t": "button",
-     "text": "SAVE YOUR SPOT",
-     "url": "/apply/",
-     "align": "center"
-    }
-   ]
-  },
-  {
-   "id": "s5",
-   "items": [
-    {
-     "t": "text",
-     "html": "<h2>WHAT IS A DISCIPLESHIP TRAINING SCHOOL?</h2>"
-    }
-   ]
-  },
-  {
-   "id": "s6",
-   "items": [
-    {
-     "t": "row",
-     "cols": [
+     "t": "feature",
+     "kicker": "02 · Your calling",
+     "title": "Discover your calling",
+     "image": "uploads/IMG_8853.jpg",
+     "alt": "Two surfers with their boards at sunset",
+     "focus": "0.5,0.55",
+     "html": "<p>Have you ever considered that perhaps the passions God puts inside of our hearts can be used for his glory and to further his kingdom?</p><p>Answer four quick questions and we’ll point you to the programs and ways to serve that fit your season.</p>",
+     "buttons": [
       {
-       "span": 6,
-       "items": [
-        {
-         "t": "text",
-         "html": "<h3 class=\"ta-center\">A<strong> Discipleship Training School</strong> is a</h3><h3 class=\"ta-center\"><strong>6 month</strong> intensive program designed to help you grow in your relationship with the living God, and learn how to demonstrate His love to the world.</h3><h3 class=\"ta-center\">Have you ever considered that perhaps the passions God puts inside of our hearts can be used for his glory and to further his kingdom?</h3>"
-        }
-       ]
+       "text": "Find your fit",
+       "url": "/find-your-fit/"
       },
       {
-       "span": 6,
-       "items": [
-        {
-         "t": "gallery",
-         "images": [
-          {
-           "src": "uploads/IMG_5322.jpg",
-           "alt": ""
-          },
-          {
-           "src": "uploads/IMG_7569.jpg",
-           "alt": ""
-          },
-          {
-           "src": "uploads/IMG_8504.jpg",
-           "alt": ""
-          },
-          {
-           "src": "uploads/IMG_8790.jpg",
-           "alt": ""
-          }
-         ],
-         "columns": 3
-        }
-       ]
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "s7",
-   "items": [
-    {
-     "t": "text",
-     "html": "<h2>DTS HAS TWO PHASES</h2>"
-    }
-   ]
-  },
-  {
-   "id": "s8",
-   "items": [
-    {
-     "t": "row",
-     "cols": [
-      {
-       "span": 6,
-       "items": [
-        {
-         "t": "text",
-         "html": "<h2 class=\"ta-center\">Lecture Phase</h2>"
-        },
-        {
-         "t": "text",
-         "html": "<p class=\"ta-center\">Students spend 12 weeks focused on personal growth through weekly teachings, small groups, one on one mentorship, times of worship and intercession and local outreaches. Teaching topics include; Hearing God’s Voice, Character and Nature of God, Inductive Bible Study, Spiritual Warfare and many more.</p>"
-        }
-       ]
-      },
-      {
-       "span": 6,
-       "items": [
-        {
-         "t": "text",
-         "html": "<h2 class=\"ta-center\">Outreach Phase</h2>"
-        },
-        {
-         "t": "text",
-         "html": "<p class=\"ta-center\">Jesus said “go make disciples of all nations”. Outreach is an opportunity for students to demonstrate the love of Christ in action. Students travel together in teams to a strategic location to partner with local works and impact the world with Christ’s love.</p>"
-        }
-       ]
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "s9",
-   "items": [
-    {
-     "t": "row",
-     "cols": [
-      {
-       "span": 6,
-       "items": [
-        {
-         "t": "text",
-         "html": "<h3 class=\"ta-center\">Upcoming Schools</h3>"
-        },
-        {
-         "t": "text",
-         "html": "<p class=\"ta-center\">SUMMER DTS 2027</p><p class=\"ta-center\"><strong>June 19th</strong></p>"
-        },
-        {
-         "t": "line"
-        },
-        {
-         "t": "text",
-         "html": "<h2>COST</h2>"
-        },
-        {
-         "t": "text",
-         "html": "<p>Lecture $4200<br>Outreach $2400<br>plus airfare &amp; visa to location</p><p>Join us for the Adventure DTS! It will be an unforgettable season of fun, laughter and great spiritual growth in your life!</p>"
-        },
-        {
-         "t": "button",
-         "text": "SAVE YOUR SPOT",
-         "url": "/apply/",
-         "align": "center"
-        }
-       ]
-      },
-      {
-       "span": 6,
-       "items": [
-        {
-         "t": "image",
-         "src": "uploads/IMG_5321-2.jpg",
-         "alt": "YWAM Discipleship Training School, Santa Cruz, Missionary"
-        }
-       ]
+       "text": "Talk with us",
+       "url": "#contact",
+       "style": "link"
       }
      ]
     }
@@ -283,38 +125,382 @@
    }
   },
   {
-   "id": "s10",
+   "id": "discipleship",
    "items": [
     {
-     "t": "row",
-     "cols": [
+     "t": "feature",
+     "flip": true,
+     "kicker": "03 · Discipleship",
+     "title": "Discipleship Training School",
+     "image": "uploads/IMG_7569.jpg",
+     "alt": "Students listening to a teaching in the lecture room",
+     "focus": "0.5,0.5",
+     "html": "<p>A Discipleship Training School is a 6 month intensive program designed to help you grow in your relationship with the living God, and learn how to demonstrate His love to the world.</p><p>Students spend 12 weeks focused on personal growth through weekly teachings, small groups, one on one mentorship, times of worship and intercession and local outreaches. Teaching topics include; Hearing God’s Voice, Character and Nature of God, Inductive Bible Study, Spiritual Warfare and many more.</p>",
+     "facts": [
       {
-       "span": 6,
-       "items": [
-        {
-         "t": "text",
-         "html": "<h2>A PART OF SOMETHING GREATER</h2>"
-        }
+       "label": "Length",
+       "value": "6 months"
+      },
+      {
+       "label": "Lecture phase",
+       "value": "12 weeks"
+      },
+      {
+       "label": "Upcoming",
+       "value": "Summer DTS 2027"
+      }
+     ],
+     "buttons": [
+      {
+       "text": "Explore DTS",
+       "url": "/dts/"
+      },
+      {
+       "text": "Save your spot",
+       "url": "/apply/",
+       "style": "link"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "training",
+   "items": [
+    {
+     "t": "chapter",
+     "n": "04",
+     "kicker": "Training",
+     "title": "Training for every season",
+     "html": "<p>From a weekend retreat to six months of discipleship and outreach, every program is built to help you know God and make Him known.</p>"
+    },
+    {
+     "t": "bento",
+     "items": [
+      {
+       "size": "l",
+       "kicker": "Discipleship Training School",
+       "title": "DTS",
+       "text": "6 month intensive program: 12 weeks of lecture, then outreach.",
+       "image": "uploads/P1060311.jpg",
+       "alt": "Students studying the Bible together on the grass",
+       "url": "/dts/",
+       "facts": [
+        "Lecture $4200",
+        "Outreach $2400 + airfare & visa"
        ]
       },
       {
-       "span": 6,
-       "items": [
-        {
-         "t": "button",
-         "text": "YWAM.org",
-         "url": "https://ywam.org/",
-         "align": "center"
-        }
+       "size": "w",
+       "kicker": "Biblical Core Course",
+       "title": "BCC",
+       "text": "A 12 week intense Bible school using the inductive method.",
+       "image": "uploads/P1060309-1.jpg",
+       "alt": "Open Bibles",
+       "url": "/biblecorecourse/",
+       "facts": [
+        "Sept 14 – Dec 11, 2026",
+        "Jan 5 – Mar 27, 2027"
        ]
+      },
+      {
+       "size": "s",
+       "kicker": "Ages 13–17",
+       "title": "IGNITE",
+       "text": "A two-week summer adventure in the Santa Cruz Mountains and San Francisco.",
+       "image": "uploads/IMG_4165.jpg",
+       "alt": "A group of young people smiling together",
+       "url": "/ignite/"
+      },
+      {
+       "size": "s",
+       "kicker": "All generations",
+       "title": "Legacy",
+       "text": "Be Equipped. Be Sent. Leave a Legacy.",
+       "image": "uploads/000023300041_Original.jpg",
+       "alt": "A team cheering on a hilltop",
+       "url": "/legacy/"
+      },
+      {
+       "size": "w",
+       "kicker": "Weekend student retreat",
+       "title": "APOSTELLO",
+       "text": "Inspiring the next generation to know God, make Him known, and live a life sent by Jesus.",
+       "image": "uploads/IMG_2100.jpg",
+       "alt": "Golden hills and a valley at sunset",
+       "url": "/apostello/"
+      },
+      {
+       "size": "w",
+       "tone": "sand",
+       "kicker": "Compare",
+       "title": "Every program, side by side",
+       "text": "Filter by length and focus, see dates and costs.",
+       "url": "/training/"
       }
      ]
     }
    ],
    "background": {
+    "tone": "mist"
+   }
+  },
+  {
+   "id": "serve",
+   "items": [
+    {
+     "t": "chapter",
+     "n": "05",
+     "kicker": "Serve locally",
+     "title": "The hands and feet of Jesus in Santa Cruz County",
+     "html": "<p>We are committed to serving our community with the love of Christ. You can help us be the hands and feet of Jesus in Santa Cruz County by serving on a short term team.</p>"
+    },
+    {
+     "t": "hscroll",
+     "label": "Ways to serve in Santa Cruz County",
+     "items": [
+      {
+       "kicker": "Weekly",
+       "title": "Alabaster Worship",
+       "text": "Every Monday night, 6:30 – 8:30 PM, Boulder Creek Community Church",
+       "image": "uploads/IMG_1736.jpg",
+       "alt": "A worship band playing",
+       "url": "/alabasterworship/"
+      },
+      {
+       "kicker": "Our mission",
+       "title": "End Bible Poverty Now",
+       "text": "Our mission here in Santa Cruz is to get a Bible into every house in Santa Cruz County.",
+       "image": "uploads/P1060222.jpg",
+       "alt": "Someone reading an open Bible",
+       "url": "/endbiblepovertynow/"
+      },
+      {
+       "kicker": "Outreach",
+       "title": "Food Distribution",
+       "url": "/bring-a-team/"
+      },
+      {
+       "kicker": "Outreach",
+       "title": "Ministry to the Unhoused",
+       "url": "/bring-a-team/"
+      },
+      {
+       "kicker": "Outreach",
+       "title": "Skate Outreach",
+       "url": "/bring-a-team/"
+      },
+      {
+       "kicker": "Outreach",
+       "title": "Surfers Outreach",
+       "url": "/bring-a-team/"
+      },
+      {
+       "kicker": "Outreach",
+       "title": "Bible Distribution",
+       "url": "/bring-a-team/"
+      },
+      {
+       "kicker": "Outreach",
+       "title": "Prayer Walks",
+       "url": "/bring-a-team/"
+      },
+      {
+       "kicker": "Outreach",
+       "title": "Creative Evangelism",
+       "url": "/bring-a-team/"
+      },
+      {
+       "kicker": "Outreach",
+       "title": "Farming",
+       "url": "/bring-a-team/"
+      }
+     ]
+    },
+    {
+     "t": "button",
+     "text": "Bring a team",
+     "url": "/bring-a-team/",
+     "align": "left",
+     "size": "small"
+    }
+   ],
+   "background": {
     "tone": "dark"
    }
+  },
+  {
+   "id": "global",
+   "items": [
+    {
+     "t": "feature",
+     "kicker": "06 · Global missions",
+     "title": "Go make disciples of all nations",
+     "image": "uploads/IMG_5197.jpg",
+     "alt": "A team visiting an ancient temple overseas",
+     "focus": "0.5,0.6",
+     "html": "<p>Jesus said “go make disciples of all nations”. Outreach is an opportunity for students to demonstrate the love of Christ in action. Students travel together in teams to a strategic location to partner with local works and impact the world with Christ’s love.</p><p>Legacy brings individuals and families too: four days of training in Santa Cruz, then one week overseas.</p>",
+     "buttons": [
+      {
+       "text": "DTS outreach",
+       "url": "/dts/#journey"
+      },
+      {
+       "text": "Legacy",
+       "url": "/legacy/",
+       "style": "link"
+      }
+     ]
+    },
+    {
+     "t": "stat",
+     "number": "43.8",
+     "suffix": "%",
+     "label": "OF THE WORLD IS UNREACHED"
+    }
+   ]
+  },
+  {
+   "id": "stories",
+   "items": [
+    {
+     "t": "chapter",
+     "n": "07",
+     "kicker": "Real stories",
+     "title": "In their own words",
+     "html": "<p>Stories from our community about life, faith and DTS.</p>"
+    },
+    {
+     "t": "posts",
+     "count": 3
+    },
+    {
+     "t": "button",
+     "text": "All stories",
+     "url": "/blog/",
+     "align": "left",
+     "size": "small"
+    }
+   ],
+   "background": {
+    "tone": "sea"
+   }
+  },
+  {
+   "id": "life",
+   "items": [
+    {
+     "t": "chapter",
+     "n": "08",
+     "kicker": "Life in Santa Cruz",
+     "title": "Life and ministry in beautiful Santa Cruz",
+     "html": "<p>YWAM Santa Cruz is nestled in the scenic Redwoods of California, in the Santa Cruz Mountains.</p>"
+    },
+    {
+     "t": "gallery",
+     "columns": 4,
+     "images": [
+      {
+       "src": "uploads/IMG_8905.jpg",
+       "alt": "Surfers in the waves"
+      },
+      {
+       "src": "uploads/IMG_7544.jpg",
+       "alt": "A camp among the redwoods"
+      },
+      {
+       "src": "uploads/IMG_7307.jpg",
+       "alt": "A long dinner table under string lights"
+      },
+      {
+       "src": "uploads/IMG_7456.jpg",
+       "alt": "Friends on the coast"
+      },
+      {
+       "src": "uploads/IMG_7428.jpg",
+       "alt": "Worship in the meeting room"
+      },
+      {
+       "src": "uploads/IMG_8504.jpg",
+       "alt": "A trail through the forest"
+      },
+      {
+       "src": "uploads/IMG_7344.jpg",
+       "alt": "Surfboards on a street by the ocean"
+      },
+      {
+       "src": "uploads/IMG_5382.jpg",
+       "alt": "Friends on the beach"
+      }
+     ]
+    },
+    {
+     "t": "button",
+     "text": "Life in Santa Cruz",
+     "url": "/life-in-santa-cruz/",
+     "align": "left",
+     "size": "small"
+    }
+   ]
+  },
+  {
+   "id": "next",
+   "items": [
+    {
+     "t": "chapter",
+     "n": "09",
+     "kicker": "Your next step",
+     "title": "Three simple steps"
+    },
+    {
+     "t": "steps",
+     "items": [
+      {
+       "title": "Find your fit",
+       "html": "<p>Four questions point you to the programs and ways to serve that suit your season. <a href=\"/find-your-fit/\">Start</a></p>"
+      },
+      {
+       "title": "Talk with us",
+       "html": "<p>Send us a message below, or email <a href=\"mailto:ywamsantacruz@gmail.com\">ywamsantacruz@gmail.com</a>.</p>"
+      },
+      {
+       "title": "Apply or plan your outreach",
+       "html": "<p><a href=\"/apply/\">Apply for a school</a>, or <a href=\"/outreach-inquiry/\">plan a team outreach</a>.</p>"
+      }
+     ]
+    }
+   ],
+   "background": {
+    "tone": "mist"
+   }
+  },
+  {
+   "id": "go",
+   "items": [
+    {
+     "t": "cta",
+     "title": "Live on\nmission.",
+     "text": "Apply for a school, serve with us, or help send others.",
+     "image": "uploads/IMG_9745.jpg",
+     "focus": "0.5,0.4",
+     "buttons": [
+      {
+       "text": "Apply Now",
+       "url": "/apply/"
+      },
+      {
+       "text": "Volunteer With Us",
+       "url": "/join-us/",
+       "style": "ghost"
+      },
+      {
+       "text": "Give",
+       "url": "/donate/",
+       "style": "ghost"
+      }
+     ]
+    }
+   ]
   }
- ],
- "source": "https://ywamsantacruz.com/"
+ ]
 }

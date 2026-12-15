@@ -2,49 +2,281 @@
  "path": "/training/",
  "title": "Training",
  "seo_title": "Training - YWAM Santa Cruz",
- "description": "",
+ "description": "Discipleship Training School, Biblical Core Course, IGNITE, Legacy and APOSTELLO at YWAM Santa Cruz: compare lengths, dates and costs.",
  "type": "index",
  "contact_strip": false,
  "sections": [
   {
-   "id": "s1",
+   "id": "top",
    "items": [
     {
-     "t": "text",
-     "html": "<h1>TRAINING</h1>"
+     "t": "hero",
+     "short": true,
+     "kicker": "Training & DTS",
+     "title": "Training",
+     "text": "Grow in your relationship with the living God, and learn how to demonstrate His love to the world.",
+     "cue": "Explore",
+     "cue_to": "programs",
+     "slides": [
+      {
+       "src": "uploads/000056140021.jpg"
+      },
+      {
+       "src": "uploads/IMG_7569.jpg",
+       "focus": "0.5,0.4"
+      }
+     ],
+     "buttons": [
+      {
+       "text": "Find your fit",
+       "url": "/find-your-fit/"
+      },
+      {
+       "text": "How to apply",
+       "url": "/apply/",
+       "style": "ghost"
+      }
+     ]
     }
    ],
-   "background": {
-    "src": "uploads/000056140021.jpg"
-   }
+   "full": true
   },
   {
-   "id": "s2",
+   "id": "programs",
    "items": [
     {
-     "t": "button",
-     "text": "DISCIPLESHIP TRAINING SCHOOL",
-     "url": "/",
-     "align": "left",
-     "image": "uploads/17-2.jpg"
+     "t": "chapter",
+     "n": "",
+     "kicker": "Program explorer",
+     "title": "Find your program",
+     "html": "<p>Filter by length and focus. Dates and costs are as published by each program; contact us to confirm before you book travel.</p>"
+    },
+    {
+     "t": "finder",
+     "filters": [
+      {
+       "key": "length",
+       "label": "Length",
+       "options": [
+        "A weekend",
+        "2 weeks",
+        "12 weeks",
+        "6 months"
+       ]
+      },
+      {
+       "key": "focus",
+       "label": "Focus",
+       "options": [
+        "Discipleship",
+        "Bible study",
+        "Outreach",
+        "Ages 13–17",
+        "Families"
+       ]
+      }
+     ],
+     "items": [
+      {
+       "title": "Discipleship Training School",
+       "kicker": "DTS · 6 months",
+       "text": "A 6 month intensive program designed to help you grow in your relationship with the living God, and learn how to demonstrate His love to the world.",
+       "image": "uploads/P1060311.jpg",
+       "alt": "Students studying the Bible together",
+       "url": "/dts/",
+       "facts": [
+        "12-week lecture phase, then outreach",
+        "Lecture $4200 · Outreach $2400 plus airfare & visa",
+        "Summer DTS 2027: June 19th"
+       ],
+       "tags": {
+        "length": [
+         "6 months"
+        ],
+        "focus": [
+         "Discipleship",
+         "Outreach"
+        ]
+       }
+      },
+      {
+       "title": "Biblical Core Course",
+       "kicker": "BCC · 12 weeks",
+       "text": "A 12 week intense Bible school, which utilizes the 3 step inductive method of “observation”, “interpretation”, and “application”.",
+       "image": "uploads/P1060309-1.jpg",
+       "alt": "Open Bibles",
+       "url": "/biblecorecourse/",
+       "facts": [
+        "September 14th – December 11th, 2026",
+        "January 5th – March 27th 2027",
+        "Lecture $4200"
+       ],
+       "tags": {
+        "length": [
+         "12 weeks"
+        ],
+        "focus": [
+         "Bible study"
+        ]
+       }
+      },
+      {
+       "title": "IGNITE",
+       "kicker": "Ages 13–17 · two weeks",
+       "text": "Explore the beauty of the Santa Cruz Mountains, take on epic challenges, then bring God’s love to San Francisco in real, hands-on ways.",
+       "image": "uploads/IMG_4165.jpg",
+       "alt": "A group of young people smiling together",
+       "url": "/ignite/",
+       "facts": [
+        "July 11-23rd 2027",
+        "$1,000 per person",
+        "Registration deadline: June 27th"
+       ],
+       "tags": {
+        "length": [
+         "2 weeks"
+        ],
+        "focus": [
+         "Ages 13–17",
+         "Outreach"
+        ]
+       }
+      },
+      {
+       "title": "Legacy",
+       "kicker": "All generations · 2 weeks",
+       "text": "A 2-week summer experience of training, community, and fulfilling the Great Commission. Open to individuals, friends, and families.",
+       "image": "uploads/000023300041_Original.jpg",
+       "alt": "A team cheering on a hilltop",
+       "url": "/legacy/",
+       "facts": [
+        "July 11th-23rd, 2027",
+        "Four days of training in Santa Cruz, then one week overseas",
+        "Individual Registration: $1,250 + Airfare"
+       ],
+       "tags": {
+        "length": [
+         "2 weeks"
+        ],
+        "focus": [
+         "Families",
+         "Outreach"
+        ]
+       }
+      },
+      {
+       "title": "APOSTELLO",
+       "kicker": "Weekend student retreat",
+       "text": "Students gather to encounter Jesus, build lasting community, and discover what it means to live sent.",
+       "image": "uploads/IMG_2100.jpg",
+       "alt": "Golden hills at sunset",
+       "url": "/apostello/",
+       "facts": [
+        "NOVEMBER 13-15",
+        "$285/ camper, $250 before August 31st",
+        "Deadline: OCTOBER 15TH"
+       ],
+       "tags": {
+        "length": [
+         "A weekend"
+        ],
+        "focus": [
+         "Discipleship"
+        ]
+       }
+      },
+      {
+       "title": "Sustainable Living",
+       "kicker": "DTS track",
+       "text": "Our Sustainable Living Track is designed to equip students with practical skills for simple, intentional, and sustainable living.",
+       "image": "uploads/18-1.jpg",
+       "alt": "A cow in a green field",
+       "url": "/sustainable-living/",
+       "tags": {
+        "length": [
+         "6 months"
+        ],
+        "focus": [
+         "Discipleship"
+        ]
+       }
+      },
+      {
+       "title": "Physical Fitness",
+       "kicker": "DTS track",
+       "text": "Our Physical Fitness Track is designed to help students grow in strength, discipline, endurance, and stewardship of their bodies.",
+       "image": "uploads/IMG_9355.jpg",
+       "alt": "Playing soccer",
+       "url": "/physicalfitness/",
+       "tags": {
+        "length": [
+         "6 months"
+        ],
+        "focus": [
+         "Discipleship"
+        ]
+       }
+      },
+      {
+       "title": "Music",
+       "kicker": "DTS track",
+       "text": "Our Music Track is designed to help students grow both musically and spiritually as they develop a deeper understanding of worship, creativity, and servant-hearted leadership.",
+       "image": "uploads/IMG_1736.jpg",
+       "alt": "A band playing",
+       "url": "/music/",
+       "tags": {
+        "length": [
+         "6 months"
+        ],
+        "focus": [
+         "Discipleship"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dates",
+   "items": [
+    {
+     "t": "chapter",
+     "n": "",
+     "kicker": "Key dates",
+     "title": "Coming up"
+    },
+    {
+     "t": "facts",
+     "items": [
+      {
+       "label": "Summer DTS 2027",
+       "value": "June 19th"
+      },
+      {
+       "label": "BCC",
+       "value": "Jan 5 – Mar 27, 2027"
+      },
+      {
+       "label": "IGNITE",
+       "value": "July 11–23, 2027"
+      },
+      {
+       "label": "Legacy",
+       "value": "July 11–23, 2027"
+      }
+     ]
     },
     {
      "t": "button",
-     "text": "BIBLE CORE COURSE",
-     "url": "/biblecorecourse/",
+     "text": "Apply",
+     "url": "/apply/",
      "align": "left",
-     "image": "uploads/P1060222.jpg"
-    },
-    {
-     "t": "button",
-     "text": "IGNITE",
-     "url": "/ignite/",
-     "align": "left",
-     "image": "uploads/IMG_4165.jpg"
+     "size": "small"
     }
    ],
    "background": {
-    "tone": "sage"
+    "tone": "mist"
    }
   }
  ],

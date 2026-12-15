@@ -10,61 +10,131 @@
  "theme_color": "#1f3b2d",
  "nav": [
   {
-   "label": "Training",
+   "label": "Discover",
+   "url": "/ywam-santa-cruz/",
+   "image": "uploads/IMG_7414.jpg",
+   "intro": "A community of Jesus followers equipping others for discipleship, evangelism, and Biblical studies.",
    "items": [
     {
-     "label": "Training",
-     "url": "/training/"
+     "label": "About Us",
+     "url": "/ywam-santa-cruz/",
+     "desc": "Who we are and why Santa Cruz"
     },
     {
-     "label": "Discipleship Training School (DTS)",
-     "url": "/"
+     "label": "Life in Santa Cruz",
+     "url": "/life-in-santa-cruz/",
+     "desc": "Coast, mountains and community"
     },
     {
-     "label": "Biblical Core Course (BCC)",
-     "url": "/biblecorecourse/"
+     "label": "Find Your Fit",
+     "url": "/find-your-fit/",
+     "desc": "Four questions to find a program"
     },
     {
-     "label": "APOSTELLO",
-     "url": "/apostello/"
+     "label": "Beliefs & Values",
+     "url": "/beliefs-and-values/",
+     "desc": "YWAM’s purpose, beliefs and values"
     },
     {
-     "label": "Legacy",
-     "url": "/legacy/"
+     "label": "Gallery",
+     "url": "/gallery/",
+     "desc": "Photos from our community"
+    }
+   ]
+  },
+  {
+   "label": "Training & DTS",
+   "url": "/training/",
+   "image": "uploads/P1060311.jpg",
+   "intro": "Grow in your relationship with the living God, and learn how to demonstrate His love to the world.",
+   "items": [
+    {
+     "label": "Discipleship Training School",
+     "url": "/dts/",
+     "desc": "6 months · lecture and outreach"
+    },
+    {
+     "label": "Biblical Core Course",
+     "url": "/biblecorecourse/",
+     "desc": "12 weeks · inductive Bible study"
     },
     {
      "label": "IGNITE",
-     "url": "/ignite/"
+     "url": "/ignite/",
+     "desc": "Ages 13–17 · two weeks in summer"
+    },
+    {
+     "label": "Legacy",
+     "url": "/legacy/",
+     "desc": "2 weeks · all generations"
+    },
+    {
+     "label": "APOSTELLO",
+     "url": "/apostello/",
+     "desc": "A weekend student retreat"
+    },
+    {
+     "label": "Compare all training",
+     "url": "/training/",
+     "desc": "Every program side by side"
+    },
+    {
+     "label": "How to apply",
+     "url": "/apply/",
+     "desc": "Steps, checklist and the application"
     }
    ]
   },
   {
-   "label": "Join Us",
+   "label": "Volunteer",
+   "url": "/join-us/",
+   "image": "uploads/IMG_9355.jpg",
+   "intro": "You can help us be the hands and feet of Jesus in Santa Cruz County.",
    "items": [
     {
-     "label": "Join Us",
-     "url": "/join-us/"
+     "label": "Find your place to serve",
+     "url": "/join-us/",
+     "desc": "Every way to serve with us"
     },
     {
-     "label": "Alabaster Worship",
-     "url": "/alabasterworship/"
+     "label": "Bring a Team",
+     "url": "/bring-a-team/",
+     "desc": "Week, weekend and YWAM team outreaches"
     },
     {
-     "label": "Staff Opportunities",
-     "url": "/staff-opportunities/"
+     "label": "Join Staff",
+     "url": "/staff-opportunities/",
+     "desc": "Serve with us in full-time ministry"
     },
     {
-     "label": "Bible School Staff Gathering",
-     "url": "/bible-school-staff-gathering/"
+     "label": "Outreach Inquiry",
+     "url": "/outreach-inquiry/",
+     "desc": "Plan your team’s outreach"
     }
    ]
   },
   {
-   "label": "About Us",
-   "url": "/ywam-santa-cruz/"
+   "label": "Ministries",
+   "items": [
+    {
+     "label": "Alabaster Worship",
+     "url": "/alabasterworship/",
+     "desc": "Every Monday night, 6:30–8:30 PM"
+    },
+    {
+     "label": "End Bible Poverty Now",
+     "url": "/endbiblepovertynow/",
+     "desc": "A Bible in every house in Santa Cruz County"
+    },
+    {
+     "label": "Acts 2:42 Gathering",
+     "url": "/bible-school-staff-gathering/",
+     "desc": "For everyone working in Bible ministry"
+    }
+   ]
   },
   {
-   "label": "Blogs",
+   "label": "Stories",
    "url": "/blog/"
   }
  ],
@@ -108,6 +178,14 @@
    "url": "/donate/"
   },
   {
+   "label": "Find Your Fit",
+   "url": "/find-your-fit/"
+  },
+  {
+   "label": "Life in Santa Cruz",
+   "url": "/life-in-santa-cruz/"
+  },
+  {
    "label": "Beliefs and Values",
    "url": "/beliefs-and-values/"
   },
@@ -130,7 +208,7 @@
  "not_found_links": [
   {
    "label": "Discipleship Training School",
-   "url": "/"
+   "url": "/dts/"
   },
   {
    "label": "Training",

@@ -260,4 +260,190 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll);
   frame();
+  // ================================================================ 2026 redesign
+  var fine = window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  // ---- opening photos: cross-fade every 6 s; a pause button (WCAG 2.2.2); no movement for people who ask for less
+  each('.hero', function (h) {
+    var slides = h.querySelectorAll('.hero-slide'), pause = h.querySelector('.hero-pause'), i = 0, timer = null;
+    if (slides.length < 2) return;
+    var next = function () {
+      slides[i].classList.remove('on'); i = (i + 1) % slides.length;
+      var img = slides[i].querySelector('img'); if (img && img.loading === 'lazy') img.loading = 'eager';
+      slides[i].classList.add('on');
+    };
+    var play = function (on) { clearInterval(timer); timer = on ? setInterval(next, 6000) : null; if (pause) pause.setAttribute('aria-pressed', on ? 'false' : 'true'); if (pause) pause.querySelector('.sr').textContent = on ? 'Pause the photos' : 'Play the photos'; };
+    if (pause) { pause.hidden = false; pause.addEventListener('click', function () { play(!timer); }); }
+    // the next photo starts loading once the page has settled
+    window.addEventListener('load', function () { var im = slides[1].querySelector('img'); if (im) im.loading = 'eager'; });
+    play(!reduce);
+    document.addEventListener('visibilitychange', function () { if (document.hidden) clearInterval(timer); else if (pause && pause.getAttribute('aria-pressed') === 'false' && !reduce) play(true); });
+  });
+
+  // ---- journey: the step being read lights up, its photo shows, and the line fills in
+  each('.journey', function (j) {
+    var steps = j.querySelectorAll('.jr-step'), pics = j.querySelectorAll('.jr-pic'), list = j.querySelector('.jr-steps');
+    var set = function (n) {
+      Array.prototype.forEach.call(steps, function (s, k) { s.classList.toggle('on', k === n); s.classList.toggle('past', k < n); });
+      Array.prototype.forEach.call(pics, function (p, k) { p.classList.toggle('on', k === n); });
+    };
+    var upd = function () {
+      var vh = window.innerHeight, mid = vh * 0.45, n = 0;
+      Array.prototype.forEach.call(steps, function (s, k) { if (s.getBoundingClientRect().top < mid) n = k; });
+      var r = list.getBoundingClientRect();
+      list.style.setProperty('--jp', Math.max(0, Math.min(1, (mid - r.top) / r.height)).toFixed(3));
+      set(n);
+    };
+    window.addEventListener('scroll', function () { requestAnimationFrame(upd); }, { passive: true });
+    upd();
+  });
+
+  // ---- sideways scrollers: arrow buttons on wide screens
+  each('.hs', function (h) {
+    var t = h.querySelector('.hs-track'), c = h.querySelector('.hs-ctl'); if (!t || !c) return;
+    var prev = c.querySelector('.hs-prev'), nxt = c.querySelector('.hs-next');
+    var upd = function () { prev.disabled = t.scrollLeft < 4; nxt.disabled = t.scrollLeft + t.clientWidth > t.scrollWidth - 4; c.hidden = t.scrollWidth <= t.clientWidth + 4; };
+    var go = function (d) { t.scrollBy({ left: d * t.clientWidth * 0.8, behavior: reduce ? 'auto' : 'smooth' }); };
+    prev.addEventListener('click', function () { go(-1); }); nxt.addEventListener('click', function () { go(1); });
+    t.addEventListener('scroll', upd, { passive: true }); window.addEventListener('resize', upd); upd();
+  });
+
+  // ---- finder: filter buttons (one choice per group; "All" clears the group)
+  each('.finder', function (f) {
+    var box = f.querySelector('.fd-filters'), cards = f.querySelectorAll('.fd-card'), count = f.querySelector('.fd-count'), empty = f.querySelector('.fd-empty');
+    if (!box) return;
+    box.hidden = false;
+    var chosen = {};
+    var apply = function () {
+      var n = 0;
+      Array.prototype.forEach.call(cards, function (c) {
+        var tags = {}; try { tags = JSON.parse(c.getAttribute('data-tags') || '{}'); } catch (x) {}
+        var ok = Object.keys(chosen).every(function (k) { return !chosen[k] || (tags[k] || []).indexOf(chosen[k]) > -1; });
+        c.classList.toggle('out', !ok); if (ok) n++;
+      });
+      count.textContent = Object.keys(chosen).some(function (k) { return chosen[k]; }) ? 'Showing ' + n + ' of ' + cards.length : '';
+      empty.hidden = n > 0;
+    };
+    box.addEventListener('click', function (e) {
+      var b = e.target.closest('.chipbtn'); if (!b) return;
+      var k = b.getAttribute('data-k'); chosen[k] = b.getAttribute('data-v');
+      each('.chipbtn[data-k="' + k + '"]', function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }, box);
+      apply(); track('finder_filter', { filter: k, value: chosen[k] || 'all' });
+    });
+  });
+
+  // ---- "Find your fit": each answer adds a point to some results; the best matches show, best first
+  each('.quiz', function (q) {
+    var form = q.querySelector('.qz-form'), out = q.querySelector('.qz-out'), rs = q.querySelector('.qz-rs'), h = q.querySelector('.qz-h');
+    if (!form) return;
+    form.hidden = false; out.hidden = true;
+    var all = Array.prototype.slice.call(rs.children), allHead = h.textContent;
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var score = {}, answered = 0;
+      each('input[type=radio]:checked', function (r) { answered++; r.value.split(' ').forEach(function (id) { if (id) score[id] = (score[id] || 0) + 1; }); }, form);
+      if (!answered) { h.textContent = 'Choose at least one answer, then try again.'; out.hidden = false; q.classList.add('done'); all.forEach(function (r) { r.classList.remove('hit', 'best'); }); out.focus(); return; }
+      var ranked = all.slice().sort(function (a, b) { return (score[b.getAttribute('data-id')] || 0) - (score[a.getAttribute('data-id')] || 0); });
+      var top = score[ranked[0].getAttribute('data-id')] || 0;
+      ranked.forEach(function (r, k) { var s = score[r.getAttribute('data-id')] || 0; r.classList.toggle('hit', s > 0 && (k < 3 || s === top)); r.classList.toggle('best', k === 0 && s > 0); rs.appendChild(r); });
+      var hits = rs.querySelectorAll('.hit').length;
+      h.textContent = hits ? (hits === 1 ? 'Your match' : 'Your top ' + hits + ' matches') : 'Nothing stood out. Here is everything we offer.';
+      if (!hits) q.classList.remove('done'); else q.classList.add('done');
+      out.hidden = false; out.focus({ preventScroll: true }); out.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+      track('quiz_result', { result: hits ? ranked[0].getAttribute('data-id') : 'none' });
+    });
+    form.addEventListener('reset', function () { q.classList.remove('done'); out.hidden = true; h.textContent = allHead; all.forEach(function (r) { r.classList.remove('hit', 'best'); rs.appendChild(r); }); });
+  });
+
+  // ---- checklists remembered in this browser only
+  each('.checklist[data-ck]', function (c) {
+    var keyName = 'ywamsc-ck-' + c.getAttribute('data-ck'), boxes = c.querySelectorAll('input[type=checkbox]'), cnt = c.querySelector('.ck-count'), saved = {};
+    try { saved = JSON.parse(localStorage.getItem(keyName) || '{}'); } catch (x) {}
+    var upd = function () {
+      var n = 0; Array.prototype.forEach.call(boxes, function (b) { if (b.checked) n++; });
+      c.style.setProperty('--ckp', (n / boxes.length).toFixed(3)); cnt.textContent = n + ' of ' + boxes.length + ' done';
+    };
+    Array.prototype.forEach.call(boxes, function (b) {
+      b.checked = !!saved[b.getAttribute('data-n')];
+      b.addEventListener('change', function () { saved[b.getAttribute('data-n')] = b.checked ? 1 : 0; try { localStorage.setItem(keyName, JSON.stringify(saved)); } catch (x) {} upd(); });
+    });
+    upd();
+  });
+
+  // ---- site search: the index (search.json) loads the first time the search opens
+  var sd = document.querySelector('dialog.search'), sBtn = document.querySelector('.search-btn');
+  if (sd && sd.showModal && sBtn) {
+    var sIn = sd.querySelector('input'), sList = sd.querySelector('.search-r'), sN = sd.querySelector('.search-n'), idx = null, sOpener = null;
+    var escH = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+    var run = function () {
+      var q = sIn.value.trim().toLowerCase(); sList.textContent = '';
+      if (!idx || q.length < 2) { sN.textContent = q.length ? '' : 'Try “DTS”, “outreach”, “cost” or “Monday”.'; return; }
+      var words = q.split(/\s+/), hits = [];
+      idx.forEach(function (p) {
+        var hay = (p.t + ' ' + p.d + ' ' + p.x).toLowerCase(), s = 0;
+        if (!words.every(function (w) { return hay.indexOf(w) > -1; })) return;
+        words.forEach(function (w) { if (p.t.toLowerCase().indexOf(w) > -1) s += 5; if (p.d.toLowerCase().indexOf(w) > -1) s += 2; s += 1; });
+        hits.push([s, p]);
+      });
+      hits.sort(function (a, b) { return b[0] - a[0]; });
+      sN.textContent = hits.length ? hits.length + (hits.length === 1 ? ' page' : ' pages') : 'No pages match “' + sIn.value.trim() + '”.';
+      hits.slice(0, 12).forEach(function (hit) {
+        var p = hit[1], low = p.x.toLowerCase(), at = Math.max(0, low.indexOf(words[0]) - 60), snip = (at ? '…' : '') + p.x.slice(at, at + 150) + '…';
+        var re = new RegExp('(' + words.map(function (w) { return w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }).join('|') + ')', 'gi');
+        var li = document.createElement('li');
+        li.innerHTML = '<a href="' + escH(p.u) + '"><b>' + escH(p.t) + '</b><span>' + escH(snip).replace(re, '<mark>$1</mark>') + '</span></a>';
+        sList.appendChild(li);
+      });
+    };
+    var openS = function () {
+      sOpener = document.activeElement; sd.showModal(); sIn.focus(); run();
+      if (!idx) fetch(sIn.getAttribute('data-index')).then(function (r) { return r.json(); }).then(function (d) { idx = d; run(); }).catch(function () { sN.textContent = 'Search isn’t available right now.'; });
+    };
+    sBtn.addEventListener('click', openS);
+    sIn.addEventListener('input', run);
+    sd.querySelector('.search-x').addEventListener('click', function () { sd.close(); });
+    sd.addEventListener('click', function (e) { if (e.target === sd) sd.close(); });
+    sd.addEventListener('close', function () { if (sOpener && sOpener.focus) sOpener.focus(); });
+    sd.querySelector('form').addEventListener('submit', function (e) { e.preventDefault(); var a = sList.querySelector('a'); if (a) location.href = a.href; });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === '/' && !sd.open && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) && !document.activeElement.isContentEditable) { e.preventDefault(); openS(); }
+    });
+  }
+
+  // ---- the phone Apply button steps aside near the end of the page and while a form is being filled in
+  var mApply = document.querySelector('.m-apply'), foot = document.querySelector('.foot');
+  if (mApply) {
+    var away = { foot: false, form: false };
+    var updA = function () { mApply.classList.toggle('away', away.foot || away.form); };
+    if (foot && 'IntersectionObserver' in window) new IntersectionObserver(function (es) { away.foot = es[0].isIntersecting; updA(); }).observe(foot);
+    document.addEventListener('focusin', function (e) { away.form = !!(e.target.closest && e.target.closest('form')); updA(); });
+  }
+
+  // ---- buttons drawn a little toward the pointer, cards that lean (mouse and trackpad only; never with reduced motion)
+  if (fine && !reduce && !editing) {
+    body.classList.add('has-tilt');
+    each('.hero .btn, .ctab .btn, .cta', function (b) {
+      b.addEventListener('mousemove', function (e) { var r = b.getBoundingClientRect(); b.style.transform = 'translate(' + ((e.clientX - r.left - r.width / 2) * 0.18).toFixed(1) + 'px,' + ((e.clientY - r.top - r.height / 2) * 0.25).toFixed(1) + 'px)'; });
+      b.addEventListener('mouseleave', function () { b.style.transform = ''; });
+    });
+    each('.tilt', function (c) {
+      c.addEventListener('mousemove', function (e) { var r = c.getBoundingClientRect(); c.style.setProperty('--ry', ((e.clientX - r.left) / r.width - 0.5) * 5 + 'deg'); c.style.setProperty('--rx', (0.5 - (e.clientY - r.top) / r.height) * 5 + 'deg'); c.style.setProperty('--ty', '-3px'); });
+      c.addEventListener('mouseleave', function () { c.style.setProperty('--ry', '0deg'); c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ty', '0'); });
+    });
+  }
+  if (anim) each('.chap, .bento, .feature, .journey, .hs, .faq, .finder, .quiz, .stepsb, .ctab, .mag, .points, .facts', function (el) {
+    if (!el.classList.contains('rv')) { el.classList.add('rv'); io.observe(el); }
+  });
+
+  // ---- privacy-friendly counts of the clicks that matter (only if the site owner has turned Google Analytics on in Settings;
+  // nothing personal is sent: the event name, the page and the link)
+  function track(name, data) { if (typeof window.gtag === 'function') try { window.gtag('event', name, data || {}); } catch (x) {} }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
+    var h = a.getAttribute('href') || '';
+    if (/\/apply\/|application\/?$/.test(h)) track('apply_click', { link: h, from: location.pathname });
+    else if (/clickandpledge|\/give|\/donate\//.test(h)) track('give_click', { link: h, from: location.pathname });
+    else if (/join-us|bring-a-team|staff-opportunities|outreach-inquiry/.test(h)) track('volunteer_click', { link: h, from: location.pathname });
+  });
+  document.addEventListener('submit', function (e) { var f = e.target; if (f.getAttribute && f.getAttribute('data-form')) track('form_submit', { form: f.getAttribute('data-form') }); }, true);
 })();

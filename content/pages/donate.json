@@ -10,7 +10,7 @@
    "items": [
     {
      "t": "text",
-     "html": "<h1 class=\"ta-center\">DONATE</h1>"
+     "html": "<h1>DONATE</h1><p>Help send students to the nations and serve Santa Cruz County.</p>"
     }
    ],
    "background": {
@@ -18,19 +18,67 @@
    }
   },
   {
-   "id": "s2",
+   "id": "give",
    "items": [
     {
-     "t": "text",
-     "html": "<p class=\"ta-center\">We are partnered with YWAM San Francisco, and process finance through them.</p><p class=\"ta-center\">For giving to <strong>YWAM Santa Cruz</strong>, please specify in the <em><strong>“comment”</strong></em> section on the giving site</p>"
-    },
-    {
-     "t": "button",
-     "text": "Give",
-     "url": "https://www.ywamsanfrancisco.org/give",
-     "align": "center"
+     "t": "feature",
+     "kicker": "Give",
+     "title": "How to give",
+     "image": "uploads/IMG_5317-2-1.jpg",
+     "alt": "Children at a table during an outreach",
+     "focus": "0.5,0.5",
+     "html": "<p>We are partnered with YWAM San Francisco, and process finance through them. For giving to YWAM Santa Cruz , please specify in the “comment” section on the giving site</p><p>Giving happens on the secure giving site; this website never asks for card details.</p>",
+     "buttons": [
+      {
+       "text": "Give",
+       "url": "https://www.ywamsanfrancisco.org/give"
+      }
+     ]
     }
    ]
+  },
+  {
+   "id": "other",
+   "items": [
+    {
+     "t": "chapter",
+     "n": "",
+     "kicker": "Other ways to help",
+     "title": "Pray, serve, go"
+    },
+    {
+     "t": "bento",
+     "items": [
+      {
+       "size": "w",
+       "kicker": "Volunteer",
+       "title": "Find your place to serve",
+       "image": "uploads/IMG_9193.jpg",
+       "alt": "A team gathered together",
+       "url": "/join-us/"
+      },
+      {
+       "size": "s",
+       "kicker": "Bring a team",
+       "title": "Outreach in Santa Cruz",
+       "image": "uploads/IMG_7344.jpg",
+       "alt": "Surfboards on a street by the ocean",
+       "url": "/bring-a-team/"
+      },
+      {
+       "size": "s",
+       "tone": "sand",
+       "kicker": "Our mission",
+       "title": "End Bible Poverty Now",
+       "text": "Our mission here in Santa Cruz is to get a Bible into every house in Santa Cruz County.",
+       "url": "/endbiblepovertynow/"
+      }
+     ]
+    }
+   ],
+   "background": {
+    "tone": "mist"
+   }
   }
  ],
  "source": "https://ywamsantacruz.com/donate/"

@@ -2,64 +2,281 @@
  "path": "/join-us/",
  "title": "Join Us",
  "seo_title": "Join Us - YWAM Santa Cruz",
- "description": "",
+ "description": "Serve with YWAM Santa Cruz: weekly worship, team outreaches in Santa Cruz County, joining staff, and ending Bible poverty.",
  "type": "index",
  "contact_strip": false,
  "sections": [
   {
-   "id": "s1",
+   "id": "top",
    "items": [
     {
-     "t": "text",
-     "html": "<h1>JOIN US</h1>"
+     "t": "hero",
+     "short": true,
+     "kicker": "Volunteer",
+     "title": "Join Us",
+     "text": "You can help us be the hands and feet of Jesus in Santa Cruz County.",
+     "cue": "Find your place",
+     "cue_to": "serve",
+     "slides": [
+      {
+       "src": "uploads/IMG_9193.jpg",
+       "focus": "0.5,0.45"
+      }
+     ],
+     "buttons": [
+      {
+       "text": "Find your place",
+       "url": "#serve"
+      },
+      {
+       "text": "Plan an outreach",
+       "url": "/outreach-inquiry/",
+       "style": "ghost"
+      }
+     ]
+    }
+   ],
+   "full": true
+  },
+  {
+   "id": "serve",
+   "items": [
+    {
+     "t": "chapter",
+     "n": "",
+     "kicker": "Find your place to serve",
+     "title": "Every way to serve with us",
+     "html": "<p>Choose how much time you have and who is coming.</p>"
+    },
+    {
+     "t": "finder",
+     "filters": [
+      {
+       "key": "time",
+       "label": "Time",
+       "options": [
+        "One evening a week",
+        "A weekend",
+        "A week",
+        "Full time"
+       ]
+      },
+      {
+       "key": "who",
+       "label": "Who",
+       "options": [
+        "Just me",
+        "A team or group"
+       ]
+      }
+     ],
+     "items": [
+      {
+       "title": "Alabaster Worship",
+       "kicker": "Every Monday night",
+       "text": "Worship with us, 6:30 – 8:30 PM at Boulder Creek Community Church.",
+       "image": "uploads/IMG_1736.jpg",
+       "alt": "A worship band playing",
+       "url": "/alabasterworship/",
+       "more": "Worship with us",
+       "tags": {
+        "time": [
+         "One evening a week"
+        ],
+        "who": [
+         "Just me"
+        ]
+       }
+      },
+      {
+       "title": "1 Week Outreach",
+       "kicker": "Bring a team",
+       "text": "Monday afternoon – Sunday morning. $375 per participant. Includes housing, food, transportation, ministry supplies.",
+       "image": "uploads/IMG_9193.jpg",
+       "alt": "A team gathered together",
+       "url": "/bring-a-team/",
+       "more": "Plan your outreach",
+       "tags": {
+        "time": [
+         "A week"
+        ],
+        "who": [
+         "A team or group"
+        ]
+       }
+      },
+      {
+       "title": "Weekend Outreach",
+       "kicker": "Bring a team",
+       "text": "Friday afternoon-Sunday morning. $150 per participant. Includes housing, food, transportation, ministry supplies.",
+       "image": "uploads/IMG_7344.jpg",
+       "alt": "Surfboards on a street by the ocean",
+       "url": "/bring-a-team/",
+       "more": "Plan your outreach",
+       "tags": {
+        "time": [
+         "A weekend"
+        ],
+        "who": [
+         "A team or group"
+        ]
+       }
+      },
+      {
+       "title": "YWAM Outreach Teams",
+       "kicker": "For YWAM teams",
+       "text": "$25 per participant per day. Includes housing, food, transportation & ministry supplies.",
+       "image": "uploads/IMG_5383-2.jpg",
+       "alt": "A team on the beach",
+       "url": "/bring-a-team/",
+       "more": "Plan your outreach",
+       "tags": {
+        "time": [
+         "A weekend",
+         "A week"
+        ],
+        "who": [
+         "A team or group"
+        ]
+       }
+      },
+      {
+       "title": "Join Staff",
+       "kicker": "Full-time ministry",
+       "text": "YWAM Santa Cruz is in a pioneering season. We are in need of staff for operations, communications, school staff and community impact.",
+       "image": "uploads/IMG_9745.jpg",
+       "alt": "The staff team together",
+       "url": "/staff-opportunities/",
+       "more": "Join staff",
+       "tags": {
+        "time": [
+         "Full time"
+        ],
+        "who": [
+         "Just me"
+        ]
+       }
+      },
+      {
+       "title": "End Bible Poverty Now",
+       "kicker": "Our mission",
+       "text": "Our mission here in Santa Cruz is to get a Bible into every house in Santa Cruz County.",
+       "image": "uploads/P1060222.jpg",
+       "alt": "Someone reading an open Bible",
+       "url": "/endbiblepovertynow/",
+       "tags": {}
+      },
+      {
+       "title": "Acts 2:42 Gathering",
+       "kicker": "A weekend for Bible ministry workers",
+       "text": "For anyone engaged in Bible ministry of any kind within YWAM and the University of the Nations: a weekend of fellowship and networking.",
+       "image": "uploads/BibleStaff.jpeg",
+       "alt": "Leaders at the Acts 2:42 Gathering",
+       "url": "/bible-school-staff-gathering/",
+       "tags": {
+        "time": [
+         "A weekend"
+        ],
+        "who": [
+         "Just me"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "outreach",
+   "items": [
+    {
+     "t": "chapter",
+     "n": "",
+     "kicker": "Bring a team",
+     "title": "Outreach opportunities in Santa Cruz",
+     "html": "<p>Santa Cruz is an excellent outreach location with many opportunities.</p>"
+    },
+    {
+     "t": "hscroll",
+     "label": "Outreach opportunities",
+     "items": [
+      {
+       "kicker": "Outreach",
+       "title": "Food Distribution"
+      },
+      {
+       "kicker": "Outreach",
+       "title": "Ministry to the Unhoused"
+      },
+      {
+       "kicker": "Outreach",
+       "title": "Skate Outreach"
+      },
+      {
+       "kicker": "Outreach",
+       "title": "Surfers Outreach"
+      },
+      {
+       "kicker": "Outreach",
+       "title": "Bible Distribution"
+      },
+      {
+       "kicker": "Outreach",
+       "title": "Prayer Walks"
+      },
+      {
+       "kicker": "Outreach",
+       "title": "Creative Evangelism"
+      },
+      {
+       "kicker": "Outreach",
+       "title": "Farming"
+      }
+     ]
+    },
+    {
+     "t": "steps",
+     "items": [
+      {
+       "title": "Tell us about your team",
+       "html": "<p>Fill in the <a href=\"/outreach-inquiry/\">Outreach Inquiry</a> form.</p>"
+      },
+      {
+       "title": "We confirm your outreach",
+       "html": "<p>We will contact you as soon as possible to confirm your outreach.</p>"
+      },
+      {
+       "title": "Serve together",
+       "html": "<p>Housing, food, transportation and ministry supplies are included.</p>"
+      }
+     ]
     }
    ],
    "background": {
-    "src": "uploads/IMG_9193.jpg"
+    "tone": "dark"
    }
   },
   {
-   "id": "s2",
+   "id": "go",
    "items": [
     {
-     "t": "button",
-     "text": "JOIN STAFF",
-     "url": "/staff-opportunities/",
-     "align": "left",
-     "image": "uploads/IMG_9745.jpg"
-    },
-    {
-     "t": "button",
-     "text": "ACTS 2:42 Gathering",
-     "url": "/bible-school-staff-gathering/",
-     "align": "left",
-     "image": "uploads/P1060309-1.jpg"
-    },
-    {
-     "t": "button",
-     "text": "OUTREACH INQUIRY",
-     "url": "/outreach-inquiry/",
-     "align": "left",
-     "image": "uploads/IMG_2100.jpg"
-    },
-    {
-     "t": "button",
-     "text": "ALABASTER WORSHIP",
-     "url": "/alabasterworship/",
-     "align": "left",
-     "image": "uploads/4.jpg"
-    },
-    {
-     "t": "button",
-     "text": "END BIBLE POVERTY NOW",
-     "url": "/endbiblepovertynow/",
-     "align": "left",
-     "image": "uploads/17-2.jpg"
+     "t": "cta",
+     "title": "Not sure\nwhere to start?",
+     "text": "Answer four quick questions, or send us a message.",
+     "image": "uploads/IMG_7414.jpg",
+     "buttons": [
+      {
+       "text": "Find your fit",
+       "url": "/find-your-fit/"
+      },
+      {
+       "text": "Contact us",
+       "url": "#contact",
+       "style": "ghost"
+      }
+     ]
     }
-   ],
-   "background": {
-    "tone": "clay"
-   }
+   ]
   }
  ],
  "source": "https://ywamsantacruz.com/join-us/"
