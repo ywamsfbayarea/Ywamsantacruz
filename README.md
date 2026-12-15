@@ -16,6 +16,7 @@ Edit the site at `/admin/` (after launch: https://ywamsantacruz.com/admin/). See
 | Read this | For |
 |---|---|
 | [docs/LAUNCH.md](docs/LAUNCH.md) | **Production plan**: every step from staging to the live domain, and the approvals checklist |
+| [docs/REDESIGN.md](docs/REDESIGN.md) | **2026 redesign**: what changed, what was not built, wording that needs approval, test results |
 | [docs/CONTENT-QUESTIONS.md](docs/CONTENT-QUESTIONS.md) | Questions for the office (dates, prices, form recipients, alt text) before launch |
 | [docs/MIGRATION-REPORT.md](docs/MIGRATION-REPORT.md) | Page-by-page migration report: what was copied, what changed and why |
 | [docs/URL-MAP.md](docs/URL-MAP.md) · [docs/redirects.csv](docs/redirects.csv) | Every old address and where it goes now |

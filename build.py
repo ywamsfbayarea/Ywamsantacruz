@@ -111,7 +111,16 @@ def photo_variants(rel):
                     if small.mode not in ('RGB', 'RGBA'): small = small.convert('RGBA' if 'A' in small.getbands() or small.mode == 'P' else 'RGB')
                     small.save(webp, 'WEBP', quality=78, method=5)
                 out.append(('uploads/' + os.path.splitext(name)[0] + '.webp', size))
-            out.append((rel, w))
+            # the full-size photo as WebP too, so wide screens never fall back to a large JPEG/PNG
+            full = os.path.join(ROOT, '_cache', 'wmax', os.path.splitext(os.path.basename(rel))[0] + '.webp')
+            if not rel.lower().endswith('.webp') and w <= 2600:
+                if not os.path.exists(full) or os.path.getmtime(full) < os.path.getmtime(src):
+                    os.makedirs(os.path.dirname(full), exist_ok=True)
+                    big = im if im.mode in ('RGB', 'RGBA') else im.convert('RGBA' if 'A' in im.getbands() or im.mode == 'P' else 'RGB')
+                    big.save(full, 'WEBP', quality=76, method=5)
+                out.append(('uploads/wmax/' + os.path.basename(full), w))
+            else:
+                out.append((rel, w))
             PHOTO_SIZE[rel] = (w, h)
         except Exception as e:
             print('photo problem', rel, e, file=sys.stderr)
@@ -391,8 +400,12 @@ def _lines(title, key):
 def b_hero(it, key, ctx):
     """Full-screen opening: up to 6 photos that cross-fade (with a pause button), the headline, a line under it and buttons."""
     slides = [x for x in it.get('slides') or [] if isinstance(x, dict) and photo_ok(x.get('src'))][:6]
-    media = ''.join('<div class="hero-slide%s">%s</div>' % (' on' if i == 0 else '', img_tag(x['src'], '', '100vw', '', '%s.slides.%d.src' % (key, i),
-                    lazy=i > 0, extra=_focus(x.get('focus')))) for i, x in enumerate(slides))
+    def slide(i, x):
+        im = img_tag(x['src'], '', '100vw', '', '%s.slides.%d.src' % (key, i), lazy=i > 0, extra=_focus(x.get('focus')))
+        if i:   # later photos load only after the page has finished loading (site.js), so the first one arrives sooner
+            im = im.replace(' src="', ' data-src="', 1).replace(' srcset="', ' data-srcset="', 1).replace(' loading="lazy"', '', 1)
+        return '<div class="hero-slide%s">%s</div>' % (' on' if i == 0 else '', im)
+    media = ''.join(slide(i, x) for i, x in enumerate(slides))
     ctl = ('<button type="button" class="hero-pause" aria-pressed="false" hidden><span class="sr">Pause the photos</span></button>'
            if len(slides) > 1 else '')
     cue = '<a class="hero-cue" href="#%s"><span>%s</span></a>' % (esc(it.get('cue_to') or 'start'), esc(it.get('cue') or 'Scroll')) if it.get('cue', 'Scroll') else ''
@@ -1103,9 +1116,9 @@ def main():
         if page['type'] == 'post' and page.get('date'): posts_feed.append(page)
     # photos: originals plus the resized copies
     shutil.copytree(os.path.join(CONTENT, 'uploads'), os.path.join(OUT, 'uploads'))
-    for size in SIZES:
-        d = os.path.join(ROOT, '_cache', 'w%d' % size)
-        if os.path.isdir(d): shutil.copytree(d, os.path.join(OUT, 'uploads', 'w%d' % size))
+    for size in list(SIZES) + ['max']:
+        d = os.path.join(ROOT, '_cache', 'w%s' % size)
+        if os.path.isdir(d): shutil.copytree(d, os.path.join(OUT, 'uploads', 'w%s' % size))
     # old addresses -> new pages (the old WordPress addresses, content/redirects.json)
     rp = os.path.join(CONTENT, 'redirects.json')
     for r in (json.load(open(rp)).get('redirects', []) if os.path.exists(rp) else []):

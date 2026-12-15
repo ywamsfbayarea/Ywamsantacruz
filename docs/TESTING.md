@@ -6,13 +6,13 @@ below should not be published. Today staging deploys from the working branch; at
 
 ## The automatic checks
 
-| Check | Command | What it proves | Last result (Dec 14 2026) |
+| Check | Command | What it proves | Last result (Dec 15 2026) |
 |---|---|---|---|
-| Build | `python3 build.py` | every content file is valid and builds | 29 pages + 404 page, 0 errors |
-| Page check | `python3 tools/check_site.py` | each page has a title, description, canonical link, valid structured data, alt on every photo, one h1, no `http://` files, and is in the sitemap | 30 pages, 0 errors, 0 warnings |
+| Build | `python3 build.py` | every content file is valid and builds | 31 pages + 404 page, 0 errors |
+| Page check | `python3 tools/check_site.py` | each page has a title, description, canonical link, valid structured data, alt on every photo, one h1, no `http://` files, and is in the sitemap | 32 pages, 0 errors, 0 warnings |
 | Link check | `python3 tools/check_links.py` | every internal link, photo, script and font points to a file that exists (also under the staging address `/Ywamsantacruz/`) | 0 missing |
 | Old addresses | `python3 tools/url_map.py` | every address of the old WordPress site leads to a real page (writes docs/URL-MAP.md) | 43 addresses, 0 problems |
-| Browser test | `node tools/test_browser.mjs` | see below | **Chromium 74/74, WebKit (Safari) 74/74** |
+| Browser test | `node tools/test_browser.mjs` | see below | **Chromium 89/89, WebKit (Safari) 89/89** (includes 11 checks of the redesign features, see [REDESIGN.md](REDESIGN.md)) |
 | Form & admin service | `cd service && npm test` | 92 checks: sign-in, roles and approvals, publishing, creating pages without overwriting, photo uploads, password reset, lock-out, history/restore, audit log, and every form rule (Turnstile, honeypot, CORS, size limits, rate limit, nothing stored, email failures reported honestly) | 92 passed |
 | Packages | `npm audit --audit-level=high` | no known vulnerable package in the service's tools | 0 high |
 | Secrets | `git grep` for key patterns | no API key, token or private key is committed | none found |

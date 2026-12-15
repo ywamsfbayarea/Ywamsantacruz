@@ -42,7 +42,7 @@ cards should appear.
 | # | Page | Item |
 |---|---|---|
 | 17 | `/ignite/` | The page title (browser tab and Google) is "Ignite New", copied from the old site. Change it to "IGNITE"? |
-| 18 | `/dts/` | WordPress called this page "Discipleship Training School **Secondary**" and also had a page with the same content. Only one is kept (at `/dts/`). Fine? |
+| 18 | `/dts/` | WordPress called this page "Discipleship Training School **Secondary**" and also had a page with the same content. Only one is kept (at `/dts/`). **Redesign update:** `/dts/` now shows the full DTS page (the old home page content); the "Secondary" page is kept unpublished in `content/pages/dts-secondary.json`. Fine? |
 | 19 | `/join-us/` | A "PBJ&J" button linked nowhere ("#"). It was left out. What should it link to? |
 | 20 | `/ywam-santa-cruz/` | Slider buttons "CONNECT" and "LEARN MORE" linked nowhere. Left out. Links? |
 | 21 | `/gallery/` | Two photos (`Santa-Cruz_12.jpeg`, `Santa-Cruz_13.jpeg`) were already missing on the old site (404). Replace or skip? |
@@ -52,3 +52,7 @@ cards should appear.
 | 25 | `/donate/` | The page's Give button goes to **ywamsanfrancisco.org/give**, and the text says you're partnered with YWAM San Francisco ("put YWAM Santa Cruz in the comment"). The header "Give" button goes to the Click & Pledge form. Both are kept exactly. Is that still right? |
 | 27 | all | The old site loaded Click & Pledge's form-loader script (form `e8f3c42e-…`, "YWAM Santa Cruz") on every page, which most likely opened the Give form in a pop-up over the page. The new site's Give button opens **the same form** on Click & Pledge's own secure page (a new tab is not used, so the back button returns to the site). Is that fine, or do you want the pop-up back? It means loading Click & Pledge's script on every page (slower; a third party on every page). |
 | 26 | blog | The WordPress sample post "Hello world!" was not copied (its address now leads to the blog). OK? |
+
+## Redesign wording
+
+The 2026 redesign added some new headings and short linking text. The full list that needs approval is in [REDESIGN.md](REDESIGN.md#new-wording-that-needs-approval).
