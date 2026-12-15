@@ -869,3 +869,20 @@ a.bt:hover .bt-go { transform: rotate(-45deg); }
 @media (max-width: 639px) { .pt-img img { aspect-ratio: 16 / 10; } .points { gap: 28px; } }
 .tone-dark .stepsb li, .tone-sage .stepsb li { color: var(--ink); }
 .tone-dark .stepsb li a, .tone-sage .stepsb li a { color: var(--sea-d); }
+
+/* Front page: the logo pops out of the header, then shrinks into it on scroll */
+.home .head .brand { position: relative; width: 54px; height: 56px; z-index: 2; transition: width .35s cubic-bezier(.2, .8, .2, 1); }
+@media (min-width: 721px) { .home .head:not(.scrolled) .brand { width: 128px; } }
+.home .head .brand img { position: absolute; top: 0; left: 0; height: 132px; width: auto; max-width: none;
+  filter: drop-shadow(0 10px 22px rgba(0, 0, 0, .35)); transition: height .35s cubic-bezier(.2, .8, .2, 1), filter .35s; }
+.home .head.scrolled .brand img { height: 56px; filter: drop-shadow(0 2px 6px rgba(0, 0, 0, .12)); }
+@media (max-width: 720px) {
+  .home .head .brand { width: 46px; height: 48px; }
+  .home .head .brand img { height: 96px; }
+  .home .head.scrolled .brand img { height: 48px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .home .head .brand img { animation: logo-pop .7s cubic-bezier(.2, 1.4, .4, 1) both .15s; }
+  @keyframes logo-pop { from { opacity: 0; transform: scale(.6) translateY(-14px); } to { opacity: 1; transform: none; } }
+}
+@media (prefers-reduced-motion: reduce) { .home .head .brand img { transition: none; } }

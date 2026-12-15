@@ -290,7 +290,7 @@
        "items": [
         {
          "t": "text",
-         "html": "<p class=\"kicker\">Upcoming Schools</p><h2>SUMMER DTS 2027</h2><p><strong>June 19th</strong></p><p>Join us for the Adventure DTS! It will be an unforgettable season of fun, laughter and great spiritual growth in your life!</p>"
+         "html": "<p class=\"kicker\">Upcoming Schools</p><h2>SUMMER DTS 2027</h2><p><strong>June 19th – November 21st, 2027</strong></p><p>Join us for the Adventure DTS! It will be an unforgettable season of fun, laughter and great spiritual growth in your life!</p><h2>SEPTEMBER DTS 2027</h2><p><strong>September 25th, 2027 – February 27th, 2028</strong></p>"
         },
         {
          "t": "button",
@@ -335,7 +335,7 @@
       },
       {
        "q": "When is the next DTS?",
-       "html": "<p>Summer DTS 2027 begins June 19th. <a href=\"#contact\">Ask us</a> about other dates.</p>"
+       "html": "<p>Summer DTS 2027 runs June 19th – November 21st, 2027. The next DTS runs September 25th, 2027 – February 27th, 2028. <a href=\"#contact\">Ask us</a> if you have questions.</p>"
       },
       {
        "q": "What will I learn?",

@@ -20,14 +20,15 @@
      "lecture_cost": "$4200",
      "outreach_cost": "$2400 plus airfare & visa to location",
      "status": "open",
-     "note": "Old home page: “SUMMER DTS 2027 – June 19th”. The application form lists “Discipleship Training School (June 2027)”."
+     "note": "Dates confirmed by staff, Dec 15 2026.",
+     "end": "2027-11-21"
     },
     {
      "label": "DTS September 2027",
-     "start": "",
+     "start": "2027-09-25",
      "status": "open",
-     "hidden": true,
-     "note": "Only in the application form's list: “Discipleship Training School (September 2027)”. No start date on the site."
+     "note": "Dates confirmed by staff, Dec 15 2026.",
+     "end": "2028-02-27"
     }
    ]
   },
@@ -43,19 +44,20 @@
    "hidden": true,
    "sessions": [
     {
-     "label": "September",
-     "start": "2026-09-14",
-     "end": "2026-12-11",
-     "lecture_cost": "$4200",
-     "status": "open"
-    },
-    {
-     "label": "January",
-     "start": "2027-01-05",
-     "end": "2027-03-27",
+     "label": "March 2027",
+     "start": "2027-03-20",
+     "end": "2027-06-11",
      "lecture_cost": "$4200",
      "status": "open",
-     "note": "The application form lists “CBCC (March 2027)”."
+     "note": "Dates confirmed by staff, Dec 15 2026."
+    },
+    {
+     "label": "September 2027",
+     "start": "2027-09-25",
+     "end": "2027-12-17",
+     "lecture_cost": "$4200",
+     "status": "open",
+     "note": "Dates confirmed by staff, Dec 15 2026."
     }
    ]
   },
