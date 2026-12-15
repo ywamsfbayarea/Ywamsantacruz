@@ -158,7 +158,20 @@ Facts (dates, prices, program descriptions, addresses) were **copied from the ex
 
 Desktop: Home 99, DTS 99, Training 100 performance (every other score 100). Large photos are now also served as full-size WebP copies, which cut the DTS page from 4.8 MB to 3.0 MB on desktop.
 
-GitHub Pages compresses files, which the local test server did not, so the live numbers should be the same or better. Staging itself could not be measured from this session: its network was set to "limited" and doesn't reach github.io. Run Lighthouse on staging from any browser to confirm.
+### On the real preview (staging), phone, Dec 15 2026
+
+| Page | Performance | Accessibility | Best practices | SEO* |
+|---|---|---|---|---|
+| Home | 100 | 100 | 100 | 66 |
+| DTS | 100 | 100 | 100 | 66 |
+| Life in Santa Cruz | 98 | 100 | 100 | 66 |
+| Training | 100 | 100 | 100 | 66 |
+| Find Your Fit | 100 | 100 | 100 | 66 |
+| Join Us | 100 | 100 | 100 | 66 |
+| Apply | 98 | 100 | 100 | 66 |
+| Donate | 100 | 100 | 100 | 66 |
+
+\*SEO is 66 on staging only because the preview is deliberately hidden from search engines (the single failing check is "Page is blocked from indexing"). The production build drops that block and scored 100 above. Largest image appears in 1.6–2.3 s; no layout shift.
 
 ## Accessibility notes (WCAG 2.2 AA)
 
