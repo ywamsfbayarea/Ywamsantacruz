@@ -230,6 +230,92 @@ console.log('Gallery');
   await ctx.close();
 }
 
+console.log('Redesign features');
+{
+  const { ctx, page, errors } = await newPage(DESK);
+  await check('home opens with the headline, three buttons and a pause button for the photos', async () => {
+    await page.goto(BASE + '/');
+    assert((await page.locator('.hero-t').innerText()).replace(/\s+/g, ' ').trim().toUpperCase() === 'KNOW GOD. MAKE HIM KNOWN.', 'headline');
+    const btns = await page.locator('.hero-btns a').allInnerTexts();
+    assert(btns.length === 3, 'buttons ' + btns.join('|'));
+    const before = await page.locator('.hero-pause').getAttribute('aria-pressed');
+    await page.locator('.hero-pause').click();
+    assert((await page.locator('.hero-pause').getAttribute('aria-pressed')) !== before, 'pause button does nothing');
+  });
+  await check('the menu panel for Training & DTS lists the programs with descriptions', async () => {
+    await page.locator('.nav .nav-folder:nth-child(2) > .nav-item').click();
+    assert((await page.locator('.nav .nav-folder:nth-child(2) .mm-d').count()) >= 5, 'descriptions');
+    assert(await page.locator('.nav .nav-folder:nth-child(2) a[href$="/dts/"]').isVisible(), 'DTS link not visible');
+    await page.keyboard.press('Escape');
+  });
+  await check('site search finds the Monday worship night and opens it', async () => {
+    await page.locator('.search-btn').click();
+    await page.locator('#q').fill('alabaster');
+    await page.locator('.search-r a').first().waitFor({ timeout: 4000 });
+    await page.keyboard.press('Enter');
+    await page.waitForURL('**/alabasterworship/', { timeout: 5000 });
+  });
+  await check('program explorer filters: 2 weeks shows IGNITE and Legacy only', async () => {
+    await page.goto(BASE + '/training/');
+    await page.locator('.chipbtn[data-k=length][data-v="2 weeks"]').click();
+    const shown = await page.locator('.fd-card:not(.out) .fd-t').allInnerTexts();
+    assert(shown.join(',') === 'IGNITE,Legacy', shown.join(','));
+    await page.locator('.chipbtn[data-k=length][data-v=""]').click();
+    assert((await page.locator('.fd-card.out').count()) === 0, 'All did not clear');
+  });
+  await check('volunteer finder: a team for a weekend shows the weekend outreaches', async () => {
+    await page.goto(BASE + '/join-us/');
+    await page.locator('.chipbtn[data-k=time][data-v="A weekend"]').click();
+    await page.locator('.chipbtn[data-k=who][data-v="A team or group"]').click();
+    const shown = await page.locator('.fd-card:not(.out) .fd-t').allInnerTexts();
+    assert(shown.includes('Weekend Outreach') && !shown.includes('Join Staff'), shown.join(','));
+  });
+  await check('Find Your Fit: six months, just me, closer to God, wherever -> DTS is the best match', async () => {
+    await page.goto(BASE + '/find-your-fit/');
+    for (const [q, n] of [[0, 4], [1, 0], [2, 0], [3, 3]]) await page.locator(`input[name=qz${q}]`).nth(n).check();
+    await page.locator('.qz-go button[type=submit]').click();
+    assert((await page.locator('.qz-r.best').getAttribute('data-id')) === 'dts', 'best ' + await page.locator('.qz-r.best').getAttribute('data-id'));
+    assert(/not a word from God/.test(await page.locator('.qz-note').innerText()), 'note missing');
+  });
+  await check('apply checklist remembers ticks in this browser', async () => {
+    await page.goto(BASE + '/apply/');
+    await page.locator('.checklist input').nth(1).check(); await page.reload();
+    assert(await page.locator('.checklist input').nth(1).isChecked(), 'not remembered');
+    assert(/1 of \d+ done/.test(await page.locator('.ck-count').innerText()), 'count');
+  });
+  await check('DTS journey: the step in view lights up', async () => {
+    await page.goto(BASE + '/dts/');
+    await page.locator('.jr-step[data-i="5"]').scrollIntoViewIfNeeded();
+    await page.evaluate(() => document.querySelector('.jr-step[data-i="5"]').scrollIntoView({ block: 'center' }));
+    await page.waitForTimeout(300);
+    assert((await page.locator('.jr-step.on').getAttribute('data-i')) === '5', 'on=' + await page.locator('.jr-step.on').getAttribute('data-i'));
+  });
+  await check('FAQ answers open and close, and are given to search engines', async () => {
+    const q = page.locator('.faq-i').first();
+    await q.locator('summary').click();
+    assert(await q.evaluate((d) => d.open), 'did not open');
+    assert(/"FAQPage"/.test(await page.content()), 'no FAQPage data');
+  });
+  assert(!errors.length, errors.join('; '));
+  await ctx.close();
+}
+{
+  const { ctx, page } = await newPage(PHONE);
+  await check('phone: the Apply button stays at the bottom and links to /apply/', async () => {
+    await page.goto(BASE + '/dts/');
+    const a = page.locator('.m-apply');
+    assert(await a.isVisible(), 'not visible');
+    assert(/\/apply\/$/.test(await a.getAttribute('href')), 'href');
+  });
+  await check('phone: with less motion asked for, the opening photos do not move', async () => {
+    const c2 = await browser.newContext({ viewport: PHONE, reducedMotion: 'reduce' });
+    const p2 = await c2.newPage(); await p2.goto(BASE + '/'); await p2.waitForTimeout(6500);
+    assert((await p2.locator('.hero-slide').first().getAttribute('class')).includes('on'), 'slides moved');
+    await c2.close();
+  });
+  await ctx.close();
+}
+
 console.log('Old addresses and 404');
 {
   const { ctx, page } = await newPage(DESK, { allow404: true });

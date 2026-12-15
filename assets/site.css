@@ -867,3 +867,5 @@ a.bt:hover .bt-go { transform: rotate(-45deg); }
 .tone-dark .facts > div, .tone-sage .facts > div { background: none; box-shadow: 1px 0 0 rgba(255, 255, 255, .16), 0 1px 0 rgba(255, 255, 255, .16); }
 @media (max-width: 1079px) { .hero-cue { display: none; } .hero-pause { bottom: 84px; } }
 @media (max-width: 639px) { .pt-img img { aspect-ratio: 16 / 10; } .points { gap: 28px; } }
+.tone-dark .stepsb li, .tone-sage .stepsb li { color: var(--ink); }
+.tone-dark .stepsb li a, .tone-sage .stepsb li a { color: var(--sea-d); }

@@ -399,9 +399,10 @@
         F.photo('logo', 'Logo', { hint: 'A PNG with a transparent background works best. It keeps its transparency.' }),
         { k: 'nav', l: 'Main menu', t: 'list', add: 'Add a menu item', title: function (x) { return x.label || 'New menu item'; }, sub: function (x) { return x.items && x.items.length ? 'Folder · ' + x.items.length + ' link' + (x.items.length > 1 ? 's' : '') : (x.url || 'No link yet'); },
           blank: { label: '', url: '' },
-          fields: [F.text('label', 'Label', { req: true }), F.link('url', 'Link', { hint: NAV_LINK_HINT + '. Leave empty for a folder.' }),
+          fields: [F.text('label', 'Label', { req: true }), F.link('url', 'Link', { hint: NAV_LINK_HINT + '. For a folder, the page its photo panel opens (optional).' }),
+            F.area('intro', 'Folder: a sentence in its photo panel (wide screens; optional)'), F.photo('image', 'Folder: photo panel (optional)'),
             { k: 'items', l: 'Folder: links shown under this item', t: 'list', add: 'Add a link to this folder', title: function (x) { return x.label || 'New link'; }, sub: function (x) { return x.url || ''; }, blank: { label: '', url: '' },
-              fields: [F.text('label', 'Label', { req: true }), F.link('url', 'Link', { req: true, hint: NAV_LINK_HINT })] }] },
+              fields: [F.text('label', 'Label', { req: true }), F.link('url', 'Link', { req: true, hint: NAV_LINK_HINT }), F.text('desc', 'A few words under the link (optional)', { full: true })] }] },
         { k: 'footer_links', l: 'Footer links', t: 'list', add: 'Add a footer link', title: function (x) { return x.label || 'New link'; }, sub: function (x) { return x.url || ''; }, blank: { label: '', url: '' },
           fields: [F.text('label', 'Label', { req: true }), F.link('url', 'Link', { req: true, hint: NAV_LINK_HINT })] },
         F.area('footer_note', 'Footer note (optional)', { hint: 'A line of small print at the bottom of every page.' }),
@@ -479,7 +480,7 @@
 
   /* ------------------------------------------------------------------ rich text (allow-list)
      Text blocks, quotes and captions are stored as simple HTML: p, h1–h4, strong, em, u, a (https, mailto, tel or a page on
-     this site), br, ul, ol, li, blockquote, and class="ta-center" / "ta-right" on paragraphs and headings. Anything else
+     this site), br, ul, ol, li, blockquote, class="ta-center" / "ta-right" on paragraphs and headings, and class="kicker" on a paragraph. Anything else
      (pasted styles, spans, images, scripts) is dropped and only its words are kept. The site build checks it again. */
   var RB = { P: 'p', H1: 'h1', H2: 'h2', H3: 'h3', H4: 'h4', H5: 'h4', H6: 'h4', BLOCKQUOTE: 'blockquote', UL: 'ul', OL: 'ol', LI: 'li' };
   var RI = { B: 'strong', STRONG: 'strong', I: 'em', EM: 'em', U: 'u' };
@@ -488,6 +489,7 @@
   function richSerialize(root, inline) {
     function align(n) {
       var st = (n.style && n.style.textAlign) || n.getAttribute('align') || '', c = ' ' + (n.getAttribute('class') || '') + ' ';
+      if (n.tagName === 'P' && / kicker /.test(c)) return ' class="kicker"';   // the small label above a heading
       var v = st || (/ ta-center /.test(c) ? 'center' : / ta-right /.test(c) ? 'right' : '');
       return v === 'center' ? ' class="ta-center"' : v === 'right' ? ' class="ta-right"' : '';
     }
@@ -938,6 +940,46 @@
     stat: [F.text('number', 'Number', { req: true }), F.text('suffix', 'After the number (e.g. %)'), F.text('label', 'Words under it', { full: true })]
   };
   BLOCK_FIELDS.button.push(F.photo('image', 'Photo (optional: turns the button into a photo tile)'));
+  // the story blocks of the 2026 redesign
+  var BTNS = function (k) { return { k: k || 'buttons', l: 'Buttons', t: 'list', nested: true, add: 'Add a button', title: function (x) { return x.text || 'New button'; }, sub: function (x) { return x.url || ''; }, blank: { text: '', url: '' },
+    fields: [F.text('text', 'Button text', { req: true }), F.link('url', 'Link', { req: true, hint: NAV_LINK_HINT }), { k: 'style', l: 'Look', t: 'select', opts: [['', 'Automatic (first one bright)'], ['primary', 'Bright'], ['ghost', 'Outline'], ['light', 'Light (on photos)'], ['link', 'Text link with arrow']] }] }; };
+  var FOCUS = F.text('focus', 'Photo focus (optional, e.g. 0.5,0.3 = centre, upper third)');
+  var CARD = [F.text('title', 'Title', { req: true, full: true }), F.text('kicker', 'Small label above the title'), F.area('text', 'Short text'), F.link('url', 'Link (optional)', { full: true, hint: NAV_LINK_HINT }),
+    F.photo('image', 'Photo (optional)'), F.text('alt', 'Describe the photo (alt text)', { full: true }), FOCUS, { k: 'facts', l: 'Key facts (optional, one per line)', t: 'lines' }];
+  var TAGS = { k: 'tags', l: 'Filter tags (must match the filter choices exactly)', t: 'group', fields: [{ k: 'length', l: 'Length', t: 'lines' }, { k: 'focus', l: 'Focus', t: 'lines' }, { k: 'time', l: 'Time', t: 'lines' }, { k: 'who', l: 'Who', t: 'lines' }] };
+  Object.assign(BLOCK_LABEL, { hero: 'Full-screen opening', chapter: 'Chapter heading', bento: 'Tile grid', journey: 'Journey (steps)', hscroll: 'Sideways cards', faq: 'Questions & answers',
+    finder: 'Filterable cards', quiz: 'Find-your-fit questions', checklist: 'Checklist', feature: 'Photo and words', facts: 'Key facts', steps: 'Numbered steps', cta: 'Closing call to action', posts: 'Latest stories', points: 'Points with photos' });
+  Object.assign(BLOCK_FIELDS, {
+    hero: [F.text('kicker', 'Small label'), F.area('title', 'Headline (each line on its own line)'), F.area('text', 'Line under the headline'), BTNS(),
+      { k: 'slides', l: 'Photos (they cross-fade; the first loads first)', t: 'list', nested: true, add: 'Add a photo', title: function (x) { return (x.src || '').replace(/^uploads\//, '') || 'New photo'; }, blank: { src: '' }, fields: [F.photo('src', 'Photo'), FOCUS] },
+      F.text('cue', 'Scroll hint text (empty = none)'), F.text('cue_to', 'Scroll hint goes to (section id)'), { k: 'short', l: 'Shorter (for pages other than the home page)', t: 'bool' }],
+    chapter: [F.text('n', 'Big number (optional, e.g. 03)'), F.text('kicker', 'Small label'), F.text('title', 'Heading', { req: true, full: true }), { k: 'html', l: 'Text (optional)', t: 'rich' },
+      { k: 'align', l: 'Position', t: 'select', opts: [['', 'Left'], ['center', 'Centre']] }],
+    bento: [{ k: 'items', l: 'Tiles', t: 'list', nested: true, add: 'Add a tile', title: function (x) { return x.title || 'New tile'; }, blank: { title: '', size: 's' },
+      fields: CARD.concat([{ k: 'size', l: 'Size', t: 'select', opts: [['s', 'Small'], ['w', 'Wide'], ['t', 'Tall'], ['l', 'Large']] }, { k: 'tone', l: 'Colour (tiles without a photo)', t: 'select', opts: [['', 'Fog'], ['sand', 'Sand'], ['sea', 'Sea foam'], ['sage', 'Redwood sage'], ['clay', 'Clay'], ['dark', 'Deep forest']] }]) }],
+    journey: [F.text('label', 'Name of the steps (for screen readers)'), { k: 'steps', l: 'Steps', t: 'list', nested: true, add: 'Add a step', title: function (x) { return x.title || 'New step'; }, blank: { title: '', html: '' },
+      fields: [F.text('kicker', 'Small label (e.g. Step 3)'), F.text('title', 'Title', { req: true }), { k: 'html', l: 'Text', t: 'rich' }, F.photo('image', 'Photo (optional; the last one stays until a new one)'), F.text('alt', 'Describe the photo', { full: true }), BTNS()] }],
+    hscroll: [F.text('label', 'Name of the row (for screen readers)'), { k: 'items', l: 'Cards', t: 'list', nested: true, add: 'Add a card', title: function (x) { return x.title || 'New card'; }, blank: { title: '' }, fields: CARD.slice(0, 7) }],
+    faq: [{ k: 'items', l: 'Questions', t: 'list', nested: true, add: 'Add a question', title: function (x) { return x.q || 'New question'; }, blank: { q: '', html: '' }, fields: [F.text('q', 'Question', { req: true, full: true }), { k: 'html', l: 'Answer', t: 'rich' }] }],
+    finder: [F.text('empty', 'Message when nothing matches', { full: true }),
+      { k: 'filters', l: 'Filters', t: 'list', nested: true, add: 'Add a filter', title: function (x) { return x.label || x.key || 'New filter'; }, blank: { key: '', label: '', options: [] },
+        fields: [{ k: 'key', l: 'Kind', t: 'select', opts: [['length', 'Length'], ['focus', 'Focus'], ['time', 'Time'], ['who', 'Who']] }, F.text('label', 'Label'), { k: 'options', l: 'Choices, one per line', t: 'lines' }] },
+      { k: 'items', l: 'Cards', t: 'list', nested: true, add: 'Add a card', title: function (x) { return x.title || 'New card'; }, blank: { title: '', tags: {} }, fields: CARD.concat([F.text('more', 'Link wording (default: Learn more)'), TAGS]) }],
+    quiz: [F.text('button', 'Button text'), F.text('all_heading', 'Heading over the results'), F.area('note', 'Note under the results'),
+      { k: 'questions', l: 'Questions', t: 'list', nested: true, add: 'Add a question', title: function (x) { return x.q || 'New question'; }, blank: { q: '', options: [] },
+        fields: [F.text('q', 'Question', { req: true, full: true }), { k: 'options', l: 'Answers', t: 'list', nested: true, add: 'Add an answer', title: function (x) { return x.label || 'New answer'; }, sub: function (x) { return (x.add || []).join(', '); }, blank: { label: '', add: [] },
+          fields: [F.text('label', 'Answer', { req: true, full: true }), { k: 'add', l: 'Points to these results (their IDs, one per line)', t: 'lines' }] }] },
+      { k: 'results', l: 'Results', t: 'list', nested: true, add: 'Add a result', title: function (x) { return (x.title || 'New result') + (x.id ? ' (' + x.id + ')' : ''); }, blank: { id: '', title: '' },
+        fields: [F.text('id', 'ID (short, used by the answers)', { req: true }), F.text('title', 'Title', { req: true }), F.area('text', 'Short text'), F.link('url', 'Link', { hint: NAV_LINK_HINT }), F.text('button', 'Button text'), F.photo('image', 'Photo')] }],
+    checklist: [F.text('id', 'Short name (keeps each visitor’s ticks; don’t change it later)'), F.text('title', 'Heading', { full: true }), { k: 'items', l: 'Items, one per line', t: 'lines' }],
+    feature: [F.text('kicker', 'Small label'), F.text('title', 'Heading', { req: true, full: true }), { k: 'html', l: 'Text', t: 'rich' }, F.photo('image', 'Photo'), F.text('alt', 'Describe the photo', { full: true }), FOCUS,
+      { k: 'flip', l: 'Photo on the right', t: 'bool' }, { k: 'facts', l: 'Key facts', t: 'list', nested: true, add: 'Add a fact', title: function (x) { return (x.label || '') + ': ' + (x.value || ''); }, blank: { label: '', value: '' }, fields: [F.text('label', 'Label'), F.text('value', 'Value')] }, BTNS()],
+    facts: [{ k: 'items', l: 'Facts', t: 'list', nested: true, add: 'Add a fact', title: function (x) { return (x.label || '') + ': ' + (x.value || ''); }, blank: { label: '', value: '' }, fields: [F.text('label', 'Label'), F.text('value', 'Value')] }],
+    steps: [{ k: 'items', l: 'Steps', t: 'list', nested: true, add: 'Add a step', title: function (x) { return x.title || 'New step'; }, blank: { title: '', html: '' }, fields: [F.text('title', 'Title', { req: true, full: true }), { k: 'html', l: 'Text', t: 'rich' }] }],
+    cta: [F.area('title', 'Headline (each line on its own line)'), F.area('text', 'Text'), F.photo('image', 'Photo behind it (optional)'), FOCUS, BTNS()],
+    posts: [{ k: 'count', l: 'How many stories (1–6)', t: 'number' }],
+    points: [{ k: 'items', l: 'Points', t: 'list', nested: true, add: 'Add a point', title: function (x) { return x.title || 'New point'; }, blank: { title: '', text: '' }, fields: [F.text('title', 'Title', { req: true, full: true }), F.area('text', 'Text'), F.photo('image', 'Photo'), F.text('alt', 'Describe the photo', { full: true })] }]
+  });
   var BLOCK_BLANK = { text: { t: 'text', html: '' }, image: { t: 'image', src: '', alt: '' }, button: { t: 'button', text: '', url: '', size: 'small', align: 'center' }, spacer: { t: 'spacer', size: 1 }, line: { t: 'line' },
     schools: { t: 'schools', show: 'dates', only: [] }, video: { t: 'video', id: '', provider: 'youtube' }, gallery: { t: 'gallery', columns: 3, images: [] } };
   function blockSummary(b) {
@@ -957,6 +999,13 @@
       case 'gallery': return (b.images || []).length + ' photos';
       case 'countdown': return (b.title || 'Countdown') + (b.until ? ' → ' + String(b.until).slice(0, 10) : '');
       case 'stat': return (b.number || '') + (b.suffix || '') + ' ' + (b.label || '');
+      case 'hero': return String(b.title || '').replace(/\n/g, ' ');
+      case 'chapter': case 'feature': case 'cta': return String(b.title || '').replace(/\n/g, ' ');
+      case 'bento': case 'hscroll': case 'finder': case 'faq': case 'steps': case 'facts': case 'points': return (b.items || []).length + ' items';
+      case 'journey': return (b.steps || []).length + ' steps';
+      case 'quiz': return (b.questions || []).length + ' questions, ' + (b.results || []).length + ' results';
+      case 'checklist': return (b.title || 'Checklist') + ' · ' + (b.items || []).length + ' items';
+      case 'posts': return 'The newest ' + (b.count || 3) + ' blog posts';
       default: return b.t || '';
     }
   }

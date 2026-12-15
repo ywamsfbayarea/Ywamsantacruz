@@ -63,6 +63,7 @@ class _Rich(HTMLParser):
             extra = ' href="%s"' % esc(url(a.get('href')) or '#')
             if a.get('target') == '_blank': extra += ' target="_blank" rel="noopener"'
         if tag in ('p', 'h1', 'h2', 'h3', 'h4') and a.get('class') in ('ta-center', 'ta-right'): extra += ' class="%s"' % a['class']
+        elif tag == 'p' and a.get('class') == 'kicker': extra += ' class="kicker"'   # the small label above a heading
         self.out.append('<%s%s>' % (tag, extra)); self.open.append(tag)
     def handle_startendtag(self, tag, attrs):
         if RENAME.get(tag, tag) == 'br' and not self.skip: self.out.append('<br>')
