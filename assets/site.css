@@ -454,7 +454,7 @@ main:has(> .contact-strip:last-child) + .foot, main:has(> .sec[class*=tone-]:las
 /* ================================================================ 2026 redesign: story blocks, mega menu, search
    Same brand (redwood, sage, sea, aqua, sand; Bayon + Sen). Motion only when the visitor allows it. */
 :root { --deep: #0d1d1a; --ease: cubic-bezier(.2, .7, .2, 1); }
-@view-transition { navigation: auto; }
+@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .28s; }
 
 /* glass header once the page scrolls */

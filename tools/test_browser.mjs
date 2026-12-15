@@ -54,7 +54,11 @@ async function newPage(viewport, opts = {}) {
   const ctx = await browser.newContext({ viewport, reducedMotion: 'reduce' });
   const page = await ctx.newPage();
   const errors = [];
-  page.on('pageerror', (e) => errors.push('script error: ' + e.message));
+  page.on('pageerror', (e) => {
+    // A page transition cut short by the test's fast page changes: harmless, browser-made.
+    if (/Transition was aborted/.test(e.message)) return;
+    errors.push('script error: ' + e.message);
+  });
   page.on('console', (m) => { if (m.type() === 'error' && !/keys\.json|turnstile/i.test(m.text())) errors.push('console: ' + m.text()); });
   page.on('requestfailed', (r) => { if (r.url().replace(/^https:/, 'http:').startsWith(BASE) && !/cancel|ABORTED/i.test((r.failure() || {}).errorText)) errors.push('could not load ' + r.url().slice(BASE.length) + ' (' + (r.failure() || {}).errorText + ')'); });
   page.on('response', (r) => { if (r.url().startsWith(BASE) && r.status() >= 400 && !/admin\/keys\.json/.test(r.url()) && !opts.allow404) errors.push(r.status() + ' ' + r.url().slice(BASE.length)); });
