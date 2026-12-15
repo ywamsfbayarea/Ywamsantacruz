@@ -31,7 +31,7 @@
      "items": [
       {
        "title": "Choose your school",
-       "html": "<p>The application lists Discipleship Training School (June 2027), Discipleship Training School (September 2027) and CBCC (March 2027). <a href=\"/training/\">Compare programs</a>.</p>"
+       "html": "<p>The application lists Discipleship Training School (June 2027), Discipleship Training School (September 2027), CBCC (March 2027) and BCC (September 2027). <a href=\"/training/\">Compare programs</a>.</p>"
       },
       {
        "title": "Fill in the application",
@@ -155,7 +155,8 @@
        "options": [
         "Discipleship Training School (June 2027)",
         "Discipleship Training School (September 2027)",
-        "CBCC (March 2027)"
+        "CBCC (March 2027)",
+        "BCC (September 2027)"
        ],
        "required": true
       },
