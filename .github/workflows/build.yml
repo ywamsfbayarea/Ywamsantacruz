@@ -24,13 +24,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - run: pip install -r requirements.txt
       - name: Reuse resized photos from earlier runs
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: _cache
           key: photos-v2-${{ hashFiles('content/uploads/**') }}
@@ -48,7 +48,7 @@ jobs:
         run: |
           BASE="${{ vars.SITE_BASE || '/Ywamsantacruz/' }}" python3 tools/check_links.py
           BASE="${{ vars.SITE_BASE || '/Ywamsantacruz/' }}" python3 tools/check_site.py
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
 
@@ -60,7 +60,7 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
       - name: Purge Cloudflare cache
         # Only once Cloudflare is in front of the site (docs/CLOUDFLARE.md step 6): repository secret CLOUDFLARE_PURGE_TOKEN
         # (an API token with only Zone → Cache Purge) and repository variable CLOUDFLARE_ZONE_ID.
